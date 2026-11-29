@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "reviewed_utc": "2026-11-29T16:35:31.246065+00:00",
+  "files": [
+    {
+      "path": "resnet_mit_ntt_revision/review_versions/main_clean.pdf",
+      "sha256": "5e3dd212cc15c2865bff9a5092976d1324c6d5c0525d064b0a5e07a5b2059073",
+      "pages": 22,
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "status": "passed",
+      "render_method": "Poppler pdftoppm; all pages inspected in four-page contact sheets, with full-size inspection of clean p13 Eq. (17) and response p3 evidence line.",
+      "checks": {
+        "all_pages_visually_reviewed": true,
+        "no_visible_clipping_or_overlap": true,
+        "no_wholly_blank_pages": true,
+        "no_text_blocks_outside_media": true
+      },
+      "notes": [
+        "Figures 1–6, Tables I–VI and references 1–43 visible. Fig. 2/3 use TorchONN-compatible top row (a,b) and in-house bottom row (c,d).",
+        "Two-line Eq. (17) and equation number fit in their column."
+      ]
+    },
+    {
+      "path": "resnet_mit_ntt_revision/review_versions/reviewer_response_draft.pdf",
+      "sha256": "0748c04332bef0dd49c76761d2111e8d772fc93bd5d34defc96706019ede862c",
+      "pages": 3,
+      "reviewed_pages": [
+        1,
+        2,
+        3
+      ],
+      "status": "passed",
+      "render_method": "Poppler pdftoppm; all pages inspected in four-page contact sheets, with full-size inspection of clean p13 Eq. (17) and response p3 evidence line.",
+      "checks": {
+        "all_pages_visually_reviewed": true,
+        "no_visible_clipping_or_overlap": true,
+        "no_wholly_blank_pages": true,
+        "no_text_blocks_outside_media": true
+      },
+      "notes": [
+        "General response and all seven reviewer points are present in original order.",
+        "Evidence file names wrap within margins; p3 inspected at full page size."
+      ]
+    },
+    {
+      "path": "resnet_mit_ntt_revision/review_versions/main_marked.pdf",
+      "sha256": "959630efa3e3468718a4633587668846e0b9e8d7aca5cc24b6ba10d3b335807c",
+      "page_count": 27,
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "render_dpi": 150,
+      "render_method": "Poppler pdftoppm, PNG, 150 dpi; pages inspected as full-page rendered images.",
+      "source_tex_path": "resnet_mit_ntt_revision/review_versions/main_marked.tex",
+      "source_tex_sha256": "2cf4e1634035ddcf788ae92cb2320da6b2b8bc7da59be0eac7b5a4863780c342",
+      "unchanged_render_pages_reused": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "freshly_inspected_final_pages": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "reused_review_rule": "Pages 1–16 were visually inspected in the preceding build and reused only after exact PNG byte SHA-256 equality to the final rendered pages; all changed pages were freshly viewed.",
+      "prior_reviewed_pdf_sha256": "ecf8f4d91251caa59c9b0835efe4bff2dc82d67c70ae83eb9c3990143f4980de",
+      "page_image_sha256": {
+        "1": "28ba1bde488d006a29e3997d55494b7d9ca3ea1aaab94e11db3513aa395ec4fe",
+        "2": "5eb420f1f786406cca887594bcf625a770971099cad8baff006bbc403253a40a",
+        "3": "c0aa1a0355508fd95bc189fd0ff8b272cbbf680d97c45a3d0ef4ac3f302bfd63",
+        "4": "15a4795271fb435cd8da2c092f08ada2aeb5db07d1d4369333b7839ef465ac02",
+        "5": "54ff2511ce53ff476511003fe63fde74934662bc11be3cf83373930b607f5529",
+        "6": "20ec258bfef4391e7125759680f48e65baa9b19dadb5d0f7b604ebd3350ae231",
+        "7": "6a1c936f02b41559b6307c28ace4c0e98927fcd434c86679249bd74b78fbe96e",
+        "8": "2fa5d0f764c3dd3ecf036526624558d4ae43d3b4247b6e9e276e0e8b4aa85941",
+        "9": "9ad12974c8cc81be3651d25908d7dc83fba475098e61d0cb7f03b42f9043a25b",
+        "10": "4c53f1a449489cf09f4a2de63f51f4b32bc46915f09c60cc3d26ce9d1d6360ad",
+        "11": "0b3ce9c608e44f2e353376c52c0596367aecb58896f350eb85128962ebf7c31c",
+        "12": "8c805530f4968291100fc9c73a1a77743c8266ff8a5af9b671c0c69e936c99e4",
+        "13": "949fda8c29a24576ad78074e76db61e62f2589535eb3ffe5b58880fe9b68f3d9",
+        "14": "96fba59f9fe7fccc672e85d1a11b797edb0da04435692e142fccb36c91fd29d0",
+        "15": "1f90534a43a7c514a71d550d72cf38167a4ae1629544882d6c1b936f9337894f",
+        "16": "35227f051f5bcd1d2134f26a1d4f664a7be853557a59697f54b4bd75451fa983",
+        "17": "541b4af9b361ce063e404abb38cbe5cb5c894a1fd665d6c7742dedcfdae7540b",
+        "18": "321d7d1447b203f7ba374f9995aff2062d6e6ee9a184e9b888c3050dc5ffa296",
+        "19": "39e768ed14a7777f0e6a4bd8bbb706e00c130db8f0f3d02a3792c003c57dc9e5",
+        "20": "6305d942c75a2076faf9e31b3c31c58c98c1dee8194bad5271c47e8343435222",
+        "21": "fe3739f714d2cf4c03e9320110d23757517a32bedd221f61127d94debb4a9881",
+        "22": "51660b9a63818e8646fc3d600df31720f3f2e01f6e17479eeec660cf30118a9c",
+        "23": "9566ccb48638fc428cfc012452a7710d288bab90b817c4bbb127038ed07b53e3",
+        "24": "71bf96a2c48e2ef83d846e871a3d7fd5b4557149404626c167418803d5dc1a83",
+        "25": "4dd312303653c0bbebfc4be6a8fac26de0aceaa76bf5b41387a8295f304b398e",
+        "26": "e2da695018a026f1a22628c46b094517b6416e55b3045da48bb0107af02e4cc2",
+        "27": "20997f3d0fe9f85a3bc115b9e40ac03da672a39e7fb063b4d1b5535b41fe6eaa"
+      },
+      "checks": {
+        "all_pages_visually_reviewed": true,
+        "no_clipped_text_or_math": true,
+        "no_overlapping_columns_or_floats": true,
+        "strike_and_bold_markup_legible": true,
+        "all_figures_1_through_6_present": true,
+        "all_tables_I_through_VI_present": true,
+        "all_43_references_visible": true,
+        "no_wholly_blank_pages": true,
+        "no_unresolved_reference_tokens_in_text": true,
+        "no_out_of_page_text_spans": true,
+        "no_overfull_stuck_or_undefined_reference_build_warnings": true
+      }
+    },
+    {
+      "path": "resnet_mit_ntt_revision/manuscript/main.pdf",
+      "sha256": "f9dd09db7b68498304744c72381bae6d5aa188c9c695a7bd9fac3bd3f319c3d1",
+      "page_count": 24,
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "notes": [
+        "All 24 pages were actually inspected in six four-page contact sheets; pages 12, 15, 21, 22, 23 and 24 were additionally inspected as individual full-page renders.",
+        "Figures 1-6 and Tables I-VI are present with complete captions. Table II has all 28 rows, with intact headers and uncertainty notation.",
+        "The primary and appendix plots retain all four panels, seven workload labels, legends and visible negative results. TorchONN-compatible panels (a,b) are above in-house panels (c,d).",
+        "Equation (17) on page 15 is split into two aligned rows and stays inside its column, including its label; no overlap with Table IV or the adjacent column remains.",
+        "Author Declarations, Use of AI Tools, Data Availability and references 1-43 are present. The AI declaration is separate from Section IV.A.",
+        "The canonical copy deliberately retains earlier author strikeout and bold revision marks; these were not treated as rendering defects.",
+        "No missing float, clipped text or chart, obscured caption, unintended overlapping content, or wholly blank page was observed. The historical float warnings do not correspond to missing content in this PDF.",
+        "Nonblocking layout observation: page 24 contains only the two short continuation lines of reference 43, split across the two columns. It is a nearly empty bibliography spill page, not lost or clipped text. The coordinator was informed and requested that this observation be retained without further edits; the separately reviewed clean and marked copies have complete references without this spill page."
+      ]
+    },
+    {
+      "path": "resnet_mit_ntt_revision/manuscript/fig/sensitivity/fixed_adc_direct_sensitivity.pdf",
+      "sha256": "dc51aed8199ccd1922ae4d536b3a10eac3cc53ddc200343005951b60fde85d0e",
+      "bytes": 26313,
+      "pages": 1,
+      "reviewed_pages": [
+        1
+      ],
+      "status": "passed",
+      "notes": [
+        "All four panel titles are fully visible; TorchONN-compatible occupies (a,b) on the top row and in-house MZI (c,d) on the bottom row.",
+        "Seven-workload legend includes black ResNet-20 and gold ResNet-56; Direct q=3,4,5,6 markers, axes and percent labels are readable."
+      ]
+    },
+    {
+      "path": "resnet_mit_ntt_revision/manuscript/fig/recovery/fixed_adc_five_app_recovery.pdf",
+      "sha256": "f1887ddc0246d5136d6e0705845db8bcbc916bd5c4b1976b7f0ea810255c87e1",
+      "bytes": 34529,
+      "pages": 1,
+      "reviewed_pages": [
+        1
+      ],
+      "status": "passed",
+      "notes": [
+        "TorchONN-compatible top / in-house bottom, clean left / MIT-NTT right.",
+        "All seven workload ticks and three series (Direct q=6 reference, two-pass q=4 and three-pass q=4) are legible; error bars and complete bar extents fit within the panels."
+      ]
+    },
+    {
+      "path": "resnet_mit_ntt_revision/manuscript/fig/recovery/fixed_adc_q3_stress_recovery.pdf",
+      "sha256": "242aa5ffbf96a79ed6304501c28510647889120bdf5080af0910345a07b46d36",
+      "bytes": 34056,
+      "pages": 1,
+      "reviewed_pages": [
+        1
+      ],
+      "status": "passed",
+      "notes": [
+        "TorchONN-compatible top / in-house bottom, clean left / MIT-NTT right.",
+        "All seven workload ticks and three series at q=3 are legible. Negative MNIST/Fashion-MNIST paired gains are visibly retained below zero; headroom bars and error bars are not clipped."
+      ]
+    },
+    {
+      "path": "resnet_mit_ntt_revision/exports/TableII_accuracy.pdf",
+      "sha256": "28eb774cfc196b673282ffd83c80489c73ac8535488521ef6e6576e938b2dab3",
+      "bytes": 49137,
+      "pages": 2,
+      "reviewed_pages": [
+        1,
+        2
+      ],
+      "status": "passed",
+      "notes": [
+        "Both landscape A4 pages inspected: in-house first, TorchONN-compatible second, 14 data rows each (seven workloads for each environment).",
+        "All numeric columns, plus/minus signs, units, group headings and footnotes are readable without overlap or clipping.",
+        "Clean n=1 entries omit sample SD. Notes distinguish n=3 fixed-gain realizations conditional on one ResNet checkpoint from HAR/ISOLET n=3 clean and n=9 noisy checkpoint/realization combinations.",
+        "Source export receipt verifies all 28 row values and matched paired-gain SD against the full audited aggregates."
+      ]
+    }
+  ],
+  "source_review_receipt_sha256": {
+    "resnet_mit_ntt_revision/review_versions/root_visual_review.json": "2e1596f2a5fe3906ce1d2b6985821538a012a2aa84223d62fd6b4668fa41de32",
+    "resnet_mit_ntt_revision/review_versions/marked_visual_review.json": "b7a8eeb1ebb4648fe1b8b7c4e8e78e0d78895a70851f731ec3bbc278b0c0ba6f",
+    "resnet_mit_ntt_revision/manuscript/canonical_visual_review.json": "089a0057e11462ad5900620692e4c26b3650a54052a8c7bb448851dea57716ae",
+    "resnet_mit_ntt_revision/exports/figure_visual_review.json": "af36c574d32a5160b2e85a57427849f8eadc33dba39c097f0af2a10f162486ba"
+  },
+  "remaining_blocking_findings": [],
+  "notes": [
+    "All delivered clean/marked manuscript, reviewer-response and standalone figure/table PDF pages were visually inspected. The internal canonical author-markup PDF has a short final reference continuation on p24; the delivered clean and marked versions are unaffected."
+  ]
+}

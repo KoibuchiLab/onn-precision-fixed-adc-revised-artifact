@@ -1,0 +1,588 @@
+{
+  "generated_utc": "2026-11-29T00:47:16.063432+00:00",
+  "analysis_script_sha256": "4a30d695000744eb9b6c1b48a6d2ed2a07aa4456bbe2e53548069e313e3fb935",
+  "results_directory": "/workspace/scratch/f607323881b5/resnet_revision/results",
+  "complete_condition_count": 12,
+  "paired_comparison_count": 4,
+  "layer_statistic_rows": 720,
+  "delivery_scope": "The final delivery comprises six conditions for each architecture on the full 10,000-image test set: FP32, 6-bit weights only, Direct q4, two-pass q4, Direct q5, and Direct q6. Three-pass, q3, and ideal-ADC diagnostic modes remain supported optional extensions outside this delivery. Their absence does not make the six-condition primary study incomplete.",
+  "required_conditions": [
+    "fp32",
+    "weight6_only",
+    "direct_q4",
+    "proposed_q4_s2",
+    "direct_q5",
+    "direct_q6"
+  ],
+  "optional_conditions": [
+    "proposed_q4_s3",
+    "direct_q3",
+    "proposed_q3_s2",
+    "proposed_q3_s3",
+    "ideal_adc_q4_s1",
+    "ideal_adc_q4_s2"
+  ],
+  "all_primary_conditions_complete": true,
+  "all_supported_conditions_complete": false,
+  "availability": {
+    "resnet20": {
+      "available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "missing": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "incomplete": [],
+      "adc_stats_missing": [],
+      "required_available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "required_missing_or_incomplete": [],
+      "optional_available": [],
+      "optional_not_run": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "required_complete": true
+    },
+    "resnet56": {
+      "available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "missing": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "incomplete": [],
+      "adc_stats_missing": [],
+      "required_available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "required_missing_or_incomplete": [],
+      "optional_available": [],
+      "optional_not_run": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "required_complete": true
+    }
+  },
+  "missing_comparisons": [
+    {
+      "architecture": "resnet20",
+      "comparison": "q4_three_vs_two",
+      "missing_conditions": [
+        "proposed_q4_s3"
+      ]
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "q3_two_vs_one",
+      "missing_conditions": [
+        "proposed_q3_s2",
+        "direct_q3"
+      ]
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "q3_three_vs_two",
+      "missing_conditions": [
+        "proposed_q3_s3",
+        "proposed_q3_s2"
+      ]
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "ideal_adc_two_vs_one",
+      "missing_conditions": [
+        "ideal_adc_q4_s2",
+        "ideal_adc_q4_s1"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q4_three_vs_two",
+      "missing_conditions": [
+        "proposed_q4_s3"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q3_two_vs_one",
+      "missing_conditions": [
+        "proposed_q3_s2",
+        "direct_q3"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q3_three_vs_two",
+      "missing_conditions": [
+        "proposed_q3_s3",
+        "proposed_q3_s2"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "ideal_adc_two_vs_one",
+      "missing_conditions": [
+        "ideal_adc_q4_s2",
+        "ideal_adc_q4_s1"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "architecture": "resnet20",
+      "condition": "fp32",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/result_fp32.json",
+      "result_sha256": "9c42374ffc6091655f4b187a63b86c9bb91b9909fd971082b9b04a86d14a8fe3",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/predictions_fp32.npz",
+      "prediction_sha256": "435d9b3557ccb6cbf92f32f9e3bf5c3ae364ca8960f333fed632acc68793d619"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "weight6_only",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/result_weight6_only.json",
+      "result_sha256": "c4d5037844ae79a3ae19caeef1d8fa5dd2a404f102c8be8a98942c65fe4a7a1d",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/predictions_weight6_only.npz",
+      "prediction_sha256": "c50d97818db7bd579c81c45a26e5cdddead2d1206db2679cd5358009d5da9b4c"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "direct_q4",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/result_direct_q4.json",
+      "result_sha256": "4105aa7113168df8ce8fed2f8edd04e1534667016cb90f9fa9d257dc83e4c3a4",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/predictions_direct_q4.npz",
+      "prediction_sha256": "b5912193595781b009f0e6d3b52e1e2d21d75bc13e7cb34cad5f0ead77ace561"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "proposed_q4_s2",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/result_proposed_q4_s2.json",
+      "result_sha256": "f7571281c3affb0ae746ed6084e6666a5f4f9473e83a13c8870bcd8f50f57a21",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/predictions_proposed_q4_s2.npz",
+      "prediction_sha256": "d63616f1d7004254c9b9476bae5688208448e1bc360b71a73742deb1bdd0e36a"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "direct_q5",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/result_direct_q5.json",
+      "result_sha256": "46119fc129fd69e7d123efbd13ac52812084c84f60257b0b09927e5d2bbeec08",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/predictions_direct_q5.npz",
+      "prediction_sha256": "d9cbbceab9b8edf11787e38ab2f4e5bec26ad79d689d3eeb4062a13ed4205f45"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "direct_q6",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/result_direct_q6.json",
+      "result_sha256": "3c4030deb46e94976a688f668ec1812641045a3ce674abaa3675820a469a49ad",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet20/predictions_direct_q6.npz",
+      "prediction_sha256": "ac3080f9f0cceb6178afbb15250e6eba9bcc6d4aa654a8fe31c6ec7458c0cb4b"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "fp32",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/result_fp32.json",
+      "result_sha256": "f1fbe9ab9c13dc2ea888a773da1459d5c9325e122f3fda56743d0a5781c684a5",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/predictions_fp32.npz",
+      "prediction_sha256": "719b7bad85b1c32457e767b2dca0eaf297dd4124a20373904070e67b09deff7b"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "weight6_only",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/result_weight6_only.json",
+      "result_sha256": "4d0ef122aa0fe6e6ac2ad3ff44606087f1be86b0b30897eaf96a2ff27181a236",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/predictions_weight6_only.npz",
+      "prediction_sha256": "8ef5c4b4e16d2ef121ecbdbf2f1affe7d93040111dd5c891aca1a41af8aa12db"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "direct_q4",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/result_direct_q4.json",
+      "result_sha256": "5fa3664d3d34fe79a251bc25e8f7803e9674896eb62fd6c5dc276aea00d068be",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/predictions_direct_q4.npz",
+      "prediction_sha256": "7238a24f4c31356ef9b22c49d7d2f04787f48beedf525c07f4470fd44cfd3033"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "proposed_q4_s2",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/result_proposed_q4_s2.json",
+      "result_sha256": "baec1be9a274d4f210c1d0f6b4346fe520f7dfeeeb8ebcb4e028ea0f65c729f3",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/predictions_proposed_q4_s2.npz",
+      "prediction_sha256": "66648d20ad71d2935707ece0ec6943aada778d91940793f46bd7694ef0bf6317"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "direct_q5",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/result_direct_q5.json",
+      "result_sha256": "d45c1e66ae0627039c73448943a8bdc28d8184fe2d2fc0bd737c8798ed434ba4",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/predictions_direct_q5.npz",
+      "prediction_sha256": "b389f81393377a3c590ab28c88286c0b9bbeecff4e58c15735a2499307259d0c"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "direct_q6",
+      "result_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/result_direct_q6.json",
+      "result_sha256": "b435c58d53e6f242ac13efc07659866d0021bd34677d001dc74047854ca4a39d",
+      "prediction_file": "/workspace/scratch/f607323881b5/resnet_revision/results/resnet56/predictions_direct_q6.npz",
+      "prediction_sha256": "cd3d6046ecac39b20e6b2a1adeec3c25d45a6b54b1532be2201176b0d8e5331d"
+    }
+  ],
+  "figures": [
+    "/workspace/scratch/f607323881b5/resnet_revision/results/accuracy_resnet.pdf",
+    "/workspace/scratch/f607323881b5/resnet_revision/results/accuracy_resnet.png"
+  ],
+  "checkpoint_count_per_architecture": 1,
+  "configurations": {
+    "resnet20": {
+      "model": "resnet20",
+      "nparams": 272474,
+      "nconv": 21,
+      "nlinear": 1,
+      "quantized_operators": [
+        "conv1",
+        "layer1.0.conv1",
+        "layer1.0.conv2",
+        "layer1.1.conv1",
+        "layer1.1.conv2",
+        "layer1.2.conv1",
+        "layer1.2.conv2",
+        "layer2.0.conv1",
+        "layer2.0.conv2",
+        "layer2.0.downsample.0",
+        "layer2.1.conv1",
+        "layer2.1.conv2",
+        "layer2.2.conv1",
+        "layer2.2.conv2",
+        "layer3.0.conv1",
+        "layer3.0.conv2",
+        "layer3.0.downsample.0",
+        "layer3.1.conv1",
+        "layer3.1.conv2",
+        "layer3.2.conv1",
+        "layer3.2.conv2",
+        "fc"
+      ],
+      "checkpoint_sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8",
+      "model_source_sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246",
+      "core_source_sha256": "16f1807f2aa9f3a8e27719e5fb0d8267432f86d76099ae94d0cf9618ff0d60dd",
+      "runner_source_sha256": "f19f06933e30be8a400dc13cbe7144b460b57e9240149df30c3c290f3a52f657",
+      "data": "CIFAR-10 official Python archive",
+      "test_n": 10000,
+      "calibration_n": 2048,
+      "batch_size": 64,
+      "threads": 4,
+      "torch": "2.15.0+cpu",
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "conditions": [
+        [
+          "fp32",
+          "fp32",
+          0,
+          1
+        ],
+        [
+          "weight6_only",
+          "weight_only",
+          0,
+          1
+        ],
+        [
+          "direct_q4",
+          "fixed",
+          4,
+          1
+        ],
+        [
+          "proposed_q4_s2",
+          "fixed",
+          4,
+          2
+        ],
+        [
+          "direct_q5",
+          "fixed",
+          5,
+          1
+        ],
+        [
+          "direct_q6",
+          "fixed",
+          6,
+          1
+        ],
+        [
+          "proposed_q4_s3",
+          "fixed",
+          4,
+          3
+        ],
+        [
+          "direct_q3",
+          "fixed",
+          3,
+          1
+        ],
+        [
+          "proposed_q3_s2",
+          "fixed",
+          3,
+          2
+        ],
+        [
+          "proposed_q3_s3",
+          "fixed",
+          3,
+          3
+        ],
+        [
+          "ideal_adc_q4_s1",
+          "ideal_adc",
+          4,
+          1
+        ],
+        [
+          "ideal_adc_q4_s2",
+          "ideal_adc",
+          4,
+          2
+        ]
+      ],
+      "primary_comparison": [
+        "proposed_q4_s2",
+        "direct_q4"
+      ],
+      "preprocessing": {
+        "mean": [
+          0.4914,
+          0.4822,
+          0.4465
+        ],
+        "std": [
+          0.2023,
+          0.1994,
+          0.201
+        ],
+        "uint8_divisor": 255,
+        "augmentation": false
+      },
+      "mapping": "one logical matrix per full convolution patch; no K tiling or phase compilation",
+      "adc_calibration": "training-only exact 99.9th percentile, qx=qw6 sx2, ADC bypass during observation",
+      "timestamp_utc": "2026-11-29T00:26:14Z"
+    },
+    "resnet56": {
+      "model": "resnet56",
+      "nparams": 855770,
+      "nconv": 57,
+      "nlinear": 1,
+      "quantized_operators": [
+        "conv1",
+        "layer1.0.conv1",
+        "layer1.0.conv2",
+        "layer1.1.conv1",
+        "layer1.1.conv2",
+        "layer1.2.conv1",
+        "layer1.2.conv2",
+        "layer1.3.conv1",
+        "layer1.3.conv2",
+        "layer1.4.conv1",
+        "layer1.4.conv2",
+        "layer1.5.conv1",
+        "layer1.5.conv2",
+        "layer1.6.conv1",
+        "layer1.6.conv2",
+        "layer1.7.conv1",
+        "layer1.7.conv2",
+        "layer1.8.conv1",
+        "layer1.8.conv2",
+        "layer2.0.conv1",
+        "layer2.0.conv2",
+        "layer2.0.downsample.0",
+        "layer2.1.conv1",
+        "layer2.1.conv2",
+        "layer2.2.conv1",
+        "layer2.2.conv2",
+        "layer2.3.conv1",
+        "layer2.3.conv2",
+        "layer2.4.conv1",
+        "layer2.4.conv2",
+        "layer2.5.conv1",
+        "layer2.5.conv2",
+        "layer2.6.conv1",
+        "layer2.6.conv2",
+        "layer2.7.conv1",
+        "layer2.7.conv2",
+        "layer2.8.conv1",
+        "layer2.8.conv2",
+        "layer3.0.conv1",
+        "layer3.0.conv2",
+        "layer3.0.downsample.0",
+        "layer3.1.conv1",
+        "layer3.1.conv2",
+        "layer3.2.conv1",
+        "layer3.2.conv2",
+        "layer3.3.conv1",
+        "layer3.3.conv2",
+        "layer3.4.conv1",
+        "layer3.4.conv2",
+        "layer3.5.conv1",
+        "layer3.5.conv2",
+        "layer3.6.conv1",
+        "layer3.6.conv2",
+        "layer3.7.conv1",
+        "layer3.7.conv2",
+        "layer3.8.conv1",
+        "layer3.8.conv2",
+        "fc"
+      ],
+      "checkpoint_sha256": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b",
+      "model_source_sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246",
+      "core_source_sha256": "16f1807f2aa9f3a8e27719e5fb0d8267432f86d76099ae94d0cf9618ff0d60dd",
+      "runner_source_sha256": "f19f06933e30be8a400dc13cbe7144b460b57e9240149df30c3c290f3a52f657",
+      "data": "CIFAR-10 official Python archive",
+      "test_n": 10000,
+      "calibration_n": 2048,
+      "batch_size": 64,
+      "threads": 4,
+      "torch": "2.15.0+cpu",
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "conditions": [
+        [
+          "fp32",
+          "fp32",
+          0,
+          1
+        ],
+        [
+          "weight6_only",
+          "weight_only",
+          0,
+          1
+        ],
+        [
+          "direct_q4",
+          "fixed",
+          4,
+          1
+        ],
+        [
+          "proposed_q4_s2",
+          "fixed",
+          4,
+          2
+        ],
+        [
+          "direct_q5",
+          "fixed",
+          5,
+          1
+        ],
+        [
+          "direct_q6",
+          "fixed",
+          6,
+          1
+        ],
+        [
+          "proposed_q4_s3",
+          "fixed",
+          4,
+          3
+        ],
+        [
+          "direct_q3",
+          "fixed",
+          3,
+          1
+        ],
+        [
+          "proposed_q3_s2",
+          "fixed",
+          3,
+          2
+        ],
+        [
+          "proposed_q3_s3",
+          "fixed",
+          3,
+          3
+        ],
+        [
+          "ideal_adc_q4_s1",
+          "ideal_adc",
+          4,
+          1
+        ],
+        [
+          "ideal_adc_q4_s2",
+          "ideal_adc",
+          4,
+          2
+        ]
+      ],
+      "primary_comparison": [
+        "proposed_q4_s2",
+        "direct_q4"
+      ],
+      "preprocessing": {
+        "mean": [
+          0.4914,
+          0.4822,
+          0.4465
+        ],
+        "std": [
+          0.2023,
+          0.1994,
+          0.201
+        ],
+        "uint8_divisor": 255,
+        "augmentation": false
+      },
+      "mapping": "one logical matrix per full convolution patch; no K tiling or phase compilation",
+      "adc_calibration": "training-only exact 99.9th percentile, qx=qw6 sx2, ADC bypass during observation",
+      "timestamp_utc": "2026-11-29T00:26:13Z"
+    }
+  }
+}

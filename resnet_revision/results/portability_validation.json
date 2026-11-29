@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "torch_version": "2.15.0+cpu",
+  "numpy_version": "2.3.5",
+  "seed": 127,
+  "checks": {
+    "check_fp32_convolution": {
+      "max_abs_error": 2.384185791015625e-07,
+      "configurations": 3
+    },
+    "check_scalar_linear_and_adc_order": {
+      "max_abs_error": 5.040849959669913e-08,
+      "adc_per_pass_counterexample": 0.09843750298023224,
+      "incorrect_single_adc": 0.1142857142857143,
+      "adc_value_count": 18
+    },
+    "check_scalar_convolution": {
+      "max_abs_error": 6.556510934174753e-08,
+      "configurations": 3,
+      "adc_value_counts": [
+        360,
+        108,
+        108
+      ]
+    },
+    "check_bias_once_and_zero_input": {
+      "bias_exact": true,
+      "zero_input_finite": true
+    },
+    "check_batch_invariance": {
+      "max_abs_error": 0.0,
+      "linear_and_conv": true
+    },
+    "check_tail_quantile": {
+      "cases": [
+        {
+          "quantile": 0.5,
+          "ties": false,
+          "actual": 0.5983686149120331,
+          "reference": 0.5983686149120331,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 0.5,
+          "ties": true,
+          "actual": 0.5,
+          "reference": 0.5,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 0.9,
+          "ties": false,
+          "actual": 1.5846317768096925,
+          "reference": 1.5846317768096925,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 0.9,
+          "ties": true,
+          "actual": 1.5,
+          "reference": 1.5,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 0.999,
+          "ties": false,
+          "actual": 3.428779461145412,
+          "reference": 3.428779461145412,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 0.999,
+          "ties": true,
+          "actual": 2.5,
+          "reference": 2.5,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 1.0,
+          "ties": false,
+          "actual": 2.986379384994507,
+          "reference": 2.986379384994507,
+          "absolute_error": 0.0
+        },
+        {
+          "quantile": 1.0,
+          "ties": true,
+          "actual": 3.0,
+          "reference": 3.0,
+          "absolute_error": 0.0
+        }
+      ],
+      "max_abs_error": 0.0
+    },
+    "check_upstream_linear": {
+      "configurations": 7,
+      "max_abs_error": 0.0,
+      "source": "/workspace/scratch/f607323881b5/resnet_revision/reference-artifact/code/torchonn/Torchonn_fixed_adc_materialized.py"
+    }
+  }
+}

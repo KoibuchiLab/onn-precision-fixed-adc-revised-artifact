@@ -1,0 +1,89 @@
+{
+  "source": "Bandyopadhyay et al., Nature Photonics 18(12), 1335-1343 (2024)",
+  "paper_doi": "10.1038/s41566-024-01567-z",
+  "paper_url": "https://www.nature.com/articles/s41566-024-01567-z",
+  "dataset_doi": "10.6084/m9.figshare.27174468.v1",
+  "dataset_api": "https://api.figshare.com/v2/articles/27174468",
+  "data_url": "https://ndownloader.figshare.com/files/49621587",
+  "author_plot_url": "https://ndownloader.figshare.com/files/49760358",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "raw_file": "Fig2.h5",
+  "raw_sha256": "f2b65e83b2a6c8f0df7af8322b290eb6ddf142471252ee60e4831b8ba068a7d5",
+  "author_plot_sha256": "67370b5e237d00f198ed5fa831e4cccab8dc4a2c14a9b98fc90a095f8c51ada4",
+  "selected_array": "Corrected matrices",
+  "source_shape": [
+    2500,
+    6,
+    6
+  ],
+  "axis_semantics": "axis 1 indexes output ports, axis 2 indexes input columns; normalize each input column over output ports",
+  "normalization": "J = max(raw_current, 0); P = J / sum(J, axis=1, keepdims=True); g = diagonal(sqrt(P))",
+  "ideal_reference": "Identity basis response when a programmed U receives columns of U-dagger; the author fidelity is trace(sqrt(P))/6.",
+  "pool_file": "diagonal_amplitude_retention.npy",
+  "pool_dtype": "float64",
+  "pool_shape": [
+    15000
+  ],
+  "pool_sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+  "pool_byte_identical_to_prior": true,
+  "source_statistics": {
+    "raw_sha256": "f2b65e83b2a6c8f0df7af8322b290eb6ddf142471252ee60e4831b8ba068a7d5",
+    "selected_array": "Corrected matrices",
+    "raw_shape": [
+      2500,
+      6,
+      6
+    ],
+    "normalization": "J = max(raw_current, 0); P = J / sum(J, axis=1, keepdims=True); g = diagonal(sqrt(P))",
+    "raw_negative_fraction": 0.5405666666666666,
+    "diagonal_amplitude_retention": {
+      "n": 15000,
+      "mean": 0.9892698873408184,
+      "sd_population": 0.017360885547436863,
+      "rms": 0.98942221035628,
+      "min": 0.78347485794117,
+      "max": 1.0,
+      "quantile_probabilities": [
+        0.001,
+        0.01,
+        0.05,
+        0.5,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "quantiles": [
+        0.8537749122032773,
+        0.9156417565230642,
+        0.9566405755136964,
+        0.9958086484061385,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "matches_prior_pool_digest": true,
+    "mean_normalized_to_one": false
+  },
+  "transfer": {
+    "target": "original native complex-ONN five-workload evaluation",
+    "mapping": "observed_partial[l,j] = g_layer[l,j] * clean_partial[l,j]",
+    "location": "after the native optical linear output and before the unchanged fixed ADC",
+    "gain_draw_rule": "One independently sampled real gain per target layer/output port/realization, held fixed across inputs, interface bit widths, residual passes and direct/decomposed methods.",
+    "complex_rule": "The same real coefficient multiplies the real and imaginary components.",
+    "runtime_cast": "Optional once-only float64-to-float32 cast before gain sampling/application in the native runtime.",
+    "mean_normalized_to_one": false,
+    "units": "Dimensionless retained field magnitude in the intended output mode; source column normalization removes global insertion loss.",
+    "interpretation": "Static diagonal amplitude-retention sensitivity proxy from corrected measured intensity data; not a reconstructed coherent operator."
+  },
+  "phase_or_sign_present_in_source": false,
+  "temporal_repeats_at_fixed_operator_present": false,
+  "limitations": [
+    "Field phase and sign are not measured in these current/intensity matrices and must not be inferred from their square roots.",
+    "The diagonal proxy omits coherent off-diagonal leakage, diagonal phase errors and global insertion loss.",
+    "The 2500 programmed operators do not identify temporal drift or per-pass stochastic variation.",
+    "Source cross-port and cross-operator dependencies are not retained by marginal gain sampling.",
+    "The data-derived gain pool and its diagonal-only transfer are separate: the transfer is an explicit sensitivity-model assumption."
+  ]
+}

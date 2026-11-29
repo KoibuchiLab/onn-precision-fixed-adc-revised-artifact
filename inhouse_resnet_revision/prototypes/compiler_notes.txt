@@ -1,0 +1,142 @@
+Native-MZI compilation of pretrained real ResNet weights
+=======================================================
+
+Purpose and scope
+-----------------
+The original in-house code trains the phases of one lossless, masked mesh per
+layer. A general pretrained convolution weight matrix is not a partial unitary.
+This compiler therefore extends that optical operator with a fixed 32-mode tiled
+SVD realization. It retains the original MZI two-mode transfer, ordering, and
+phase quantizer, while explicitly adding unit-modulus diagonal phase screens,
+singular-value attenuation, and a common tile gain. It does not quantize the
+entries of the pretrained real weight matrix.
+
+Each flattened convolution or classifier weight is partitioned in the ordinary
+row/column order into at most 32-by-32 tiles. Edge tiles are zero-padded to 32.
+For padded tile W, NumPy float64 SVD gives W=U diag(s) Vt. Define g=max(s), or
+g=1 for the all-zero tile, and a=s/g. The optical amplitude modulation a lies in
+[0,1]; the common gain g restores the original magnitude electronically. Every
+tile uses two full 32-mode meshes, each with 496 active MZIs. Summation of tiles,
+and any ResNet nonlinear operations, remain a declared electronic stage.
+
+Exact original primitive and orientation
+----------------------------------------
+Let h=theta/2. The original C cell is
+
+  N(theta,phi) = i exp(i h) [[sin(h) exp(i phi), cos(h) exp(i phi)],
+                            [cos(h),           -sin(h)          ]].
+
+It acts on column vectors. In each native column c, pairs are (2r,2r+1) for even
+c and (2r+1,2r+2) for odd c. The corresponding parameter tensor is indexed
+[row, column, theta_or_phi], of shape [n/2,n,2]. The last tensor row of every
+odd column is inactive and contains zeros. The compiler's mask agrees exactly
+with the original C full-output mask. In the Python training script the same
+operation is represented with row-vector storage; transpose conventions must
+not be mixed when passing a transfer matrix into a GEMM implementation.
+
+The standard Clements MZI used by Strawberry Fields has its external phase on
+the input, so its two-mode transfer S equals N transposed. Its decomposition
+gives T=Dout S_K ... S_1. Directly substituting native cells would be incorrect.
+Reversing a transposed decomposition would also produce an odd-first schedule
+for even n. Instead the compiler uses this exact phase-gauge identity:
+
+  diag(da,db) S(theta,phi)
+    = N(theta,arg(da)-arg(db)) diag(db exp(i phi), db).
+
+Applying the identity from the last cell backward moves the terminal diagonal
+to the input while preserving all cell pair dependencies. Commuting only cells
+on disjoint modes, the earliest allowed alternating-column schedule fills the
+original native even-first n-column mesh. The resulting API convention is
+
+  target = native_mesh(phases) @ diag(exp(i*input_phase)).
+
+Thus the necessary auxiliary phase screen belongs at the INPUT boundary of
+each native mesh. The returned phases and input_phase are principal values in
+[-pi,pi). This gauge is selected deterministically before any calibration or
+test inference. It is not optimized using measured task accuracy.
+
+API
+---
+  compile_unitary(U) -> dict
+      phases: float64 [n/2,n,2]
+      input_phase: float64 [n]
+      mask: bool [n/2,n]
+      reconstruction_error, unitary_error, orientation
+
+  reconstruct_unitary(compiled) -> complex128 [n,n]
+
+  compile_real_tile(W,tile_size=32) -> dict
+      u, vt: compiled unitary dictionaries
+      sigma: passive amplitude vector [32]
+      gain: scalar electronic restoration gain
+      original_shape, tile_size, reconstruction_error
+
+  reconstruct_real_tile(compiled) -> complex128 original-shape array
+
+Quantization contract
+---------------------
+The compiler itself performs no low-bit quantization. The original native C
+path rounds both theta and phi using one maximum-absolute-value scale over
+active controls in each mesh, with nearbyint in double precision and float32
+storage. The C phase precision is therefore not the same as effective-weight
+entry precision. A bit count of zero bypasses native phase quantization;
+32 uses the actual native 32-bit quantizer and is not a literal bypass.
+
+The auxiliary input screen and passive sigma did not exist in the original
+single-mesh layer. Their precision policy must be stated separately by the
+runner. A natural declared extension is to quantize each screen with its own
+maximum-absolute phase scale at the same nominal phase bit count, and to hold
+sigma/gain ideal and stationary. Compilation and calibration must not change
+between direct and residual-pass interface conditions at a given phase setting.
+
+A phase-quantized USV transfer generally has an imaginary part. The evaluation
+must define its coherent readout and subsequent real-component selection before
+electronic ResNet operations. This is a different neural architecture from the
+original trained complex-activation/power-readout network, despite reusing its
+optical primitive. In a fixed, linear, noise-free block, applying a cached
+transfer matrix built by native basis-vector propagation is algebraically
+equivalent to repeated native vector propagation; this is a simulation speedup,
+not effective-weight entry quantization.
+
+Validation performed before task inference
+------------------------------------------
+1. native_clements.py regenerates compiler_validation.json: 60 float64 cases,
+   including identity, real orthogonal and complex unitary matrices at n=2,4,8,
+   16,32 and dense, zero, rank-one and edge-shaped real tiles. All reconstructed
+   to maximum absolute error <=2.884e-14, against a required 1e-10 threshold.
+2. validate_compiler_native.py regenerates compiler_native_validation.json:
+   60 native-C cases at phase bits 0,6,12,32. The native complex64 transfer was
+   compared with a separate complex128 propagation using the C-returned
+   quantized controls. Worst discrepancy was 5.450e-7.
+3. The same script checked 32 actual ResNet-20/56 tiles covering every distinct
+   flattened weight shape and its edge tile. Native float32 USV reconstruction
+   had worst absolute error 1.619e-6. It used ideal input screens only to isolate
+   the native original cell behavior; this does not prescribe inference-screen
+   quantization. Checkpoint hashes are retained per case in the JSON.
+
+The C harness includes the original onn.c snapshot without alteration, enforced
+by SHA256 a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818.
+Its parent provenance identifies artifact commit
+4f25499b4ff59964d05cd26442b6a28cad693ec9.
+
+Primary references and retained software provenance
+--------------------------------------------------
+W. R. Clements et al., Optimal design for universal multiport interferometers,
+Optica 3, 1460-1465 (2016), DOI 10.1364/OPTICA.3.001460.
+https://doi.org/10.1364/OPTICA.3.001460
+https://arxiv.org/abs/1603.08788
+
+Y. Shen et al., Deep learning with coherent nanophotonic circuits,
+Nature Photonics 11, 441-446 (2017), DOI 10.1038/nphoton.2017.93.
+This is the general SVD/USV optical realization already cited by the manuscript.
+https://www.nature.com/articles/nphoton.2017.93
+https://arxiv.org/abs/1610.02365
+
+Strawberry Fields, Xanadu Quantum Technologies Inc., decompositions.py,
+commit 162125d8ad5fd5488322a30c520253189596adf5. Apache License 2.0.
+https://github.com/XanaduAI/strawberryfields/tree/162125d8ad5fd5488322a30c520253189596adf5
+https://strawberryfields.readthedocs.io/en/latest/_modules/strawberryfields/decompositions.html
+The exact reference source, license, source URL, and SHA256 values are retained
+in this prototypes directory and compiler_source_manifest.json. The adapted
+compiler changes are described in its module header. No Strawberry Fields
+installation is needed for compilation or verification.

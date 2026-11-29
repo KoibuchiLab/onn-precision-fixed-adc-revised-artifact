@@ -1,0 +1,58 @@
+CANDIDATE REPAIRS OF INHERITED CITATION PLACEHOLDERS
+Checked: 2026-11-29. No manuscript, inference, or results files were changed.
+
+ADD_thermo_optic
+Harris et al., Optics Express 22(9), 10487-10493 (2014),
+DOI 10.1364/OE.22.010487.
+Primary author reprint: https://arxiv.org/pdf/1410.3616
+Metadata: https://arxiv.org/abs/1410.3616
+Verified measurement: -3 dB phase-shifter modulation bandwidth
+130.0 +/- 5.59 kHz (abstract and Device Characterization).
+Table I lists 2.69 microseconds using the single-pole 0.35/f_3dB
+conversion for rise/fall response. This is not a directly measured
+settling time for an entire calibrated mesh. The proposed replacement
+therefore compares the measured thermal bandwidth with a demonstrated
+input symbol rate, without claiming a universal full-mesh settling time.
+
+ADD_highspeed_bits: preferred narrow example
+Wu et al., Light: Science & Applications 15, 154 (6 March 2026),
+DOI 10.1038/s41377-026-02183-y.
+Primary publisher: https://www.nature.com/articles/s41377-026-02183-y
+The experimental discussion associated with Fig. 4 tests 120,000 random
+inputs in [0,1] at 10, 15, 20, and 30 GBaud, with four fixed weights
+[0.90,0.54,0.61,0.76]. It reports 4.1-4.8 equivalent bits from the
+standard deviations of measured-versus-calculated weighting outputs.
+These are computation-error measurements, not nominal ADC resolution.
+The separate static weight-setting accuracy exceeding 7 bits must not
+be substituted for the high-speed computation result. Use the stated
+GBaud units; do not silently relabel them converter sampling rates.
+
+Why the inherited general wording needs narrowing
+Xing et al., Nature Communications 16, 6097 (2 July 2025),
+DOI 10.1038/s41467-025-61495-6.
+Primary publisher: https://www.nature.com/articles/s41467-025-61495-6
+The discussion of Fig. 4e reports approximately 7 computation bits at
+10 GBaud and 5.5 bits at 50 GBaud for multiplication, addition,
+subtraction, and MAC. Fig. 4f gives an addition example with 4096
+operations, error standard deviation 0.0984, and reported 7.12-bit
+precision. The experiment used an 8-bit AWG and a 12-bit oscilloscope;
+system computation precision is therefore distinct from those widths.
+These observations support platform-dependent precision/rate behavior,
+not a universal 3-5-bit limit. They also do not establish that every
+deployed accelerator must expose a low-resolution interface. State
+fixed low interface resolution as this paper's operating assumption.
+
+Candidate BibTeX: candidate_references.bib
+Candidate substitution fragments: proposed_replacements.tex
+The adjoining Walden/SNR claims were not independently audited here.
+No candidate claims that these papers demonstrate the present MZI model.
+
+Retrieval audit (primary web reference identifiers for the coordinating
+agent to reopen before using citations in a final response):
+Harris metadata: turn599067905view0; PDF: turn521818388view1.
+Wu measurement and metadata: turn483567548search1; turn932888893search0.
+Xing measurements: turn804253757search1; hardware: turn828177307search0;
+Xing author affiliations and bibliographic metadata: turn483567548search0.
+Publisher HTML/PDF direct opens intermittently failed on a Nature cookie
+redirect; the cited passages were returned by primary-domain search
+retrieval. No access restriction was bypassed.

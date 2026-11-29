@@ -1,0 +1,88 @@
+\subsection{Extension to Deeper Residual Networks on CIFAR-10}
+\label{subsec:resnet_extension}
+
+To evaluate the method beyond the original shallow networks, we add
+CIFAR-10~\cite{krizhevsky2009cifar} experiments using deep residual
+networks~\cite{he2016resnet}.  We use one released pretrained checkpoint
+each for CIFAR-10 ResNet-20 and ResNet-56~\cite{chen2026cifar_models},
+without additional training or quantization-aware fine-tuning.
+The extension applies the materialized effective-matrix evaluation to
+all 21 and 57 convolution operators, respectively, including the two
+learned projection shortcuts in each network, and to each network's
+final fully connected classifier.  The nominal network depths exclude
+these shortcut projections.  Batch normalization in evaluation mode,
+ReLU, residual addition, and pooling remain digital FP32 operations.
+
+Each unfolded convolution patch is treated as one input vector in
+Eqs.~\eqref{eq:bfp_scale}--\eqref{eq:adc_quantized_accumulation}.
+Its residual passes have separate power-of-two input scales, and all
+passes reuse the same weight matrix.  We use the original symmetric
+signed quantizer, a single layer-wide maximum-absolute-value weight
+scale at $q_w=6$, and a bias added once after digital accumulation.
+Direct inference uses $s_x=1$ and the proposed mode uses $s_x=2$.
+
+ADC calibration uses the first 2,048 images of the official training
+set in dataset order, without augmentation.  The observer executes
+$q_x=q_w=6$, $s_x=2$ input decomposition, collects every absolute
+pre-ADC partial component, and sets one full scale per layer to the
+exact 99.9th percentile.  As in the original materialized artifact,
+ADC quantization is bypassed during observation; the quantile is
+computed from pre-ADC values.  The resulting scales are frozen and
+shared by all tested fixed-ADC modes.  No test image is used for
+range selection or parameter tuning.  All conditions use the same
+checkpoint, preprocessing, and complete 10,000-image official test set.
+
+\begin{table}[!t]
+  \centering
+  \caption{CIFAR-10 top-1 test accuracy (\%) on all 10,000 test images.
+  One pretrained checkpoint is used per architecture.  Direct uses
+  $s_x=1$; the two-pass mode uses $s_x=2$.  All quantized rows use
+  $q_w=6$.  The weight-only row retains FP32 inputs and readout.}
+  \label{tab:cifar10_resnet_extension}
+  \begin{tabular}{lrr}
+    \hline
+    Mode & ResNet-20 & ResNet-56 \\
+    \hline
+FP32 & 92.60 & 94.37 \\
+$q_w=6$ only & 92.22 & 94.22 \\
+Direct $q=6$ & 91.86 & 93.91 \\
+Direct $q=5$ & 90.09 & 92.03 \\
+Direct $q=4$ & 76.44 & 83.25 \\
+Two-pass $q=4$ & 85.66 & 89.50 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/resnet/accuracy_resnet.pdf}
+  \caption{CIFAR-10 accuracy of the deeper-network extension, with
+  all convolution and classifier operators evaluated.  Direct and
+  two-pass modes share six-bit weights and the same training-calibrated
+  ADC ranges.  Error bars are 95\% Wilson intervals over test images
+  conditional on one pretrained checkpoint, not variability across
+  training seeds.}
+  \label{fig:cifar10_resnet_extension}
+\end{figure*}
+
+Table~\ref{tab:cifar10_resnet_extension} and
+Fig.~\ref{fig:cifar10_resnet_extension} report the six evaluated conditions.
+For ResNet-20, Direct four-bit accuracy is 76.44\% and two-pass four-bit accuracy is 85.66\%, a paired change of +9.22 percentage points (95\% confidence interval 8.41--10.03).
+For ResNet-56, Direct four-bit accuracy is 83.25\% and two-pass four-bit accuracy is 89.50\%, a paired change of +6.25 percentage points (95\% confidence interval 5.59--6.93).
+The paired intervals use 20,000 bootstrap resamples of joint correctness
+outcomes for the same test images (seed 20261129).  They quantify test-image
+sampling uncertainty conditional on the checkpoint and frozen calibration;
+they do not estimate variation across training seeds or calibration sets.
+The two-pass four-bit results remain below Direct five-bit inference by 4.43 and 2.53 percentage points, respectively. Thus, the recovered input precision does not remove the errors retained by the six-bit weights and fixed four-bit ADCs.
+
+These experiments extend the algorithm-level evidence to deeper
+convolutional and residual computation.  They do not constitute
+phase-compiled or device-noise simulations: each full convolution
+reduction is represented by one logical effective matrix, without
+physical MZI tiling.  There is no fundamental algorithmic restriction
+to the sizes of the original networks, but implementation cost and
+error accumulation depend on the architecture and hardware mapping.
+ImageNet-scale workloads, BERT and other Transformer networks, and
+physical mesh compilation and tiling remain untested here.  No hardware
+latency or energy advantage is inferred from these accuracy experiments.
+

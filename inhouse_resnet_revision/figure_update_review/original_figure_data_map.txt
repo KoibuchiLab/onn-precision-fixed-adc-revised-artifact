@@ -1,0 +1,280 @@
+ORIGINAL FIG. 2 / FIG. 3 / TABLE II: READ-ONLY INVENTORY
+Date: 2026-11-29 UTC
+Scope: planning the requested Stanford/NTT empirical-error extension.
+No original source, prior deliverable, running inference code, or measured
+result has been changed. No new error-model evaluation is claimed here.
+
+1. Exact identities in both manuscript versions
+
+The original source/main.aux and prior revision source/main_with_resnet.aux
+both resolve:
+
+  fig:fixed_qw_sensitivity -> Figure 2, page 8
+  fig:aligned_recovery     -> Figure 3, page 8
+  tab:fixed_adc_accuracy   -> Table II, page 9
+
+PDF text extraction from source/main.pdf and
+resnet_revision/manuscript/main_with_resnet.pdf confirms the same Fig. 2/3
+captions and original five-workload content. Adding the ResNet subsection
+has not changed these numbers or their source figures.
+
+Figure 2
+  Label: fig:fixed_qw_sensitivity
+  Source: fig/sensitivity/fixed_adc_direct_sensitivity.pdf
+  Caption: Noise-free Direct accuracy under training-calibrated fixed ADC ranges.
+  Panels: (a) TorchONN; (b) In-house MZI-ONN.
+  Five traces per panel: MNIST, Fashion-MNIST, RadChar-Small, UCI HAR, ISOLET.
+  Abscissa: Direct q=3,4,5,6 and unquantized high precision.
+  Finite conditions: qx=qy=q, nominal simulator-local qw=6, sx=1.
+  High precision: input, weight and ADC quantization disabled.
+  Current figure SHA256:
+    cfa35312f3252bb36f53e8fa3dc06251476d59a56c9f611ec0cdd62e25f93935
+
+Figure 3
+  Label: fig:aligned_recovery
+  Source: fig/recovery/fixed_adc_five_app_recovery.pdf
+  Caption: Paired changes under training-calibrated fixed ADC ranges.
+  Panels (a,b): q=4 main comparison, TorchONN and In-house respectively.
+  Panels (c,d): q=3 stress test, TorchONN and In-house respectively.
+  Five workload groups in each panel, in the same order as Figure 2.
+  Three bars per workload:
+    Direct q=6 headroom = accuracy(q6,sx1)-accuracy(q,sx1)
+    Proposed sx=2 gain = accuracy(q,sx2)-accuracy(q,sx1)
+    Proposed sx=3 gain = accuracy(q,sx3)-accuracy(q,sx1)
+  Zero is same-bit Direct. All differences are percentage points.
+  Current figure SHA256:
+    465520733405b96b69609079599a1ace387472744b48ae1f602383da7edf3338
+
+Table II
+  Label: tab:fixed_adc_accuracy
+  Located directly in main.tex; no separate table include is used.
+  Ten rows: two simulator paths times five workloads.
+  Columns: Simulator, Workload, Direct q4, Proposed q4 sx2,
+           Gain, Direct q5, Direct q6.
+  All finite columns use the same checkpoint and frozen ADC ranges.
+  Caption also defines the source columns used for recovered-gap rho5.
+  Every tabulated two-decimal value matches the combined CSV below.
+
+Both figure PDFs are byte-identical between source/ and the delivered
+resnet_revision/manuscript/ copies. The preserved native manuscript
+dependencies contain those same original figures.
+
+2. Correct figure input and generator
+
+Artifact root: upstream-artifact/
+Artifact commit: 4f25499b4ff59964d05cd26442b6a28cad693ec9
+
+Correct generator:
+  scripts/figures/build_fixed_adc_five_app_figures.py
+
+Exact current input:
+  results/fixed_adc_bfp_20260810/q3_sx3_extension_20260811/
+    fixed_adc_q3_sx3_combined_results.csv
+  10 rows, 3,999 bytes, SHA256:
+    e44ae86553fdfb0dbd79b260c0352e46a0ade3cd177f126913721142f30495fe
+
+Do not substitute scripts/figures/build_figure2_sensitivity.py or
+build_figure3_recovery.py. Those older generators target different retained
+cohorts/protocols; the dated fixed-ADC extension README gives the current
+generator and input explicitly.
+
+Current input fields used for Figure 2:
+  direct_q3, direct_q4, direct_q5, direct_q6, high_precision.
+
+Current Figure 3 fields:
+  direct_q6, direct_q3/direct_q4,
+  gain_q3x2, gain_q3x3, gain_q4x2, gain_q4x3,
+  their corresponding *_sd fields.
+
+Table II can be regenerated from:
+  direct_q4, proposed_q4x2, gain_q4x2, direct_q5, direct_q6.
+
+The plotting input is sufficient to redraw the old figures without datasets
+or checkpoints. It cannot supply unseen hardware-error outcomes.
+
+3. Raw provenance and existing uncertainty
+
+Root for these paths: upstream-artifact/results/fixed_adc_bfp_20260810/
+
+  legacy_three/{inhouse,torchonn}/raw_results.csv
+    33 rows per path: three checkpoints times eleven original modes.
+  har_isolet/{inhouse,torchonn}/raw_results.csv
+    66 rows per path: six checkpoints times eleven original modes.
+  Corresponding summary.csv, paired_gains.csv, calibrated_ranges.csv,
+    adc_stats.csv, configuration.json, provenance.json and REPORT.md.
+
+The additional q3 sx3 cohort is under q3_sx3_extension_20260811/:
+  inhouse/raw_results.csv: 27 rows, nine checkpoints times q3 sx1/2/3.
+  torchonn_legacy/raw_results.csv: 36 rows, three checkpoints times twelve modes.
+  torchonn_har_isolet/raw_results.csv: 72 rows, six checkpoints times twelve modes.
+  Corresponding ranges, summaries, paired gains and raw-program records exist.
+  Its README reports that rerun q3 Direct and sx2 controls match retained
+  combined-table accuracies to maximum absolute difference 3.69e-11.
+
+HAR and ISOLET seeds 0,1,2 are independent trained checkpoints. They are NOT
+noise/evaluation repetitions. Figure 3 error bars are sample SDs of paired
+accuracy differences across those three trained checkpoints; the three
+legacy datasets each have one checkpoint and no seed-variation estimate.
+
+There is an inherited Figure 2 text/plot mismatch: main.tex says HAR/ISOLET
+means and sample SDs are shown, but build_sensitivity() deliberately plots
+means without error bars. The raw per-checkpoint results contain everything
+needed to add mean +/- sample SD at each Direct/high-precision condition.
+The new version should plot those SDs and identify n=3 checkpoints clearly.
+
+If the new empirical models introduce realization seeds, retain separate
+training_seed and error_realization_seed fields. Do not pool them under a
+generic n_seeds field or call repeated errors additional trained models.
+Paired recovery must use the same checkpoint and a deliberately coupled
+realization schedule; error bars must state which source of variation they
+summarize. Preserve original q3 stress-test losses as well as positive gains.
+
+4. Checkpoints, architectures, and model semantics
+
+All 24 model files listed in CHECKPOINT_INVENTORY.csv exist locally and match
+their exact recorded byte sizes and SHA256s. They represent 18 model
+configurations, not 24 independent checkpoints: six HAR/ISOLET in-house
+checkpoints have both .bin and .pt exports.
+
+TorchONN (nine configurations):
+  MNIST seed0; Fashion-MNIST seed1; RadChar-Small seed3;
+  HAR seeds0,1,2; ISOLET seeds0,1,2.
+  checkpoints/torchonn/<dataset>/seed<seed>/*.pt
+  Real MLP input784 (legacy) or64 (HAR/ISOLET), hidden256 ReLU, then
+  classes10/10/5/6/26. Weight storage uses 8x8 miniblocks.
+  All evaluated checkpoints are onn_mode='weight'. The authoritative trained
+  values are fc1.base.weight/fc2.base.weight and biases.
+  Although phase_U/phase_S/phase_V and U/S/V buffers exist, they are stale or
+  uninitialized for this mode: selected stored U diag(S) V reconstructions
+  differ from the trained weight by relative norm approximately1 (up to5.54),
+  and MNIST phase_U is identically zero. Do not interpret these buffers as
+  trained or calibrated hardware phases.
+
+In-house (nine configurations):
+  Legacy datasets seed0; HAR and ISOLET seeds0,1,2.
+  checkpoints/inhouse/<dataset>/seed<seed>/*.bin
+  .bin stores three native theta/phi arrays plus nonlinear activation and
+  shift parameters; the C source specifies the binary order.
+  Legacy full mesh port counts are392,32,32, with retained outputs32,32,10.
+  RadChar has5 active class outputs in the last10; HAR has6 active outputs
+  in the last10. HAR full mesh sizes32,32,32. ISOLET uses32,32,32 with26
+  active outputs in a32-output final mesh. Real inputs are packed pairwise
+  into complex modes. Nonlinearity is the original complex AIST path and
+  the final readout uses optical power.
+  Active MZI cells: legacy44416+496+386; HAR496+496+386; ISOLET496*3.
+
+Exact runners for the retained fixed-ADC cohorts:
+  code/inhouse/scripts/run_inhouse_fixed_adc_legacy.py
+  code/inhouse/scripts/run_inhouse_fixed_adc_har_isolet.py
+  code/torchonn/Torchonn_fixed_adc_legacy.py
+  code/torchonn/Torchonn_fixed_adc_har_isolet.py
+  code/torchonn/Torchonn_fixed_adc_materialized.py (effective-weight core)
+
+The original C AWGN hook adds independent Gaussian components to optical
+outputs; the heterogeneous-fault path is an abstract fault/ABFT model.
+Neither is already a Stanford measured complex-residual model or an
+MIT/NTT intensity-derived static-gain model. Existing fixed-ADC results
+disable these noise/fault paths. Internal coupler/phase-device models would
+require explicit phase compilation in the TorchONN materialized path.
+Empirical pre-ADC output residual/gain models can instead be attached to
+both existing paths without pretending the stale phase buffers are physical.
+
+5. Input data availability and exact RadChar targets
+
+Third-party input datasets are deliberately omitted from the public artifact.
+No legacy train/test dataset is currently present under the local artifact
+data/ directory. Root is retrieving verified Dropbox copies where available.
+
+MNIST/Fashion:
+  Canonical torchvision downloads are supported by both fixed-ADC runners.
+  In-house uses raw uint8 pixels divided by255 and pairs adjacent features.
+  TorchONN uses pixel/255 then fixed mean/std:
+    MNIST0.1307/0.3081; Fashion0.2860/0.3530.
+  First2048 training images calibrate; all10000 official test images evaluate.
+
+RadChar:
+  Artifact-root-relative datasets/radchar-small/radchar_train.csv
+    735066811 bytes; SHA256
+    a7788f2fd20ecc92ed92449e16be372e0bbe6aecc865c677c862ab6beb5de14a
+  Artifact-root-relative datasets/radchar-small/radchar_test.csv
+    122510052 bytes; SHA256
+    ad541c19c3be5cc32c11d711f0c49514cc105a06cbbc6af25292bb7a231673aa
+  Root has found matching-size files in connected Dropbox under
+    /NII/Papers/2026/koibuchi-onn-precision-ACL-artifact-github_is_primary/
+      datasets/radchar-small/
+  Retrieval and hash verification remain root-owned; this inventory does not
+  claim that those remote files have yet passed local hash verification.
+  data/radchar_meta.json gives H5 source iq/labels(signal_type), SNR>=10,
+  392 complex/784 real features, five classes, balanced train60000/test10000,
+  global real/imag normalization parameters. Exact split ordering is important;
+  do not replace the CSVs by a newly chosen split based only on metadata.
+
+HAR/ISOLET:
+  Canonical prepared NPZ desired: data/torchonn/har_isolet_pca64.npz
+  SHA256 a60bf51b5d53f7598fe6f87ee27521e5347cfc621914cbfb1662fd1e212208d1
+  Raw source URLs and archive hashes are pinned in
+    code/torchonn/data/har_isolet_common/manifest.json
+  Builder: code/torchonn/scripts/build_har_isolet_common_data.py
+  HAR subjects27-30 are validation: train5867/val1485/test2947.
+  ISOLET1-3 train4679; ISOLET4 validation1559; ISOLET5 test1559.
+  Standardization and PCA64 are fitted on training only; shared real features
+  are packed pairwise for in-house. Per-checkpoint original in-house
+  preprocessor.npz files are available. Exact saved shared NPZ is preferable
+  to a new platform-dependent PCA fit; otherwise compare arrays/zero-error
+  accuracy and record any numerical transformation difference explicitly.
+
+6. Calibration/accounting caveat in inherited C
+
+Published layer ranges are available and can be loaded unchanged. The old
+observer takes first2048 training rows with qx=qw=qy6 and sx2, but caps its
+stored scalar observations at2000000. For a392-port first layer this is
+below the full2048*2passes*392ports*2quadratures observation count.
+
+In the old C parallel branch (batch>=16, activeMZIs>=1024), observer counters
+and ADC statistics are shared without synchronization. Example retained
+MNIST q6 L1 ADC total is5769600 rather than mathematical7840000. This is
+consistent with counter races and must not be copied as physical accounting.
+The finite ADC computation uses the loaded constant range, so counter races
+alone do not prove an accuracy error. Fresh calibration can nevertheless
+differ; do not silently change this protocol and label results identical.
+
+For the new comparison, preserve supplied frozen ranges when using an exact
+zero-error baseline, or explicitly declare and validate any revised observer
+in a separate study. New wrappers should count every intended component
+deterministically. The actual C ADC loops process all full-mesh output ports
+before the activation/output slicing, not only the retained neural outputs.
+
+7. Minimal honest update path
+
+Preserve all original five workloads and two simulation paths. Copy the
+original plotting generator into the new extension workspace and use a
+new figure input/schema carrying error_model and realization metadata.
+Keep original zero-error summaries immutable; never overwrite their CSVs.
+
+Figure2: retain q3/q4/q5/q6 Direct sensitivity for every original workload;
+add the measured empirical-error conditions with clearly distinguished
+panels/styles and appropriate seed uncertainties. State whether the final
+high-precision point removes only quantization or also the error model.
+These are different controls and must not share an ambiguous label.
+
+Figure3: retain q4 main and q3 stress recovery for each simulator. Compute
+sx2/sx3 gains and q6 headroom relative to the same checkpoint/model/error
+condition. Do not subtract a noisy Proposed point from an unrelated ideal
+Direct baseline. Keep each empirical error model distinctly labeled.
+
+TableII: retain the original ten rows as the zero-error block and add
+separate Stanford empirical-residual and MIT/NTT static-gain blocks only
+after their measured runs complete. Preserve the existing q4 Direct,
+q4 sx2, gain, q5 and q6 columns. Add a model/condition label and uncertainty
+definition; split/continue the table if necessary instead of shrinking text
+below readability. Missing experiments remain visibly unavailable.
+
+Every new realization needs eight finite conditions per checkpoint to cover
+the existing plots: q3 andq4 each at sx1/2/3, plus Directq5/q6. Add explicit
+high-precision/error-only controls according to the approved empirical model.
+The original cohort has nine checkpoints per path (18 total). Do not count
+the two binary/tensor exports of one checkpoint as independent seeds.
+
+The exact public-data-derived Stanford and MIT/NTT mappings, assumptions about
+static versus pass-varying error, and normalization are being audited by the
+other agents. No Gaussian splitter-offset substitute is assumed here.

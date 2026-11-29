@@ -1,0 +1,25 @@
+Final delivery scope (fixed before any secondary-mode result was observed)
+Date: 2026-11-29, Japan time
+
+Complete the following six conditions on all 10,000 CIFAR-10 test images for
+both ResNet-20 and ResNet-56:
+  fp32, weight6_only, direct_q4, proposed_q4_s2, direct_q5, direct_q6.
+
+This addresses the primary reviewer question using two network depths,
+every convolution/projection/classifier operator, the unchanged original
+fixed-range protocol, and matched full-test-set paired comparisons.
+
+The initial runner also supports optional q3 stress, sx3 saturation and ideal
+ADC diagnostic modes. These are not required for this additional benchmark
+and are not executed in this delivery because CPU simulation of the deeper
+network is time-consuming. This scope decision was made before those modes
+were evaluated; it does not depend on their unobserved accuracies.
+
+The long-running processes are stopped after successful completion of
+direct_q6, including its saved ADC statistics. Any partial next-condition
+progress log is not a result and must not enter tables or claims.
+
+The primary q4 comparison and q5/q6 references are fully evaluated. No range,
+weight quantizer, model, calibration cohort, or test example was changed
+based on observed accuracy. Optional modes can be run explicitly later with
+the supplied evaluation code.

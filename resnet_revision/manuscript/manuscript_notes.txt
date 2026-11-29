@@ -1,0 +1,16 @@
+Manuscript generation notes
+
+Generated UTC: 2026-11-29T00:49:14.650258+00:00
+Original source: /workspace/scratch/f607323881b5/resnet_revision/manuscript/original_main.tex
+Original SHA-256: bd46fdf89a03ab09de824847190027d7e6a882f9301c402f924351dadf39f022
+Generated main SHA-256: 390dca73f3e8c9b0759bd028e8f32432f6bce588b84d6e5a407b888f1da42685
+Analysis manifest SHA-256: a589b901bb342e40cc3a5b58363d6a307fac7cea7027cbe3b3f4c367fa3cb6df
+
+The original source file is unchanged. The generated copy adds the CIFAR-10 ResNet subsection, six-condition table and figure, measured abstract/contribution/conclusion statements, and revised limitations. Original ten simulator-workload claims remain a separate evidence set.
+The two existing clipping-rate statements below 0.24% are explicitly restricted to the original five-workload experiments; the ResNet results do not inherit that bound.
+The original Setting calibration prose is clarified to qx=qw=6, sx=2 with ADC quantization bypassed during observation, as verified in the original materialized artifact source. This corrects the ineffective nominal qy=6 description; it does not change the protocol, training subset, percentile or frozen-range comparisons.
+Typography-only change: usepackage{ulem} becomes usepackage[normalem]{ulem}. This preserves sout while restoring ordinary emphasis and preventing inherited bibliography underlining/overfull problems.
+The existing bibliography placeholders ADD_thermo_optic and ADD_highspeed_bits remain in the generated source. They came from the supplied original manuscript and have not been replaced with guessed references. They require author-supplied verified references before submission.
+New verified references are loaded from refs_resnet.bib. Full model/source/checkpoint hashes are retained in the evaluation configuration files.
+The final delivered evaluation includes six conditions per architecture on all 10,000 test images. Three-pass, q3 and ideal-ADC modes are supported optional extensions outside this delivery.
+BERT, ImageNet-scale workloads, physical MZI phase compilation and tiling, and hardware energy/latency have not been evaluated in this extension.

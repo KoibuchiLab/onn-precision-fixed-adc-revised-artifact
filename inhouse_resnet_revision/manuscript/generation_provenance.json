@@ -1,0 +1,16 @@
+{
+  "status": "generated_from_complete_full_test_results",
+  "records": 20,
+  "source_sha256": "390dca73f3e8c9b0759bd028e8f32432f6bce588b84d6e5a407b888f1da42685",
+  "generator_sha256": "6448127c5df0527adb009127415fd581597dad6ed684c6080977f5c5eba1340a",
+  "analysis_manifest_sha256": "1e524d492575dbbe9bddd86e4c9c5b4820e12702fbfe6bf92aa8e6dc30a606e6",
+  "paired_statistics_sha256": "aa7bbe8dc2fc1739488d6c1897d9c7044ecc15dcf6d80f10df6d56111a25e050",
+  "validation_layers_sha256": "c154236412df137bd1844b331a2411a90d94834da7f72097e349e7a436055765",
+  "outputs": {
+    "main_with_inhouse_mzi.tex": "77aba0e08b634689040ab098d81fce51828cdb58ed2869530ca6fd11e0be93ab",
+    "additional_inhouse_section.tex": "c724355a81e477520aad4ad4f4dbf8ac935c788fe5406b37232fd069961f2327",
+    "reviewer_response_inhouse.txt": "ebd8ce849f6bb528e7cf414eb8098396818043e5e4ffc3fbcb05d7249bdade8a",
+    "summary_ja.txt": "39d2fd7a897a4f941cd577419b9f3ecc8f59d31043939e15dc449d61ea86e241",
+    "refs_inhouse.bib": "3afcd85db2b5524204a5a076ed66899a7efb0473b4bf15af90e41fea217fa4d6"
+  }
+}

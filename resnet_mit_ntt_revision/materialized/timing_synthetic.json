@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "purpose": "host throughput scheduling only; synthetic inputs, not classification evaluation or hardware timing",
+  "torch": "2.15.0+cpu",
+  "rows": [
+    {
+      "model": "resnet20",
+      "passes": 1,
+      "threads": 1,
+      "synthetic_images": 16,
+      "seconds": [
+        0.4408638780000729,
+        0.31441344799986837
+      ]
+    },
+    {
+      "model": "resnet20",
+      "passes": 1,
+      "threads": 4,
+      "synthetic_images": 16,
+      "seconds": [
+        0.17897068900037993,
+        0.1411897399998452
+      ]
+    },
+    {
+      "model": "resnet20",
+      "passes": 2,
+      "threads": 1,
+      "synthetic_images": 16,
+      "seconds": [
+        0.5034247429998686,
+        0.5042301729999963
+      ]
+    },
+    {
+      "model": "resnet20",
+      "passes": 2,
+      "threads": 4,
+      "synthetic_images": 16,
+      "seconds": [
+        0.2755356699999538,
+        0.30537758699983897
+      ]
+    },
+    {
+      "model": "resnet56",
+      "passes": 1,
+      "threads": 1,
+      "synthetic_images": 16,
+      "seconds": [
+        0.9982049329996698,
+        0.9704219699997338
+      ]
+    },
+    {
+      "model": "resnet56",
+      "passes": 1,
+      "threads": 4,
+      "synthetic_images": 16,
+      "seconds": [
+        0.5861386079996009,
+        0.587505611999859
+      ]
+    },
+    {
+      "model": "resnet56",
+      "passes": 2,
+      "threads": 1,
+      "synthetic_images": 16,
+      "seconds": [
+        1.7810480170001028,
+        1.706015152999953
+      ]
+    },
+    {
+      "model": "resnet56",
+      "passes": 2,
+      "threads": 4,
+      "synthetic_images": 16,
+      "seconds": [
+        0.9187387339998168,
+        0.9662323440002183
+      ]
+    }
+  ]
+}

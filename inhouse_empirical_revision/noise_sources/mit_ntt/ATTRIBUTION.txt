@@ -1,0 +1,24 @@
+Source authors: Saumil Bandyopadhyay, Alexander Sludds, Stefan Krastanov,
+Ryan Hamerly, Nicholas Harris, Darius Bunandar, Matthew Streshinsky,
+Michael Hochberg and Dirk Englund.
+
+Dataset: Single chip photonic deep neural network with forward-only training.
+Figshare, version 1, published 3 December 2024.
+https://doi.org/10.6084/m9.figshare.27174468.v1
+
+Associated paper: Single-chip photonic deep neural network with forward-only
+training. Nature Photonics 18, 1335-1343 (2024).
+https://doi.org/10.1038/s41566-024-01567-z
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Unmodified source files retained here: Fig2.h5 and plot.py.
+
+Adaptation: Corrected measured currents are clipped to zero, normalized over
+output ports per input column, square-rooted, and their diagonal is pooled.
+This produces diagonal_amplitude_retention.npy. A static diagonal-only gain
+transfer to a separate native complex ONN is an explicit sensitivity-model
+assumption. The authors did not measure that target ONN, and the proxy does
+not identify coherent phase, off-diagonal leakage, total insertion loss or
+temporal noise. See empirical_noise_metadata.json for exact processing.

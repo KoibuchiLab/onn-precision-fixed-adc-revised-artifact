@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.o
+*.so
+*.dll
+*.log
+*.tmp
+*.aux
+*.out
+*.synctex.gz
+.cifar_data/
+cifar-10-batches-py/
+rerun_results/

@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "native_ops.c": "4195e6dbe108a81286cc1f78d0615861db5fae85b362b117bef8bdb11322e598",
+    "native/native_mzi.c": "6813d1c8c0bf149173e6d895370d2d2d8bcdd8b7c5b0d57ff2c9376917b0692a",
+    "native/onn_snapshot.c": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818"
+  },
+  "command": [
+    "gcc",
+    "-O3",
+    "-std=gnu11",
+    "-shared",
+    "-fPIC",
+    "-fopenmp",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "native_ops.c",
+    "-lm",
+    "-o",
+    "/workspace/scratch/f607323881b5/inhouse_empirical_revision/native/libempirical_native.building.so"
+  ],
+  "source_snapshot_unmodified": true,
+  "source_commit": "4f25499b4ff59964d05cd26442b6a28cad693ec9",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "library_sha256": "8f7afef9123adc4a0c44c7bb03aec906c9b998b64315952402907b2d3231d9f4"
+}

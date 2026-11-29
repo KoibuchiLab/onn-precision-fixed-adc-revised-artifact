@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "status": "Prespecified before new empirical native inference; execution waits for the ongoing native ResNet study to finish and the baseline/empirical validation gates to pass.",
+  "study_name": "Original five-workload in-house complex ONN with two measurement-informed output-error scenarios",
+  "scope": "Extend the recovered TorchONN empirical study to the nine original in-house complex checkpoints. Preserve and reuse the independently audited prior 504 TorchONN records. This is not a new noisy ResNet or BERT evaluation.",
+  "prior_bundle": {
+    "name": "torchonn_analog_noise_revision_20261129",
+    "zip_sha256": "a41d961c2d834720acf46406f544781bcc20e55f4be61740711ad4a57c26d17e",
+    "conditions": 504,
+    "clean_conditions": 72,
+    "perturbed_conditions": 432,
+    "reuse_gate": "results/prior_torchonn_audit.json must pass; recovered files remain unchanged"
+  },
+  "workloads": [
+    {
+      "dataset": "mnist",
+      "model_seeds": [
+        0
+      ],
+      "test_n": 10000,
+      "classes": 10,
+      "mesh_ports": [
+        392,
+        32,
+        32
+      ],
+      "retained_outputs": [
+        32,
+        32,
+        10
+      ]
+    },
+    {
+      "dataset": "fashionmnist",
+      "model_seeds": [
+        0
+      ],
+      "test_n": 10000,
+      "classes": 10,
+      "mesh_ports": [
+        392,
+        32,
+        32
+      ],
+      "retained_outputs": [
+        32,
+        32,
+        10
+      ]
+    },
+    {
+      "dataset": "radchar-small",
+      "model_seeds": [
+        0
+      ],
+      "test_n": 10000,
+      "classes": 5,
+      "mesh_ports": [
+        392,
+        32,
+        32
+      ],
+      "retained_outputs": [
+        32,
+        32,
+        10
+      ]
+    },
+    {
+      "dataset": "har",
+      "model_seeds": [
+        0,
+        1,
+        2
+      ],
+      "test_n": 2947,
+      "classes": 6,
+      "mesh_ports": [
+        32,
+        32,
+        32
+      ],
+      "retained_outputs": [
+        32,
+        32,
+        10
+      ]
+    },
+    {
+      "dataset": "isolet",
+      "model_seeds": [
+        0,
+        1,
+        2
+      ],
+      "test_n": 1559,
+      "classes": 26,
+      "mesh_ports": [
+        32,
+        32,
+        32
+      ],
+      "retained_outputs": [
+        32,
+        32,
+        32
+      ]
+    }
+  ],
+  "native_contract": {
+    "reference_source": "Original in-house onn.c, SHA256 a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+    "weights": "Load existing trained theta/phi and activation parameters; do not compile arbitrary real weights or retrain. Native phase precision is six bits in all eight compared modes.",
+    "phase_quantizer": "Use the native signed nearest-even rule and the maximum absolute active theta/phi scale per mesh, before trigonometric transfer construction.",
+    "input_encoding": "First-layer BFP residual is the original real feature vector, then adjacent real features are packed into one complex mode. Subsequent BFP residuals are complex.",
+    "complex_bfp_scale": "Use max(abs(real),abs(imag)) across all components, not max complex modulus; the native power-of-two ceiling and threshold are retained.",
+    "zero_residuals": "Scheduled zero/tiny residual passes are retained, including Stanford error injection and ADC conversion, under the inherited alpha=1 fallback. No noise-removing skip or adaptive pass count is introduced.",
+    "optical_operator": "Frozen native complex mesh, masked according to original retained-output topology. A basis-derived transfer may be cached only after comparison with staged original-C propagation.",
+    "activation_and_readout": "Retain original AIST complex activations, parameters and final power readout; do not replace them with real ReLU or ResNet operations.",
+    "hardware_extension": "The empirical hooks act on the complex optical output partial before ADC. They neither change programmed phases nor infer beamsplitter errors from output measurements."
+  },
+  "conditions": [
+    {
+      "mode": "fixed_direct_q6",
+      "qx": 6,
+      "qw": 6,
+      "qy": 6,
+      "sx": 1
+    },
+    {
+      "mode": "fixed_direct_q5",
+      "qx": 5,
+      "qw": 6,
+      "qy": 5,
+      "sx": 1
+    },
+    {
+      "mode": "fixed_direct_q4",
+      "qx": 4,
+      "qw": 6,
+      "qy": 4,
+      "sx": 1
+    },
+    {
+      "mode": "fixed_sx2_q4",
+      "qx": 4,
+      "qw": 6,
+      "qy": 4,
+      "sx": 2
+    },
+    {
+      "mode": "fixed_sx3_q4",
+      "qx": 4,
+      "qw": 6,
+      "qy": 4,
+      "sx": 3
+    },
+    {
+      "mode": "fixed_direct_q3",
+      "qx": 3,
+      "qw": 6,
+      "qy": 3,
+      "sx": 1
+    },
+    {
+      "mode": "fixed_sx2_q3",
+      "qx": 3,
+      "qw": 6,
+      "qy": 3,
+      "sx": 2
+    },
+    {
+      "mode": "fixed_sx3_q3",
+      "qx": 3,
+      "qw": 6,
+      "qy": 3,
+      "sx": 3
+    }
+  ],
+  "environments": {
+    "clean": {
+      "noise_seeds": [
+        -1
+      ],
+      "model": "No additional empirical output perturbation"
+    },
+    "stanford": {
+      "noise_seeds": [
+        0,
+        1,
+        2
+      ],
+      "kind": "additive_empirical_complex",
+      "source": "Pai et al., Science 380,398-404 (2023), DOI10.1126/science.ade8450; photonicbackprop commit6558ca0287fb006777190e5fc6c9a011be9d352a",
+      "raw_file": "moon_experiment_fig3_meas.p",
+      "raw_sha256": "755e4ba05a81939b53a03d976062edf07ff6183c0af1aab17a7fd0a75a13b079",
+      "source_selection": "Exactly1001 first-layer records with identical measured and ideal input vectors, four complex output components each. Do not use later-layer residuals because their actual and ideal inputs differ.",
+      "pool": "noise_sources/stanford/residual_complex_fraction.npy",
+      "pool_sha256": "5e19cc236540ffc4c3d4152265510ac3d66d77e5b5a16c835d1ab3aae4504c5e",
+      "pool_shape": [
+        4004
+      ],
+      "pool_dtype": "complex128; sampled values are cast once to native complex64",
+      "extraction": "e=(meas.forward_out_1-pred.forward_1[-1])/norm(pred.input_1,2), in source record/channel order. Preserve complex64 input/prediction and complex128 measured-output arithmetic; compute all input norms along axis1 before conversion to float64.",
+      "real_projection_gate": "The real part must equal the recovered real pool exactly; prior real NPY SHA2563a907179304d12edb273b32d212cb9d58fbb6a247d44c7f75cc6ca3f831c0ff9",
+      "target_hook": "observed_partial=clean_partial+A_layer*e_sample",
+      "scale_factor": 1.0,
+      "bias_removed": false,
+      "phase_aligned": false,
+      "joint_components": "Draw one complex sample per target output port. Its real and imaginary components remain paired; do not draw their marginals independently.",
+      "independence_assumption": "Target examples, output ports, layers and residual passes receive independent draws, while corresponding draw positions are shared across compared q/sx modes. Source inter-port/record correlations are not preserved.",
+      "interpretation": "An ADC-range-scaled empirical aggregate-output-error sensitivity transfer. Source records vary input and programmed matrix; they do not establish iid temporal noise, isolated receiver noise or phase drift. Source coherent-vector normalization removes absolute loss/common-gain information."
+    },
+    "mit_ntt": {
+      "noise_seeds": [
+        0,
+        1,
+        2
+      ],
+      "kind": "static_gain",
+      "source": "Bandyopadhyay et al., Nature Photonics18,1335-1343 (2024), DOI10.1038/s41566-024-01567-z; source dataset DOI10.6084/m9.figshare.27174468.v1",
+      "raw_file": "Fig2.h5",
+      "raw_sha256": "f2b65e83b2a6c8f0df7af8322b290eb6ddf142471252ee60e4831b8ba068a7d5",
+      "array": "Corrected matrices, shape2500x6x6",
+      "extraction": "Clip negative current to zero, normalize each input column along output axis1, and take sqrt of each diagonal normalized power. Preserve the authors' preprocessing order.",
+      "pool": "noise_sources/mit_ntt/diagonal_amplitude_retention.npy",
+      "pool_shape": [
+        15000
+      ],
+      "pool_dtype": "float64; sampled gains are cast once to native float32",
+      "pool_sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+      "target_hook": "observed_partial_j=gain_j*clean_partial_j, multiplying the whole complex field by the same positive real scalar",
+      "stationarity": "One gain for each layer and full mesh output port per checkpoint/realization, held fixed across all test inputs, q values and passes. No extra A_layer multiplier.",
+      "interpretation": "Normalized diagonal amplitude-retention proxy. Off-diagonal leakage, absolute insertion loss, phase, signed field errors and temporal changes are not identified or reproduced."
+    }
+  },
+  "random_pairing": {
+    "digest": "SHA256 of pipe-separated seed fields; first8 bytes interpreted little-endian modulo(2^63-1), as in the recovered implementation",
+    "stanford_fields": [
+      "inhouse-empirical-complex-v1",
+      "dataset",
+      "model_seed",
+      "noise_seed",
+      "environment",
+      "zero_based_layer",
+      "zero_based_pass"
+    ],
+    "mit_ntt_fields": [
+      "inhouse-empirical-gain-v1",
+      "dataset",
+      "model_seed",
+      "noise_seed",
+      "environment",
+      "zero_based_layer"
+    ],
+    "generator": "One torch.Generator seeded per key; torch.randint uniformly selects source-pool indices.",
+    "storage": "Pre-generate three Stanford pass banks over all ordered test examples/full output ports and slice by absolute example index. Static gain banks have one vector per layer.",
+    "invariants": "q, qy, sx, batch size, thread schedule and execution order do not enter the key; adding passes cannot shift the draw used by later layers or images.",
+    "cross_path_scope": "Pairing is within a simulator/checkpoint. Real TorchONN projection and complex native injection are distinct interface realizations, not identical-error-strength claims."
+  },
+  "adc_and_calibration": {
+    "ranges": "Reuse the original published per-checkpoint in-house ADC range CSV values, preserving exact float32 native full-scale representation and recording file hashes.",
+    "no_recalibration": true,
+    "no_test_tuning": true,
+    "conversion": "Apply the empirical hook to each analog partial, then quantize real and imaginary components independently with the same frozen layer range. Restore BFP scale only after conversion and accumulate passes before activation/readout.",
+    "all_ports": "Perturb, digitize and count every n-port mesh output, including the first-layer392 ports and final32 ports even when fewer are retained.",
+    "count_per_layer": "2*N_test*n_mesh_ports*sx scalar components",
+    "diagnostics": "Record clean signal, analog-only error, ADC-only error, combined error, clipping counts and scheduled zero-input passes separately; errors are not assumed orthogonal.",
+    "inherited_range_limit": "The original legacy C observer has a two-million-scalar cap and unsynchronized shared counters in its parallel branch. Do not silently regenerate its saved ranges or claim the new study uses an exact all-values recalibration. New statistics must use safe accounting."
+  },
+  "validation_gates": [
+    "Re-extract the complex source from pinned raw data; preserve matched inputs and exact real-pool projection; reproduce NTT pool bytes.",
+    "Validate cached native mesh transfer and whole-network clean output against staged original C on independent small examples, including392-port first layers and complex activation/readout.",
+    "Validate zero empirical residual and unit static gain recover the clean core at all1/2/3 pass counts.",
+    "Use independent scalar/native oracles to verify complex before-ADC injection, BFP reconstruction, frozen ADC limits and all-port/IQ counts.",
+    "Test joint-IQ index preservation, fixed static gains, common corresponding draws across q/sx, independent pass keys, batch slicing, invalid-pool rejection and scheduled zero-input noise.",
+    "Compare all72 new clean condition counts with the archived counts; document any differences instead of adjusting source data, ranges or scaling to hide them.",
+    "Verify all504 native prediction arrays against actual correct counts and ordered test labels before any combined figure/table is marked complete."
+  ],
+  "statistics": {
+    "primary": "Paired sx2 minus Direct q4 within the same simulator, dataset, checkpoint and perturbation seed",
+    "additional": "q3/q4 sx3 gains and same-scenario Direct q6 headroom; q4sx2 versus Direct q5",
+    "display": "Reuse the prior convention: mean and sample SD across explicitly counted checkpoint/perturbation combinations; paired SD computed from matched differences.",
+    "replicates": "Clean legacy1, clean HAR/ISOLET3; empirical legacy3, empirical HAR/ISOLET9. These are descriptive combinations, not9 independent training runs or a confidence interval.",
+    "outcome_rule": "Retain negative or zero gains, all prescribed modes and both separate source scenarios. No best-seed selection or accuracy-tuned noise scale."
+  },
+  "compute_scope": {
+    "new_checkpoints": 9,
+    "new_clean_evaluations": 72,
+    "new_empirical_evaluations": 432,
+    "new_total_evaluations": 504,
+    "prior_reused_evaluations": 504,
+    "native_example_condition_evaluations": 2437008,
+    "native_scalar_adc_components": 2935634688,
+    "runtime_note": "These are scheduled computational counts, not measured hardware latency/energy or a host runtime guarantee."
+  }
+}

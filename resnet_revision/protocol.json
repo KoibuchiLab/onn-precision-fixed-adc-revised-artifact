@@ -1,0 +1,17 @@
+{
+  "created_before_accuracy_evaluation": true,
+  "date_japan": "2026-11-29",
+  "primary_question": "Does input-side residual decomposition at qx=qy4, stationary qw6 recover accuracy on deeper CIFAR-10 ResNets with fixed training-calibrated ADC ranges?",
+  "models": ["chenyaofo CIFAR-10 ResNet-20", "chenyaofo CIFAR-10 ResNet-56"],
+  "primary": ["direct_q4", "proposed_q4_s2"],
+  "comparators": ["fp32", "weight6_only", "direct_q5", "direct_q6"],
+  "secondary": ["proposed_q4_s3", "direct_q3", "proposed_q3_s2", "proposed_q3_s3"],
+  "diagnostics": ["ideal_adc_q4_s1", "ideal_adc_q4_s2"],
+  "test_images": 10000,
+  "calibration": "First 2048 official training images in dataset order, no augmentation, exact 99.9th percentile of all normalized pre-ADC partial components, qx=qw6 sx2, ADC bypass during observation as existing artifact; freeze one range per layer.",
+  "input_scale": "Per unfolded convolution patch and per residual pass, power of two ceiling of infinity norm; alpha1 for all-zero vector.",
+  "weight_quantization": "Symmetric signed per-layer global absolute maximum; q_w=6; no BN fusion or per-channel scaling.",
+  "operators": "Every convolution including shortcut projection and every fully connected operator; bias once; BN.eval, ReLU, residual addition and pooling FP32.",
+  "scope": "Algorithm-level full effective-matrix extension; no phase-level compilation, optical noise, finite-mesh K tiling, physical latency or energy claim.",
+  "reporting": "Retain positive, zero, or negative effects without post-test tuning. One pretrained checkpoint per architecture. Pair predictions on identical 10000 test examples. Report accuracy and paired uncertainty; no training-seed variability claim."
+}

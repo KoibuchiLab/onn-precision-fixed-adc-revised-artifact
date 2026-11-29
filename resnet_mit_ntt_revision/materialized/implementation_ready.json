@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "full_inference_performed": false,
+  "prefix_validation": "validation_prefix.json",
+  "noisy_cli_fixture": "validation_cli",
+  "noisy_cli_test_n": 16,
+  "noisy_cli_completed_conditions": 8,
+  "resume_verified": [
+    "direct_q4",
+    "proposed_q4_s2"
+  ],
+  "source_frozen": true,
+  "source_sha256": {
+    "evaluate.py": "6515d397ec8054f8c656690507c3474a52433ad9135779e9854c8de1cd78c845",
+    "core_mit_ntt.py": "309b9da280bd93840b04500cf4e9224b07532a664cb725fc919d3ee7f0fadfca",
+    "validate.py": "55d257b3afde28e5d6bc483bd1decc5480aedc9d079c9a0ee8124b3b651907b5"
+  }
+}

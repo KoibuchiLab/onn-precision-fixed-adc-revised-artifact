@@ -1,0 +1,354 @@
+{
+  "status": "passed",
+  "source_sha256": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+  "seed": 20261129,
+  "quantization_cases": [
+    {
+      "bits": 0,
+      "boundary_and_neighbor_values": 128,
+      "bitwise_equal": true
+    },
+    {
+      "bits": 6,
+      "boundary_and_neighbor_values": 128,
+      "bitwise_equal": true
+    },
+    {
+      "bits": 12,
+      "boundary_and_neighbor_values": 128,
+      "bitwise_equal": true
+    },
+    {
+      "bits": 32,
+      "boundary_and_neighbor_values": 128,
+      "bitwise_equal": true
+    }
+  ],
+  "mesh_cases": [
+    {
+      "n": 2,
+      "n1": 1,
+      "bits": 0,
+      "active_cells": 1,
+      "max_complex_error": 2.384185791015625e-07,
+      "basis_matrix_error": 2.384185791015625e-07,
+      "unitarity_error": 1.1971729720228616e-07
+    },
+    {
+      "n": 2,
+      "n1": 1,
+      "bits": 6,
+      "active_cells": 1,
+      "max_complex_error": 3.3717478231665154e-07,
+      "basis_matrix_error": 2.384185791015625e-07,
+      "unitarity_error": 1.1971729720228616e-07
+    },
+    {
+      "n": 2,
+      "n1": 1,
+      "bits": 12,
+      "active_cells": 1,
+      "max_complex_error": 2.4575624024691933e-07,
+      "basis_matrix_error": 6.143906006172983e-08,
+      "unitarity_error": 1.7881539844230932e-07
+    },
+    {
+      "n": 2,
+      "n1": 1,
+      "bits": 32,
+      "active_cells": 1,
+      "max_complex_error": 2.384185791015625e-07,
+      "basis_matrix_error": 2.384185791015625e-07,
+      "unitarity_error": 1.1971729720228616e-07
+    },
+    {
+      "n": 2,
+      "n1": 2,
+      "bits": 0,
+      "active_cells": 1,
+      "max_complex_error": 2.4575624024691933e-07,
+      "basis_matrix_error": 2.6656007889869215e-07,
+      "unitarity_error": 1.1971729720228616e-07
+    },
+    {
+      "n": 2,
+      "n1": 2,
+      "bits": 6,
+      "active_cells": 1,
+      "max_complex_error": 1.3328003944934608e-07,
+      "basis_matrix_error": 2.6656007889869215e-07,
+      "unitarity_error": 1.1971729720228616e-07
+    },
+    {
+      "n": 2,
+      "n1": 2,
+      "bits": 12,
+      "active_cells": 1,
+      "max_complex_error": 1.1920928955078125e-07,
+      "basis_matrix_error": 2.6656007889869215e-07,
+      "unitarity_error": 1.7881539844230932e-07
+    },
+    {
+      "n": 2,
+      "n1": 2,
+      "bits": 32,
+      "active_cells": 1,
+      "max_complex_error": 2.4575624024691933e-07,
+      "basis_matrix_error": 2.6656007889869215e-07,
+      "unitarity_error": 1.1971729720228616e-07
+    },
+    {
+      "n": 4,
+      "n1": 2,
+      "bits": 0,
+      "active_cells": 6,
+      "max_complex_error": 2.6656007889869215e-07,
+      "basis_matrix_error": 4.915124804938387e-07,
+      "unitarity_error": 1.7884822901029113e-07
+    },
+    {
+      "n": 4,
+      "n1": 2,
+      "bits": 6,
+      "active_cells": 6,
+      "max_complex_error": 5.331201577973843e-07,
+      "basis_matrix_error": 4.777675712830387e-07,
+      "unitarity_error": 1.192133767142508e-07
+    },
+    {
+      "n": 4,
+      "n1": 2,
+      "bits": 12,
+      "active_cells": 6,
+      "max_complex_error": 2.980232238769531e-07,
+      "basis_matrix_error": 3.3717478231665154e-07,
+      "unitarity_error": 2.384422944617465e-07
+    },
+    {
+      "n": 4,
+      "n1": 2,
+      "bits": 32,
+      "active_cells": 6,
+      "max_complex_error": 2.6656007889869215e-07,
+      "basis_matrix_error": 4.915124804938387e-07,
+      "unitarity_error": 1.7884822901029113e-07
+    },
+    {
+      "n": 4,
+      "n1": 4,
+      "bits": 0,
+      "active_cells": 6,
+      "max_complex_error": 7.372686923190486e-07,
+      "basis_matrix_error": 4.778873972099973e-07,
+      "unitarity_error": 1.7884822901029113e-07
+    },
+    {
+      "n": 4,
+      "n1": 4,
+      "bits": 6,
+      "active_cells": 6,
+      "max_complex_error": 4.172325134277344e-07,
+      "basis_matrix_error": 5.266248308544164e-07,
+      "unitarity_error": 1.192133767142508e-07
+    },
+    {
+      "n": 4,
+      "n1": 4,
+      "bits": 12,
+      "active_cells": 6,
+      "max_complex_error": 5.734527235290443e-07,
+      "basis_matrix_error": 4.805480102731963e-07,
+      "unitarity_error": 2.384422944617465e-07
+    },
+    {
+      "n": 4,
+      "n1": 4,
+      "bits": 32,
+      "active_cells": 6,
+      "max_complex_error": 7.372686923190486e-07,
+      "basis_matrix_error": 4.778873972099973e-07,
+      "unitarity_error": 1.7884822901029113e-07
+    },
+    {
+      "n": 8,
+      "n1": 4,
+      "bits": 0,
+      "active_cells": 26,
+      "max_complex_error": 7.27567396552331e-07,
+      "basis_matrix_error": 6.371009249050985e-07,
+      "unitarity_error": 4.172325134277344e-07
+    },
+    {
+      "n": 8,
+      "n1": 4,
+      "bits": 6,
+      "active_cells": 26,
+      "max_complex_error": 6.258487701416016e-07,
+      "basis_matrix_error": 7.208220154097944e-07,
+      "unitarity_error": 3.5762786865234375e-07
+    },
+    {
+      "n": 8,
+      "n1": 4,
+      "bits": 12,
+      "active_cells": 26,
+      "max_complex_error": 6.447228315664688e-07,
+      "basis_matrix_error": 6.951036084501538e-07,
+      "unitarity_error": 3.5762786865234375e-07
+    },
+    {
+      "n": 8,
+      "n1": 4,
+      "bits": 32,
+      "active_cells": 26,
+      "max_complex_error": 7.27567396552331e-07,
+      "basis_matrix_error": 6.371009249050985e-07,
+      "unitarity_error": 4.172325134277344e-07
+    },
+    {
+      "n": 8,
+      "n1": 8,
+      "bits": 0,
+      "active_cells": 28,
+      "max_complex_error": 5.146836201674887e-07,
+      "basis_matrix_error": 4.915124804938387e-07,
+      "unitarity_error": 4.172325134277344e-07
+    },
+    {
+      "n": 8,
+      "n1": 8,
+      "bits": 6,
+      "active_cells": 28,
+      "max_complex_error": 8.107108442345634e-07,
+      "basis_matrix_error": 5.364418029785156e-07,
+      "unitarity_error": 4.76837158203125e-07
+    },
+    {
+      "n": 8,
+      "n1": 8,
+      "bits": 12,
+      "active_cells": 28,
+      "max_complex_error": 5.331201577973843e-07,
+      "basis_matrix_error": 4.7706993200336e-07,
+      "unitarity_error": 2.384185791015625e-07
+    },
+    {
+      "n": 8,
+      "n1": 8,
+      "bits": 32,
+      "active_cells": 28,
+      "max_complex_error": 5.146836201674887e-07,
+      "basis_matrix_error": 4.915124804938387e-07,
+      "unitarity_error": 4.172325134277344e-07
+    },
+    {
+      "n": 32,
+      "n1": 16,
+      "bits": 0,
+      "active_cells": 440,
+      "max_complex_error": 1.5078915112098912e-06,
+      "basis_matrix_error": 1.3914843748352723e-06,
+      "unitarity_error": 4.76837158203125e-07
+    },
+    {
+      "n": 32,
+      "n1": 16,
+      "bits": 6,
+      "active_cells": 440,
+      "max_complex_error": 1.8157418253395008e-06,
+      "basis_matrix_error": 1.3113021850585938e-06,
+      "unitarity_error": 9.5367431640625e-07
+    },
+    {
+      "n": 32,
+      "n1": 16,
+      "bits": 12,
+      "active_cells": 440,
+      "max_complex_error": 1.339447749160172e-06,
+      "basis_matrix_error": 1.043081283569336e-06,
+      "unitarity_error": 4.76837158203125e-07
+    },
+    {
+      "n": 32,
+      "n1": 16,
+      "bits": 32,
+      "active_cells": 440,
+      "max_complex_error": 1.5078915112098912e-06,
+      "basis_matrix_error": 1.3914843748352723e-06,
+      "unitarity_error": 4.76837158203125e-07
+    },
+    {
+      "n": 32,
+      "n1": 32,
+      "bits": 0,
+      "active_cells": 496,
+      "max_complex_error": 1.4757416693100822e-06,
+      "basis_matrix_error": 1.3072319688944845e-06,
+      "unitarity_error": 4.76837158203125e-07
+    },
+    {
+      "n": 32,
+      "n1": 32,
+      "bits": 6,
+      "active_cells": 496,
+      "max_complex_error": 1.9304914076201385e-06,
+      "basis_matrix_error": 1.455439928577107e-06,
+      "unitarity_error": 9.5367431640625e-07
+    },
+    {
+      "n": 32,
+      "n1": 32,
+      "bits": 12,
+      "active_cells": 496,
+      "max_complex_error": 1.8506259493733523e-06,
+      "basis_matrix_error": 1.308674995925685e-06,
+      "unitarity_error": 9.5367431640625e-07
+    },
+    {
+      "n": 32,
+      "n1": 32,
+      "bits": 32,
+      "active_cells": 496,
+      "max_complex_error": 1.4757416693100822e-06,
+      "basis_matrix_error": 1.3072319688944845e-06,
+      "unitarity_error": 4.76837158203125e-07
+    }
+  ],
+  "adc_cases": [
+    {
+      "bits": 4,
+      "bitwise_equal": true,
+      "total": 374,
+      "clipped": 159,
+      "signal_sq_sum": 348.79099696710745,
+      "error_sq_sum": 96.23979906285199
+    },
+    {
+      "bits": 6,
+      "bitwise_equal": true,
+      "total": 374,
+      "clipped": 159,
+      "signal_sq_sum": 348.79099696710745,
+      "error_sq_sum": 96.04382185987473
+    },
+    {
+      "bits": 12,
+      "bitwise_equal": true,
+      "total": 374,
+      "clipped": 159,
+      "signal_sq_sum": 348.79099696710745,
+      "error_sq_sum": 96.03328620371164
+    },
+    {
+      "bits": 32,
+      "bitwise_equal": true,
+      "total": 374,
+      "clipped": 159,
+      "signal_sq_sum": 348.79099696710745,
+      "error_sq_sum": 96.03328377549123
+    }
+  ],
+  "bfp_scale_bitwise_equal": true,
+  "output_row_phase_orientation_confirmed": true,
+  "scope": "Native primitive and interfaces, not classifier accuracy or compiler reconstruction."
+}

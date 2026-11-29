@@ -1,0 +1,28 @@
+Reviewer comment: The evaluation relies on small networks such as MNIST and Fashion-MNIST. Prior photonic systems have demonstrated ResNet, BERT, and CIFAR-10; is there a restriction preventing more meaningful simulation benchmarks?
+
+Response:
+Thank you for this comment. We agree that the original shallow-network evidence was insufficient to establish behavior in deeper networks. Input residual decomposition has no fundamental restriction to those sizes, but accumulated quantization error, residual branches, and the optical mapping require direct evaluation. We have added two complementary full-network CIFAR-10 studies using the same released pretrained ResNet-20 and ResNet-56 checkpoints, with no further training or quantization-aware fine-tuning.
+
+Section IV.D retains the materialized effective-matrix study: two-pass four-bit inference changes accuracy from 76.44% to 85.66% for ResNet-20 and from 83.25% to 89.50% for ResNet-56. These are entrywise six-bit effective-weight results and are identified as that distinct simulation path.
+
+Section IV.E adds the in-house MZI-primitive study. Every convolution, learned shortcut projection, and classifier is partitioned into padded 32-by-32 tiles. Each tile is compiled as a two-unitary-mesh SVD cascade using the original C MZI transfer, native alternating topology, and native phase quantizer. Required input phase screens are explicitly included and quantized. Singular-value attenuation is ideal, and the fixed per-tile gain is restored digitally after ADC conversion. Consequently, six-bit phase control does not mean that every weight representation or hardware component has six-bit precision.
+
+The extension preserves the native optical primitive while adding the SVD cascade, phase screens, tiling, and real-valued ResNet digital operations. It is not presented as the unchanged original three-layer complex ONN. The original C code propagates the basis vectors that define every cached mesh transfer; independent staged native propagation on selected tiles verifies the cache construction. Unquantized compiled inference reproduces all 10,000 FP32 predictions for both checkpoints before quantized comparisons are interpreted.
+
+The primary phase precision is six bits; twelve bits is a predeclared diagnostic. Each phase configuration is calibrated separately from the same first 2,048 official training images, observing six-bit inputs and two residual passes with ADC bypassed. One exact 99.9th-percentile range per layer pools all tiles, positions, passes, padded output ports, and both quadratures before gain restoration. It is frozen across all compared interface precisions/pass counts within that phase configuration. Every tile and pass is digitized independently before either gain restoration or summation. No test data determine the ranges.
+
+Both architectures are evaluated on all 10,000 official test images in ten conditions, including FP32, ideal compilation, phase-only controls, the primary same-bit comparison, higher interface precisions, and the phase-12 diagnostic. At the primary six-bit phase setting:
+
+- ResNet-20 changes from 72.35% to 79.69%, a paired difference of +7.34 percentage points (95% paired bootstrap interval [6.56, 8.12]).
+- ResNet-56 changes from 82.06% to 87.61%, a paired difference of +5.55 percentage points (95% paired bootstrap interval [4.90, 6.20]).
+
+At the separately calibrated twelve-bit phase diagnostic:
+
+- ResNet-20 changes from 80.94% to 87.37%, a paired difference of +6.43 percentage points (95% paired bootstrap interval [5.72, 7.14]).
+- ResNet-56 changes from 86.23% to 90.85%, a paired difference of +4.62 percentage points (95% paired bootstrap interval [4.02, 5.23]).
+
+The 95% intervals use 20,000 paired bootstrap resamples of correctness on the same test images. They describe image sampling conditional on a checkpoint, compiler gauge, and calibration, not training-seed variability. Finite-interface phase-six/phase-twelve comparisons also change the separately calibrated ranges; the controlled residual-recovery effects are the within-configuration one-pass versus two-pass contrasts.
+
+We have added the native mapping equation, all-condition accuracy table, primary figure, calibration/ADC accounting, and numerical validation, and updated the abstract, contribution list, discussion, conclusion, and limitations. A separate reproducibility bundle supplies the native experiment code, compiled optical parameters, complete test predictions, calibration records, validation and analysis. These new files are supplied with the revision and have not been uploaded to the existing repository. The previous materialized results remain a separate evidence set. Earlier universal wording about pass-count observations and single-symbol scheduling is restricted to the original evaluation/schedule.
+
+Numerical phase compilation and finite optical tiling are now evaluated. Fabricated-device performance, nonideal singular attenuation, propagation loss, coherent receiver noise, thermal drift, and physical gain/scheduling/energy costs remain outside the model. Tile stationarity applies across residual passes of a given logical tile and does not remove reprogramming between distinct tiles. BERT, other Transformers, and ImageNet-scale workloads remain untested. These limitations are explicit rather than being inferred from the CIFAR-10 results.

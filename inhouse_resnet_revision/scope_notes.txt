@@ -1,0 +1,142 @@
+IN-HOUSE MZI RESNET EXTENSION: AUDITED SCOPE AND PRECONDITIONS
+
+1. Why an explicit extension is necessary
+
+The original onn.c does not accept arbitrary dense convolution matrices as
+native phase settings. It trains a lossless complex MZI mesh, retains selected
+output ports, and thus realizes a partial-unitary operator. The original
+end-to-end network also packs pairs of real features into complex amplitudes,
+uses AIST complex nonlinearities, and normally classifies optical power.
+The released real ResNet kernels generally are not partial-unitary, and their
+ReLU/BatchNorm/residual computation is not that trained complex architecture.
+
+The proposed benchmark is therefore an in-house MZI-primitive SVD-tile
+extension. It retains the actual native gate and phase-quantization model,
+while explicitly adding general-matrix compilation and the digital ResNet
+path. It must not be described as the unchanged original three-layer ONN.
+
+2. Exact native semantics to retain
+
+For column vectors, the native two-mode transfer is
+T(theta,phi) = i exp(i theta/2)
+  [[exp(i phi) sin(theta/2), exp(i phi) cos(theta/2)],
+   [cos(theta/2),           -sin(theta/2)]].
+The source evaluates theta/phi quantization before these trigonometric terms.
+Within each mesh, one scale is the maximum absolute value of both active
+theta and phi parameters. Six bits means B=31 and 63 symmetric signed levels;
+it is not an assumed uniform 64-step physical phase grid over [0,2*pi).
+The original quantizer uses nearbyint/nearest-even and does not wrap phases.
+A deterministic compiler/gauge convention must be fixed before quantization.
+
+The original rectangular mesh has alternating adjacent even/odd pair stages.
+For 32 modes its full form contains 496 MZIs. The original mask removes gates
+outside the influence cone of the retained outputs; the new full tiles use
+the full mesh. The original Python training matrix is a row-vector action
+matrix, equal to the transpose of the native C column transfer, not its
+Hermitian adjoint. Compile the SVD target V_dagger itself, rather than silently
+substituting a transposed/conjugated quantized V implementation.
+
+3. General-matrix mapping and unmodeled controls
+
+Each padded 32x32 tile is represented as g U diag(s/g) V_dagger, with g fixed
+from the unquantized singular values. Two full meshes and their required
+diagonal input phase screens realize the unitary factors. The added screens
+use the same signed quantizer with a separate scale per phase vector.
+The same ideal compiler parameters and g are reused for phase6 and phase12.
+
+Diagonal attenuation remains ideal and fixed. Quantizing it without a stated
+device model would introduce a new assumption unrelated to the original
+theta/phi model. Keeping it ideal is a useful controlled phase-only study,
+provided that this limitation is explicit: the complete optical weight
+implementation is not claimed to have only six-bit controls. The fixed
+digital tile gain g is also treated in high precision and introduces an
+extra multiplication/cost that is not claimed free. All-zero tiles require
+a safe zero-attenuation normalization, never division by zero.
+
+The complex transfer may be cached after exact phase-compiled reconstruction
+and native-gate validation, because all phases are static during inference.
+This is equivalent to deterministic gate propagation for the linear model;
+entrywise quantization of dense weights is not an acceptable substitute.
+
+4. Input, ADC and reconstruction contract
+
+Each real activation occupies the real quadrature of one input mode; the
+imaginary input is zero. The original pair-packing is deliberately not used.
+The BFP exponent is computed for the full unfolded patch and residual pass,
+then shared across its column tiles. Padding adds zeros after the mantissa
+has been formed and must not change the exponent.
+
+Each tile and residual pass has its own ADC conversion. Both real and
+imaginary components of all 32 output ports, including padded ports, use
+one common layer range. Apply ADC quantization before either digital gain g
+or BFP rescaling alpha and before summation across tiles/passes. Accumulate
+the scaled complex values, discard padded output coordinates, take the real
+part for the digital ResNet, and add bias once. BatchNorm.eval, ReLU,
+residual addition and pooling retain the pretrained digital computation.
+
+Observing both quadratures and padded outputs is an explicit numerical
+interface choice matching the native complex-ADC style; it includes extra
+conversions and can affect the percentile because unused ports contribute
+to the observed distribution. It must be applied consistently during
+calibration and test accounting. It is not a demonstrated coherent receiver
+or a claim that unused outputs can be measured for free.
+
+ADC scalar-component count per layer is:
+N_images * N_output_positions * ceil(N_out/32) * ceil(N_in/32)
+  * residual_passes * 32 output ports * 2 quadratures.
+
+There is no ADC between the two unitary factors and the attenuation stage.
+One residual pass through a tile traverses both meshes. The extra input
+pass doubles residual passes for a fixed mapping; it does not imply that
+this two-mesh tiled architecture has the original simulator's mesh count or
+conversion count. Tile/layer reconfiguration and scheduling are not modeled.
+Stationarity across a tile's residual passes can be maintained by retained
+configurations or tile-major execution; it does not eliminate programming
+between distinct logical tiles or layers.
+
+5. Calibration and comparisons
+
+The phase6 and phase12 optical configurations are calibrated separately on
+the same first 2048 official training images, using qx=6 and two passes with
+ADC bypass during observation. For each layer/configuration, freeze the
+exact 99.9th percentile of absolute Re/Im pre-ADC tile components across all
+tiles, positions, passes and all32ports, before g/alpha restoration. The
+original two-million-value observer cap must not silently truncate this
+larger experiment; use exact complete-set streaming order statistics.
+
+Within each phase configuration, the same frozen range is used for every
+interface precision and pass count. The primary comparison is phase6 q4
+two-pass versus phase6 q4 one-pass. A separate, predeclared phase12-only
+control tests whether poor phase6 accuracy is a static mapping floor. The
+phase12 q4 pair is a within-configuration diagnostic. Comparing finite-ADC
+phase6 and phase12 also changes their calibrated ranges, so that difference
+must not be attributed solely to one isolated phase-error mechanism.
+
+6. Required validation and acceptable claims
+
+Before interpreting quantized accuracy, verify the native primitive and
+mesh orientation, ideal reconstruction of every tile, unitary mesh norms,
+and end-to-end compiled_ideal agreement with the original FP32 model.
+Numerical tolerances are chosen from numerical precision, not test accuracy.
+Audit ADC ordering/counts, bias-once behavior, batch independence and common
+BFP scaling using independent small examples. Preserve gate/compiler
+parameters, phase scales, mapping residuals, imaginary leakage, calibration
+ranges, complete test predictions and source/checkpoint hashes.
+
+Use all official 10000 test images, one released checkpoint per architecture,
+all21/57 convolution operators plus the classifier, and no additional QAT.
+The primary seven conditions and three phase12 diagnostic conditions are
+predeclared in protocol.json. Retain zero/negative outcomes as well as gains.
+Confidence intervals describe paired test-image variation conditional on
+the checkpoint, compiler and calibration, not variability across training
+seeds. Nominal six-bit phase settings are not the previous materialized
+six-bit entrywise weight model and should not be conflated in comparisons.
+
+Supported description:
+"End-to-end CIFAR-10 ResNet evaluation using an in-house MZI-primitive,
+phase-quantized SVD-tile extension with ideal diagonal attenuation."
+
+Not established: unchanged native partial-unitary ONN behavior, fabricated
+hardware validation, calibrated detector/receiver noise, thermal drift,
+propagation loss, laser-power needs, total energy or hardware latency.
+ImageNet, BERT and other Transformer workloads remain untested.

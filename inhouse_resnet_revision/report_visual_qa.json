@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "path": "inhouse_resnet_revision/inhouse_mzi_evaluation_report.pdf",
+  "sha256": "35055162bfe2e98345f910a35724473445d8123b783224245d71f044d15f84d7",
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "render": "pdftoppm PNG, scale-to 1600",
+  "observations": [
+    "All four pages inspected visually.",
+    "Tables, primary and diagnostic results, units, confidence-interval scope and phase/attenuation qualifications are legible.",
+    "No clipping, overlap, missing glyphs or orphaned table rows observed."
+  ]
+}

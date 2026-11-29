@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "validation_utc": "2026-11-29T09:27:39.551796+00:00",
+  "sampler_sha256": "ce9b814d4916c50aff821e77bb51b34c0f476213eccb639175ed0eade9e4b994",
+  "pool_sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+  "checks": [
+    {
+      "simulator": "inhouse",
+      "shape": [
+        2,
+        1,
+        32
+      ],
+      "deterministic": true,
+      "three_realizations_distinct": true,
+      "clean_seed_invariant": true
+    },
+    {
+      "simulator": "torchonn_compatible",
+      "shape": [
+        10
+      ],
+      "deterministic": true,
+      "three_realizations_distinct": true,
+      "clean_seed_invariant": true
+    }
+  ],
+  "inference_performed": false
+}

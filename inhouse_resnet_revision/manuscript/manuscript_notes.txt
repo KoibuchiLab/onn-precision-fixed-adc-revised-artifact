@@ -1,0 +1,23 @@
+Native-MZI manuscript generation notes
+
+Generated UTC: 2026-11-29T03:26:14.690641+00:00
+Prior materialized draft: materialized_main.tex
+Prior draft SHA-256: 390dca73f3e8c9b0759bd028e8f32432f6bce588b84d6e5a407b888f1da42685
+New draft SHA-256: 77aba0e08b634689040ab098d81fce51828cdb58ed2869530ca6fd11e0be93ab
+Analysis manifest SHA-256: 1e524d492575dbbe9bddd86e4c9c5b4820e12702fbfe6bf92aa8e6dc30a606e6
+Paired statistics SHA-256: aa7bbe8dc2fc1739488d6c1897d9c7044ecc15dcf6d80f10df6d56111a25e050
+Numerical validation SHA-256: c154236412df137bd1844b331a2411a90d94834da7f72097e349e7a436055765
+
+The prior materialized evidence remains in Section IV.D with its original numerical results. New Section IV.E evaluates the original in-house MZI primitive in an explicitly extended phase-quantized 32x32 USV tile pipeline. The original three-layer complex partial-unitary neural network, nonlinearities and power readout are not claimed unchanged.
+Native controls include theta/phi plus separately quantized added input phase screens. Singular attenuation is ideal and unquantized; gains are fixed FP32 electronic multipliers after ADC. Six phase bits are not six-bit effective weights or a fully six-bit hardware system.
+All twenty full-test records, four train-only calibration files, both ideal reconstruction gates, native-engine validation and current provenance hashes passed before any numeric manuscript file was written. No pilot measurements were used.
+A calibrated range is shared across all tiles and tested interface/pass modes within one layer and one phase configuration. Phase6 and phase12 are separately calibrated; their finite-interface contrast is not a phase-only causal comparison.
+ADC accounting includes both quadratures and all 32 ports of each tile, including padding. Conversion precedes gain restoration and tile/pass accumulation. The two-pass input scale belongs to the full input patch, not an individual column tile.
+Abstract, contribution list and conclusion distinguish materialized and native numerical evidence. The global unsupported claim that phase compilation/finite tiling remain untested was removed; the materialized subsection remains explicitly uncompiled.
+The previous universal pass-count observation is scoped to the original five-workload study. The single-symbol/1ns discussion is restricted to its untiled schedule and is not presented as a tiled ResNet latency measurement.
+The related-work paragraph now distinguishes original shallow workloads from the added CIFAR-10 ResNets. The scalar weight-floor pass heuristic is explicitly not a calibrated phase-to-operator error bound for the new tiled USV cascade.
+Hardware loss/noise/drift, nonideal singular attenuation, coherent I/Q receiver design, programming/gain/system costs, ImageNet, BERT/Transformers and training-seed variability remain unvalidated. Logical tile counts are not physical simultaneous hardware counts.
+Data availability identifies the existing repository as the original five-workload artifact. The native extension is a separate supplied reproducibility bundle; its new files have not been uploaded to GitHub or Dropbox. It does not claim redistribution of all earlier materialized raw evidence in the native bundle.
+No Frobenius metric is quoted as an error of the retained actual network operator. Compiler diagnostics on full padded tiles would include padded rows/columns and complex leakage; they must not be relabeled as a retained real-network operator metric.
+The native bibliography excludes duplicate keys and DOIs, including the already present Harris paper under harris2014thermo. The two inherited citation placeholders are repaired using verified primary measurements: thermal bandwidth versus demonstrated symbol rate, and the narrowly specified Wu high-speed computation example. No generic 3-5-bit hardware ceiling or equivalence with nominal ADC width is claimed. Details are recorded in citation_review/applied_notes.txt.
+Normalem typography correction from the preceding draft is retained. Original source documents and previous deliverables remain unchanged.

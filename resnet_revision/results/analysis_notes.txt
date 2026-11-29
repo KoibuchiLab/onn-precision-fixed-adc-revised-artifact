@@ -1,0 +1,5 @@
+The final delivery comprises six conditions for each architecture on the full 10,000-image test set: FP32, 6-bit weights only, Direct q4, two-pass q4, Direct q5, and Direct q6. Three-pass, q3, and ideal-ADC diagnostic modes remain supported optional extensions outside this delivery. Their absence does not make the six-condition primary study incomplete.
+
+All required six-condition, full-test evaluations complete: True.
+Uncertainty intervals describe test-image sampling conditional on one pretrained checkpoint and fixed calibration; they do not estimate training-seed or calibration-set variation.
+Optional modes absent from the delivered results have no reported numerical outcome.

@@ -1,0 +1,161 @@
+{
+  "status": "compiled",
+  "source_sha256": "0ad23f7353e8d889d283124c50daf416129150a30cc1c98a333e686844b607ee",
+  "pdf_sha256": "f9dd09db7b68498304744c72381bae6d5aa188c9c695a7bd9fac3bd3f319c3d1",
+  "commands": [
+    {
+      "stage": "pass1",
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "bibtex",
+      "command": [
+        "bibtex",
+        "main"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "pass2",
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "exit_code": 0
+    },
+    {
+      "stage": "pass3",
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "main.tex"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "compiler_sha256": "a8942125d679c2d5086201b3b68ad28e07d7443ecbc9364ac565f64ebdacc7ee",
+  "shared_compiler_sha256": "f36dbc12891babad6ba93d46af73b9503f4feb5c1e85a20e5c35b350cf71aec8",
+  "generation_provenance_sha256": "fdf4e27768dc769fbbd2d8764cdbaa5d1d992b46eee9c8fb9b4eeefbbc285408",
+  "analysis_manifest_sha256": "4301e7af62d66acbcf05a70e3a14bb4d4152cd08e67b85984bdd1280dd6249fa",
+  "figure_manifest_sha256": "54030e366855d00beda1b0c8b9334afdc4208ee68ffa0b89c04a74522347ff23",
+  "input_sha256": {
+    "resnet_mit_ntt_revision/manuscript/ltxdocext.sty": "5b33134aaf237426acf0a5ce646686c4210bb3abb87f36063c05eb9f941f10e9",
+    "resnet_mit_ntt_revision/manuscript/algorithmicx.sty": "65d5bc723633cf909cd8586b85c9dd0bc2714f74c0a1a569552aca4bfbdf2acd",
+    "resnet_mit_ntt_revision/manuscript/algorithm.sty": "9039a388b105e995b62f741c063d7c04cba0d9eb9c3f8bceed5b29a5bf983b77",
+    "resnet_mit_ntt_revision/manuscript/revsymb4-1.sty": "63df14ce0e9626e1686ae8c166b341aef1d6eaef101a6b940b90b373b9d0770f",
+    "resnet_mit_ntt_revision/manuscript/ltxutil.sty": "aee372b5e084472b71bdd5e1c9137892ffa019b512f9b0ec6d1640a158d8587c",
+    "resnet_mit_ntt_revision/manuscript/apsrmp4-1.rtx": "34401c985ee00a8b6451d570d24a6be6602c580f90c99ad9e23c9dd882d99f29",
+    "resnet_mit_ntt_revision/manuscript/ltxgrid.sty": "54aad5ffbd21d704a494a5e66ceb23d72f3f5ca68f820077832732a671e7d631",
+    "resnet_mit_ntt_revision/manuscript/aps10pt4-1.rtx": "1d8e74d325431464152738e493bed46a64fc0b0f342ef7ac930356bed833b35b",
+    "resnet_mit_ntt_revision/manuscript/aipnum4-1.bst": "30471a3b2140140676738391273b396a5ac6c5db9b125c92f29169688e4952ba",
+    "resnet_mit_ntt_revision/manuscript/ltxfront.sty": "a6c779013f5b4a18b284f8927494748828c54a6f3dd01df80ef7eddb8fda01ac",
+    "resnet_mit_ntt_revision/manuscript/aps4-1.rtx": "a68344c7945f87e483de6915a9cd47f4b8cabda570144efa226221bd461213bf",
+    "resnet_mit_ntt_revision/manuscript/aps12pt4-1.rtx": "c022a672094fbe3601c36c99956bd297fc43c2fa96196a72c8845264142aaf3f",
+    "resnet_mit_ntt_revision/manuscript/algpseudocode.sty": "d593ce32962f09494d212c176af0e739e51d89d65032c5a0c1b82c543badbccb",
+    "resnet_mit_ntt_revision/manuscript/ulem.sty": "c97c15736b46cf13071c52070c07aa933fc8253748422d0df56e97286b563685",
+    "resnet_mit_ntt_revision/manuscript/aip4-1.rtx": "358c7caf34cba218693df93ed6603666392de07ad6518dcd482efb3b73c16a2e",
+    "resnet_mit_ntt_revision/manuscript/revtex4-1.cls": "0d67c26d8452c0b5eaf1d1287009d2ad95941c6cbd961dbd388611a14318af09",
+    "resnet_mit_ntt_revision/manuscript/main.tex": "0ad23f7353e8d889d283124c50daf416129150a30cc1c98a333e686844b607ee",
+    "resnet_mit_ntt_revision/manuscript/combined_figure_fragments.tex": "b1dc89e1e3b4bf970639d6b2ee4fbe8c0ef5a92efc7e70f4c4b6feb6e98a7d78",
+    "resnet_mit_ntt_revision/manuscript/aps11pt4-1.rtx": "f6264ee4873d6cf22b08078eb11d59cdbb86033f8cef90a65897560c41c652c5",
+    "resnet_mit_ntt_revision/manuscript/algorithmic.sty": "960da3d28fe8f3da89784b2cc1393f81c632b755e37f2408c49792063b82c780",
+    "resnet_mit_ntt_revision/manuscript/refs_integrated.bib": "b9d35a92a2243465fbcdc34fb4f8c254094c50fae0613ce590ef353c4766252e",
+    "resnet_mit_ntt_revision/manuscript/fig/system.png": "e38a7c08800e58ffb889bb984897620e4b771b8b7ff152a63aa4f640751803b9",
+    "resnet_mit_ntt_revision/manuscript/tables/fixed_adc_noise_table.tex": "78dd45c3de67479b08cb583a8f2e62595577993285de954f03327968e9def129",
+    "resnet_mit_ntt_revision/manuscript/fig/recovery/fixed_adc_five_app_recovery.pdf": "f1887ddc0246d5136d6e0705845db8bcbc916bd5c4b1976b7f0ea810255c87e1",
+    "resnet_mit_ntt_revision/manuscript/fig/recovery/fixed_adc_q3_stress_recovery.png": "d4fd091e47397ee7c48dffb14f19909b9c9fd5c8e85a000ce3ca2356713d6f51",
+    "resnet_mit_ntt_revision/manuscript/fig/recovery/fixed_adc_five_app_recovery.png": "10b480a40f50a4f92e22770a500a1923c6e255ac74e9ff0d302403eacf859b82",
+    "resnet_mit_ntt_revision/manuscript/fig/recovery/fixed_adc_q3_stress_recovery.pdf": "242aa5ffbf96a79ed6304501c28510647889120bdf5080af0910345a07b46d36",
+    "resnet_mit_ntt_revision/manuscript/fig/resnet/accuracy_resnet.pdf": "d329787ccbde7403dca6a77ff78047125deb3b19e4d0e7aef3d4cdddff5e65d1",
+    "resnet_mit_ntt_revision/manuscript/fig/resnet/accuracy_resnet.png": "02ef5df3bdbb8246a5f4f3ad85b00ad895be878814945e4bfaae8cbc8c552507",
+    "resnet_mit_ntt_revision/manuscript/fig/inhouse/accuracy_inhouse.pdf": "cc5e6e8e41fbe49d644c5164f265af39c2f27a6b35ccf39a7a22b4010d2eef8d",
+    "resnet_mit_ntt_revision/manuscript/fig/inhouse/accuracy_inhouse.png": "a4041e78a4bb8885d15e08858b47870eec3065e94c46724cbb4c3ba335eab1b9",
+    "resnet_mit_ntt_revision/manuscript/fig/sensitivity/fixed_adc_direct_sensitivity.pdf": "dc51aed8199ccd1922ae4d536b3a10eac3cc53ddc200343005951b60fde85d0e",
+    "resnet_mit_ntt_revision/manuscript/fig/sensitivity/fixed_adc_direct_sensitivity.png": "bc647513f1f1980c5f4eb1490d7d35ae660f14f9e1186a38bc6df6f2689a8652"
+  },
+  "runtime_support": [
+    {
+      "file": "pdflatex.fmt",
+      "action": "reused",
+      "sha256": "0d0ff667e87958d9dfdf01fcd6b85f05f4942cd745f7527e97c092d14be63a1a"
+    },
+    {
+      "file": "mf.base",
+      "action": "reused",
+      "sha256": "922fea5acc0404c1c4272b67be14e6b42fd9bb17b64741353896b83e46ccf8f6"
+    },
+    {
+      "file": "pdftex.map",
+      "action": "reused",
+      "sha256": "745df0e811727ef54fcc147d34b5f7e70d2ba54d8427896cb0dc71cdffd1f27c",
+      "sources": []
+    }
+  ],
+  "warnings": [
+    "Class revtex4-1 Warning: No journal specified, using default cha.",
+    "Class revtex4-1 Warning: Repair the float package.",
+    "Underfull \\hbox (badness 1137) in paragraph at lines 156--166",
+    "Underfull \\hbox (badness 2065) in paragraph at lines 156--166",
+    "Underfull \\hbox (badness 1019) in paragraph at lines 259--267",
+    "Underfull \\hbox (badness 2142) in paragraph at lines 287--296",
+    "Underfull \\hbox (badness 4096) in paragraph at lines 333--344",
+    "Underfull \\hbox (badness 4366) in paragraph at lines 333--344",
+    "Underfull \\hbox (badness 4608) in paragraph at lines 333--344",
+    "Underfull \\hbox (badness 1092) in paragraph at lines 333--344",
+    "Underfull \\hbox (badness 3039) in paragraph at lines 394--401",
+    "Underfull \\hbox (badness 1762) in paragraph at lines 394--401",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 394--401",
+    "Underfull \\hbox (badness 1320) in paragraph at lines 424--425",
+    "Underfull \\hbox (badness 1867) in paragraph at lines 444--461",
+    "Underfull \\hbox (badness 2261) in paragraph at lines 687--694",
+    "Underfull \\hbox (badness 2005) in paragraph at lines 687--694",
+    "Underfull \\hbox (badness 1997) in paragraph at lines 793--798",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 812--813",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 817--818",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 824--825",
+    "Underfull \\hbox (badness 1881) in paragraph at lines 919--926",
+    "Underfull \\hbox (badness 2521) in paragraph at lines 966--984",
+    "Underfull \\hbox (badness 1552) in paragraph at lines 1107--1117",
+    "LaTeX Warning: A float is stuck (cannot be placed) on input line 1149.",
+    "Class revtex4-1 Warning: Deferred float stuck during \\clearpage processing.",
+    "Underfull \\hbox (badness 1735) in paragraph at lines 1427--1429",
+    "Underfull \\hbox (badness 2662) in paragraph at lines 1516--1534",
+    "Underfull \\hbox (badness 1424) in paragraph at lines 1516--1534",
+    "Underfull \\hbox (badness 4242) in paragraph at lines 1535--1542",
+    "Underfull \\hbox (badness 1478) in paragraph at lines 1535--1542",
+    "Underfull \\hbox (badness 3557) in paragraph at lines 1535--1542",
+    "Underfull \\hbox (badness 1430) in paragraph at lines 1566--1573",
+    "Underfull \\hbox (badness 2134) in paragraph at lines 1566--1573",
+    "Underfull \\hbox (badness 3861) in paragraph at lines 1607--1616",
+    "Underfull \\hbox (badness 5711) in paragraph at lines 1607--1616",
+    "Underfull \\hbox (badness 2884) in paragraph at lines 1740--1754",
+    "Underfull \\hbox (badness 1097) in paragraph at lines 2058--2060",
+    "Underfull \\hbox (badness 2229) in paragraph at lines 2100--2101",
+    "Underfull \\hbox (badness 1776) in paragraph at lines 2106--2112",
+    "Underfull \\hbox (badness 1097) in paragraph at lines 2113--2130",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 2131--2136",
+    "Underfull \\hbox (badness 8189) in paragraph at lines 2131--2136",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 558--565",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 558--565",
+    "Underfull \\hbox (badness 7415) in paragraph at lines 558--565",
+    "Underfull \\hbox (badness 7221) in paragraph at lines 568--581",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 568--581",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 568--581",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 568--581",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 568--581",
+    "Underfull \\hbox (badness 1331) in paragraph at lines 568--581"
+  ],
+  "visual_inspection": "pending"
+}

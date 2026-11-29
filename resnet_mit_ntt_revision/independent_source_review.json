@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "status": "passed_source_and_prefix_review",
+  "reviewed_utc": "2026-11-29T09:35:20.744944+00:00",
+  "reviewer_role": "Independent protocol/source reviewer; did not implement either inference engine",
+  "scope": "Shared sampler implementation and independent source/difference review of native and materialized error engines before full-test execution. No full inference results reviewed or implied.",
+  "reviewed_source_sha256": {
+    "gain_common.py": "ce9b814d4916c50aff821e77bb51b34c0f476213eccb639175ed0eade9e4b994",
+    "protocol.json": "bb6c2f09d59f5bbcc0e2643f42af46287055c38a64a4037b074e7c2dbb743016",
+    "materialized/core_mit_ntt.py": "309b9da280bd93840b04500cf4e9224b07532a664cb725fc919d3ee7f0fadfca",
+    "materialized/evaluate.py": "6515d397ec8054f8c656690507c3474a52433ad9135779e9854c8de1cd78c845",
+    "materialized/validate.py": "55d257b3afde28e5d6bc483bd1decc5480aedc9d079c9a0ee8124b3b651907b5",
+    "native/common.py": "a21989d6eb37014ec032ffee660b51b4f48914f17d939be266fa77be61c8afb4",
+    "native/inhouse_layers.py": "7cbc9a407a80cba0ebb2bb4fe2510d7333573269adc6aecff9c00689ef94ecca",
+    "native/native_gain_kernel.c": "decf704d0e6eefff29593d12f2de29715d9f7d447bae6e41973b565accf4221c",
+    "native/native_kernel.py": "e32fbf5024a5fa9489ee91966bf0aa051a384253c6a76f5d4c256240eeaccb03",
+    "native/evaluate_native_noise.py": "05cc2ed67a19c3eacdc5b54dc8ececf533b8cdfac613af8f2da70d65139912d7",
+    "native/validate_native_noise.py": "6169c559bf1b33ea4424fd76fa093bebc2627a2227351c01dd0adf66a9897219"
+  },
+  "protocol_sha256": "bb6c2f09d59f5bbcc0e2643f42af46287055c38a64a4037b074e7c2dbb743016",
+  "sampler_checks": "Deterministic draws, three distinct prescribed realizations in both geometries, exact clean ones, once-only float64-to-float32 conversion. gain_common API has no q/pass/input/batch argument.",
+  "source_review_checks": [
+    "Both runners use exactly the eight protocol condition IDs, interface bits and pass counts.",
+    "Materialized core differs from original only in static output-gain storage/setup and one multiplication between matmul and ADC; bias/quantization/BFP/accumulation remain as before.",
+    "Native original phase-compiled optical matrices remain unchanged; fixed measurement gain enters each tile I/Q value before ADC and before existing digital tile gain/BFP restoration.",
+    "Same static gains are installed once before conditions, reused across images/spatial patches/q/passes; condition changes do not redraw or reset gains.",
+    "Both runners pin frozen clean calibration against the protocol existing-result calibration hashes and never recalibrate.",
+    "Per-image ordered predictions/logits/labels and condition receipts support recalculation. Resume rejects mismatched scientific configuration/gain identities; result consistency and ADC-stat hashes are checked.",
+    "All 16 reused clean evidence records still match pinned result/prediction/calibration hashes.",
+    "Native compiler-target optimization retains no-fast-math and disabled contraction; independent kernel and synthetic full-network outputs are unchanged."
+  ],
+  "resolved_findings": [
+    "Native completed-result checks strengthened to bind configuration/gain manifest identities, finite logit shape, exact reported accuracy and interface metadata.",
+    "Both paths now gate original frozen calibration against protocol-pinned hashes before inference.",
+    "Materialized resume verifies ADC statistics hash; native gain manifests refuse inconsistent overwrite.",
+    "Native source comment clarified empirical gain before ADC versus digital gain/BFP exponent after ADC."
+  ],
+  "validation_receipts": {
+    "source_review_evidence/sampler_validation.json": "22c93b275bdee4a2d9bb7bdc9b53ca90c257eea8ded2743ad7a7e9a4e5bbc37d",
+    "source_review_evidence/materialized__validation_units.json": "5ab7fbdae2bc6b833dbc5601f81abce7541cdb1c23a0e13e0340263869795dcc",
+    "source_review_evidence/native__kernel_validation.json": "c22f2bc273f3fd90644ab4a7eadfba9e1198e85d3bdc0f2f9d7913f34ef98b2e",
+    "source_review_evidence/native__native_build_provenance.json": "2bda1d737f4352460505c47f849d6b375bc9c0fd00e979c8ad69fa10d0964477",
+    "source_review_evidence/native__march_native_probe.json": "ea70f542385d8d7eba509604242b6137e9173e65cd2b046277f75b8c0558c5af",
+    "source_review_evidence/native__validation_resnet20.json": "39c799d4026d1d0c486fd94279ed2cf759f7484c09772f610936af5dacec2c1c",
+    "source_review_evidence/native__validation_resnet56.json": "a755a9897c2777f65c5265ad83c0ab5a1088faa1fdcfdcc7a95fffd5e190e5e9",
+    "source_review_evidence/materialized__validation_prefix.json": "af6612fad7a3bb37b8247c4002f0a0a4ee6df1901349f825c99d6ccec4b28fd2"
+  },
+  "runtime_gate_remaining": [],
+  "scientific_limitations_retained": [
+    "Static output-amplitude error proxy; not a measured temporal-noise law.",
+    "Does not identify phase/sign error, coherent off-diagonal leakage, global insertion loss, shot/detector noise, thermal drift, laser fluctuation or crosstalk separately.",
+    "Marginal transfer from a small measured device to logical layer outputs or 32-port tiles is an explicit sensitivity assumption.",
+    "No fabricated ResNet hardware demonstration or measured energy/latency/throughput result.",
+    "MIT/NTT gains are stationary across passes; this study does not establish robustness to independently fluctuating pass noise."
+  ],
+  "full_inference_performed_by_reviewer": false,
+  "inference_results_modified_by_reviewer": false,
+  "unresolved_source_level_findings": [],
+  "validation_receipt_note": "Copies preserve the exact pre-execution evidence read for this review. Later engine-owned validation receipts may include real CIFAR prefixes; those are reviewed separately. Materialized unit checks apply to the hash-matched unchanged numerical core; later runner receipt-gate changes were inspected directly.",
+  "actual_cifar_prefix_validation": {
+    "status": "passed",
+    "records": [
+      {
+        "simulator": "inhouse",
+        "model": "resnet20",
+        "condition": "direct_q4",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "inhouse",
+        "model": "resnet20",
+        "condition": "proposed_q4_s2",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "inhouse",
+        "model": "resnet56",
+        "condition": "direct_q4",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "inhouse",
+        "model": "resnet56",
+        "condition": "proposed_q4_s2",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet20",
+        "condition": "direct_q4",
+        "images": 64,
+        "threads": 1,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet20",
+        "condition": "direct_q4",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet20",
+        "condition": "proposed_q4_s2",
+        "images": 64,
+        "threads": 1,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet20",
+        "condition": "proposed_q4_s2",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet56",
+        "condition": "direct_q4",
+        "images": 64,
+        "threads": 1,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet56",
+        "condition": "direct_q4",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet56",
+        "condition": "proposed_q4_s2",
+        "images": 64,
+        "threads": 1,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      },
+      {
+        "simulator": "torchonn_compatible",
+        "model": "resnet56",
+        "condition": "proposed_q4_s2",
+        "images": 64,
+        "threads": 4,
+        "max_logit_abs_error": 0.0,
+        "prediction_disagreements": 0
+      }
+    ],
+    "scope": "Both models and both engines reproduce archived clean Direct q4 and two-pass q4 logits exactly on the first64 official CIFAR-10 images. This is a pre-execution validation gate, not full-test results."
+  }
+}

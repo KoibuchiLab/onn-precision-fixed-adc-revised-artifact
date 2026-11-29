@@ -1,0 +1,2743 @@
+{
+  "generated_utc": "2026-11-29T03:26:02.872434+00:00",
+  "analysis_script_sha256": "1356b31d1a7ffae410fddddd5499697860aa3357d0f8a2a1194df7657bdfb392",
+  "all_conditions_complete": true,
+  "all_primary_conditions_complete": true,
+  "complete_condition_count": 20,
+  "required_condition_count": 20,
+  "paired_comparison_count": 6,
+  "primary_conditions": [
+    "fp32",
+    "compiled_ideal",
+    "phase6_only",
+    "phase6_directq4",
+    "phase6_twoq4",
+    "phase6_directq5",
+    "phase6_directq6"
+  ],
+  "diagnostic_conditions": [
+    "phase12_only",
+    "phase12_directq4",
+    "phase12_twoq4"
+  ],
+  "availability": {
+    "resnet20": {
+      "available": [
+        "fp32",
+        "compiled_ideal",
+        "phase6_only",
+        "phase6_directq4",
+        "phase6_twoq4",
+        "phase6_directq5",
+        "phase6_directq6",
+        "phase12_only",
+        "phase12_directq4",
+        "phase12_twoq4"
+      ],
+      "missing": [],
+      "incomplete": [],
+      "adc_stats_missing": [],
+      "calibration_missing": [],
+      "run_status_complete": true,
+      "primary_complete": true,
+      "diagnostic_complete": true,
+      "all_conditions_complete": true
+    },
+    "resnet56": {
+      "available": [
+        "fp32",
+        "compiled_ideal",
+        "phase6_only",
+        "phase6_directq4",
+        "phase6_twoq4",
+        "phase6_directq5",
+        "phase6_directq6",
+        "phase12_only",
+        "phase12_directq4",
+        "phase12_twoq4"
+      ],
+      "missing": [],
+      "incomplete": [],
+      "adc_stats_missing": [],
+      "calibration_missing": [],
+      "run_status_complete": true,
+      "primary_complete": true,
+      "diagnostic_complete": true,
+      "all_conditions_complete": true
+    }
+  },
+  "inputs": [
+    {
+      "architecture": "resnet20",
+      "condition": "fp32",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_fp32.json",
+      "result_sha256": "dd159d521568ab79fde9ae41c083f733c177ad6d683590c1ab7971e5d43324ed",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_fp32.npz",
+      "prediction_sha256": "435d9b3557ccb6cbf92f32f9e3bf5c3ae364ca8960f333fed632acc68793d619"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "compiled_ideal",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_compiled_ideal.json",
+      "result_sha256": "185f0b3c6778679b6e0396eabf8c03d36450404362314c7874f1885c6c761d9b",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_compiled_ideal.npz",
+      "prediction_sha256": "7f32bcce849ff386403b3f5bd30af6a0f2b82340708542ab53fd59ff877f8496"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase6_only",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase6_only.json",
+      "result_sha256": "880b8f991f1cb58688b9b0d661d3754a56074a7541376124552276c22972aaa5",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase6_only.npz",
+      "prediction_sha256": "5680c6a48d9f79322e4faf195b6f3341cfe43ebcb0527bbf024c29642888e3cb"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase6_directq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase6_directq4.json",
+      "result_sha256": "776d0b4a22b746bd9a134f0dad34c4d99e6172bf709e1e367acbb1a0598d2483",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase6_directq4.npz",
+      "prediction_sha256": "f97114de8fc50f2b196ffa121d9274a65a91c9528347231980d473da34111e48",
+      "adc_statistics_sha256": "fe12c9721f709ceb49c2baafb95fe86cab5e65a1031e6e4e9fcdc719d551ef18",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase6_twoq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase6_twoq4.json",
+      "result_sha256": "b7994f88d5b2b9c7bed313c66506889b280589410e28ca66a6e7455c3e49cb3b",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase6_twoq4.npz",
+      "prediction_sha256": "47ee8383f8847f061c0147ba0048b22650f924513e1923bdf9ee549979fd822a",
+      "adc_statistics_sha256": "0b313306ac13547f60e7c74ab79749673311d3b9528c38de61f3e2c27425a439",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase6_directq5",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase6_directq5.json",
+      "result_sha256": "a0adeb539f9df75d358cc44eba30004908db622a3a8b2f783b1d981297983fb9",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase6_directq5.npz",
+      "prediction_sha256": "75d7c86d01848842616f5e0df0010c4464b2b2b227c618aabcab54654c06b7e7",
+      "adc_statistics_sha256": "932d95b3c6b83e11be9a923f73410bf1b704c59008f32fadf947a678e4a1237d",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase6_directq6",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase6_directq6.json",
+      "result_sha256": "10e49c13f4e08220cc686d2d4209b0a66af054977a3304cbad058b906a6cba2f",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase6_directq6.npz",
+      "prediction_sha256": "585ee078ed47c25b7eddee1784f23a42aeee718bee2ccbeef208c07935b0a005",
+      "adc_statistics_sha256": "bc18294643172a2002f889d5e99491c992e3613a072e937f057166c818c83f70",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase12_only",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase12_only.json",
+      "result_sha256": "1a7c8bc0d660a0affb3f5f5b67c6d8145983c4fc85ea7f6f8e1144bbe6013946",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase12_only.npz",
+      "prediction_sha256": "51c08187ad48936181692b3e1afc395f84b098a91039ca6fdcd3276daacd2a1f"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase12_directq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase12_directq4.json",
+      "result_sha256": "c19f6eaa9c99612252c5b30b704076e62bcb0a57184bd31fb751f0f914c21dd2",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase12_directq4.npz",
+      "prediction_sha256": "43d8891bb961acc65ad53acd164ecab452fcfae3d2f77f8af3b75e1c319f89e0",
+      "adc_statistics_sha256": "eb92f2ab9309f5ba01b602c999e272be50543ff0f81e3532bb1db523048b25ef",
+      "calibration_sha256": "a5009831458b686b8291df12b3e7951b6ef91c3409cf83d2087face643bf1448"
+    },
+    {
+      "architecture": "resnet20",
+      "condition": "phase12_twoq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/result_phase12_twoq4.json",
+      "result_sha256": "0bd8caf9ee5097fb829443a34dd86bac73c8f1b4ee790994fa7d74913b4a6707",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet20/predictions_phase12_twoq4.npz",
+      "prediction_sha256": "6f89f8311013d8c586be382e8914e85bd29d3807f1bf58069db5ae2fcb9354a5",
+      "adc_statistics_sha256": "ebdb3e71f16e5780f79d36bb43e8723332a3db887a2215a530a2a9175d4efe3a",
+      "calibration_sha256": "a5009831458b686b8291df12b3e7951b6ef91c3409cf83d2087face643bf1448"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "fp32",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_fp32.json",
+      "result_sha256": "c297274ea9c025988a8f19f767b0e6914c01c211447485ed3c732c31d4405de2",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_fp32.npz",
+      "prediction_sha256": "719b7bad85b1c32457e767b2dca0eaf297dd4124a20373904070e67b09deff7b"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "compiled_ideal",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_compiled_ideal.json",
+      "result_sha256": "c6388e04ce87c2591a89dadc822ba458e033a4d29e1d67f2c94128ea1574d6f4",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_compiled_ideal.npz",
+      "prediction_sha256": "870554c2dbefea4557987e6dbb914bc9b22adad4e850e1655e61f2173d805b70"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase6_only",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase6_only.json",
+      "result_sha256": "5709c7d8cc7c86e842989da48ad0c4e412e37586401ffe3ddd952218349e6b5a",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase6_only.npz",
+      "prediction_sha256": "a0c379c748cd68bca28ae625b7f4bcbe2593aeda415f4049210c961ca89c3e70"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase6_directq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase6_directq4.json",
+      "result_sha256": "bcbffe195b604b59ff99446898676f21243abfb167bcf2d349ddcec50c12e5cf",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase6_directq4.npz",
+      "prediction_sha256": "e190c9955fe4b85d2751cd7d3fe0639cb62cf25f23bb06c39c556f059a185d4d",
+      "adc_statistics_sha256": "439a76c1ac0f2b211411273775238afb928fb4dd826c54ab48bf9eb5aedabe75",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase6_twoq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase6_twoq4.json",
+      "result_sha256": "87a88b4b1ac3026811647bb841ca6964866049681fbc098badb4402d22606a23",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase6_twoq4.npz",
+      "prediction_sha256": "8742a42539a8c7d9fe5f896d324868ca5332845d59a77ffec0f173f112e8499c",
+      "adc_statistics_sha256": "ba4500bf64f3a019c1315e628c09389dd7ceda69c751f6b05a2d896fa376ccb9",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase6_directq5",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase6_directq5.json",
+      "result_sha256": "1b4cd79252e2c4364ca92decb86fce85ad1263b8b0fa48f65916e0d6c8f20eab",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase6_directq5.npz",
+      "prediction_sha256": "1a2db2004b8db055a8e03a200c8a6014f70d7431ad939b09e9849e1387efdb6e",
+      "adc_statistics_sha256": "925c07a131cea9626b18356cbbc50453f2957e0209ba58d6bc826eae9dd3945f",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase6_directq6",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase6_directq6.json",
+      "result_sha256": "79524ac53941152b690ca8da381b44471d10578bfa6314c135b7bc80af693518",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase6_directq6.npz",
+      "prediction_sha256": "dffafb622a894d672cc1154bf8529c5c6c361283ce1113a880d7544fe5e99737",
+      "adc_statistics_sha256": "9d50c335b4eddfb67260c5b15e7a540498e91c3261714acb3468244f200e80de",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase12_only",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase12_only.json",
+      "result_sha256": "82bd0cd82176b67c9f686385f07fc6f6b8ef36781eb7503d4b4c299eaa1101a4",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase12_only.npz",
+      "prediction_sha256": "1778bd6c94842e73997a91ba8bdf745db4b6a29fcecb2c2632f79d4926035560"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase12_directq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase12_directq4.json",
+      "result_sha256": "cda7ce4899b94e01d3dbae675f2d5514942fec110b227cfa9331a6085fce7d7d",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase12_directq4.npz",
+      "prediction_sha256": "625d3d830860731f94ee043a3d7afc8c41c6cd437caf75c834f3eb289820f2fa",
+      "adc_statistics_sha256": "2f86dc16b736f304e1e051bc40d6de0a2c4688f700c81f0ecba93822da68f845",
+      "calibration_sha256": "d9bf505376878849f193fcf1507fff1a0551a70b084506e25a8fd5203df2a687"
+    },
+    {
+      "architecture": "resnet56",
+      "condition": "phase12_twoq4",
+      "result_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/result_phase12_twoq4.json",
+      "result_sha256": "7de1882f5434ca2d1cf52df1515d6d74623b1d4233fa5ec7ac65ec45d5c083cb",
+      "prediction_file": "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/resnet56/predictions_phase12_twoq4.npz",
+      "prediction_sha256": "0e6097333ca93507ecb63666361bce9ad645dc618e73900458ecca5e1405fad7",
+      "adc_statistics_sha256": "d58293ad74e3ca874c44837c5b313f8a24d1dd0c558ad8920d7335e127bcbf87",
+      "calibration_sha256": "d9bf505376878849f193fcf1507fff1a0551a70b084506e25a8fd5203df2a687"
+    }
+  ],
+  "ideal_reconstruction_gates": {
+    "resnet20": {
+      "status": "passed",
+      "test_images": 10000,
+      "max_logit_abs_error": 4.291534423828125e-05,
+      "prediction_disagreements": 0,
+      "max_logit_abs_tolerance": 0.001,
+      "permitted_prediction_disagreements": 0,
+      "meaning": "Native-C compiled unquantized USV plus ideal interfaces reproduces the pretrained digital model.",
+      "independently_recomputed": true,
+      "gate_sha256": "78f537e9112757c05ff3c57310ddc60946fc7130b8be2498d7ee5015185fe8c9"
+    },
+    "resnet56": {
+      "status": "passed",
+      "test_images": 10000,
+      "max_logit_abs_error": 5.6743621826171875e-05,
+      "prediction_disagreements": 0,
+      "max_logit_abs_tolerance": 0.001,
+      "permitted_prediction_disagreements": 0,
+      "meaning": "Native-C compiled unquantized USV plus ideal interfaces reproduces the pretrained digital model.",
+      "independently_recomputed": true,
+      "gate_sha256": "29add5d1239e8caa4ef87db66d9f004e595bcb2e3f806d11d13745c420599473"
+    }
+  },
+  "configurations": {
+    "resnet20": {
+      "model": "resnet20",
+      "checkpoint_sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8",
+      "test_n": 10000,
+      "calibration_n": 2048,
+      "compiled_manifest_sha256": "f7ebb06065034e7a03f12369543b733c2cba36f337cfda7848099989cfa997f8",
+      "protocol_sha256": "92a69e5c809fecf9333b89d5fd68c292aa3ad00df541186ca89bc443918c6c58",
+      "core_source_sha256": "3e7439ee56306c3f3b2d2b620fccfeca7ef3468f3fa40ac35e2b1303ed9c8fe7",
+      "runner_source_sha256": "8d59fd84b67004ee78b4ea7446f43b662cd6b663176d7f4a74f36e5bc100faa0",
+      "data_helper_sha256": "8b996616e8b981844c34be154382ab726accb329d13b43e7cb28fa94381df510",
+      "calibration_observer_sha256": "16f1807f2aa9f3a8e27719e5fb0d8267432f86d76099ae94d0cf9618ff0d60dd",
+      "inference_engine": "native",
+      "fast_native_source_sha256": "0970b82d59dbe6e32cbeea26bedea91f356a9d3138b59fde3e858ceabcca6c98",
+      "fast_native_binding_sha256": "6a52800f9f5392e43e68ed18da9c00b42c8ad340b7f13c5f8ce3850a86bf2ba2",
+      "conditions": [
+        {
+          "id": "fp32",
+          "phase_bits": null,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Original pretrained digital reference"
+        },
+        {
+          "id": "compiled_ideal",
+          "phase_bits": null,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Ideal compiled SVD/MZI reconstruction, with ideal interfaces"
+        },
+        {
+          "id": "phase6_only",
+          "phase_bits": 6,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Static phase-quantization error floor, ideal interfaces"
+        },
+        {
+          "id": "phase6_directq4",
+          "phase_bits": 6,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 1,
+          "purpose": "Primary same-bit direct baseline"
+        },
+        {
+          "id": "phase6_twoq4",
+          "phase_bits": 6,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 2,
+          "purpose": "Primary input residual recovery"
+        },
+        {
+          "id": "phase6_directq5",
+          "phase_bits": 6,
+          "input_bits": 5,
+          "adc_bits": 5,
+          "passes": 1,
+          "purpose": "Higher interface precision comparator"
+        },
+        {
+          "id": "phase6_directq6",
+          "phase_bits": 6,
+          "input_bits": 6,
+          "adc_bits": 6,
+          "passes": 1,
+          "purpose": "Higher interface precision comparator"
+        },
+        {
+          "id": "phase12_only",
+          "phase_bits": 12,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Higher phase precision static mapping diagnostic"
+        },
+        {
+          "id": "phase12_directq4",
+          "phase_bits": 12,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 1,
+          "purpose": "Direct baseline at the diagnostic phase configuration"
+        },
+        {
+          "id": "phase12_twoq4",
+          "phase_bits": 12,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 2,
+          "purpose": "Within-phase12 same-bit input recovery diagnostic"
+        }
+      ],
+      "selected_condition_ids": [
+        "fp32",
+        "compiled_ideal",
+        "phase6_only",
+        "phase12_only"
+      ],
+      "quantized_operators": [
+        "conv1",
+        "layer1.0.conv1",
+        "layer1.0.conv2",
+        "layer1.1.conv1",
+        "layer1.1.conv2",
+        "layer1.2.conv1",
+        "layer1.2.conv2",
+        "layer2.0.conv1",
+        "layer2.0.conv2",
+        "layer2.0.downsample.0",
+        "layer2.1.conv1",
+        "layer2.1.conv2",
+        "layer2.2.conv1",
+        "layer2.2.conv2",
+        "layer3.0.conv1",
+        "layer3.0.conv2",
+        "layer3.0.downsample.0",
+        "layer3.1.conv1",
+        "layer3.1.conv2",
+        "layer3.2.conv1",
+        "layer3.2.conv2",
+        "fc"
+      ],
+      "tile_size": 32,
+      "tile_count": 284,
+      "unitary_mesh_count": 568,
+      "batch_size": 64,
+      "threads": 4,
+      "torch_version": "2.15.0+cpu",
+      "numpy_version": "2.3.5",
+      "python_version": "3.12.14",
+      "timestamp_utc": "2026-11-29T01:22:58Z",
+      "physical_scope": "Native in-house phase-quantized MZI primitive in an explicitly extended tiled USV and real-ResNet pipeline; ideal singular attenuation."
+    },
+    "resnet56": {
+      "model": "resnet56",
+      "checkpoint_sha256": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b",
+      "test_n": 10000,
+      "calibration_n": 2048,
+      "compiled_manifest_sha256": "901de49b6f14e880c0fc39a38ba7f005f5e5ab7e7d0e509aac8fbdcc73592cc3",
+      "protocol_sha256": "92a69e5c809fecf9333b89d5fd68c292aa3ad00df541186ca89bc443918c6c58",
+      "core_source_sha256": "3e7439ee56306c3f3b2d2b620fccfeca7ef3468f3fa40ac35e2b1303ed9c8fe7",
+      "runner_source_sha256": "8d59fd84b67004ee78b4ea7446f43b662cd6b663176d7f4a74f36e5bc100faa0",
+      "data_helper_sha256": "8b996616e8b981844c34be154382ab726accb329d13b43e7cb28fa94381df510",
+      "calibration_observer_sha256": "16f1807f2aa9f3a8e27719e5fb0d8267432f86d76099ae94d0cf9618ff0d60dd",
+      "inference_engine": "native",
+      "fast_native_source_sha256": "0970b82d59dbe6e32cbeea26bedea91f356a9d3138b59fde3e858ceabcca6c98",
+      "fast_native_binding_sha256": "6a52800f9f5392e43e68ed18da9c00b42c8ad340b7f13c5f8ce3850a86bf2ba2",
+      "conditions": [
+        {
+          "id": "fp32",
+          "phase_bits": null,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Original pretrained digital reference"
+        },
+        {
+          "id": "compiled_ideal",
+          "phase_bits": null,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Ideal compiled SVD/MZI reconstruction, with ideal interfaces"
+        },
+        {
+          "id": "phase6_only",
+          "phase_bits": 6,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Static phase-quantization error floor, ideal interfaces"
+        },
+        {
+          "id": "phase6_directq4",
+          "phase_bits": 6,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 1,
+          "purpose": "Primary same-bit direct baseline"
+        },
+        {
+          "id": "phase6_twoq4",
+          "phase_bits": 6,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 2,
+          "purpose": "Primary input residual recovery"
+        },
+        {
+          "id": "phase6_directq5",
+          "phase_bits": 6,
+          "input_bits": 5,
+          "adc_bits": 5,
+          "passes": 1,
+          "purpose": "Higher interface precision comparator"
+        },
+        {
+          "id": "phase6_directq6",
+          "phase_bits": 6,
+          "input_bits": 6,
+          "adc_bits": 6,
+          "passes": 1,
+          "purpose": "Higher interface precision comparator"
+        },
+        {
+          "id": "phase12_only",
+          "phase_bits": 12,
+          "input_bits": null,
+          "adc_bits": null,
+          "passes": 1,
+          "purpose": "Higher phase precision static mapping diagnostic"
+        },
+        {
+          "id": "phase12_directq4",
+          "phase_bits": 12,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 1,
+          "purpose": "Direct baseline at the diagnostic phase configuration"
+        },
+        {
+          "id": "phase12_twoq4",
+          "phase_bits": 12,
+          "input_bits": 4,
+          "adc_bits": 4,
+          "passes": 2,
+          "purpose": "Within-phase12 same-bit input recovery diagnostic"
+        }
+      ],
+      "selected_condition_ids": [
+        "fp32",
+        "compiled_ideal",
+        "phase6_only",
+        "phase12_only"
+      ],
+      "quantized_operators": [
+        "conv1",
+        "layer1.0.conv1",
+        "layer1.0.conv2",
+        "layer1.1.conv1",
+        "layer1.1.conv2",
+        "layer1.2.conv1",
+        "layer1.2.conv2",
+        "layer1.3.conv1",
+        "layer1.3.conv2",
+        "layer1.4.conv1",
+        "layer1.4.conv2",
+        "layer1.5.conv1",
+        "layer1.5.conv2",
+        "layer1.6.conv1",
+        "layer1.6.conv2",
+        "layer1.7.conv1",
+        "layer1.7.conv2",
+        "layer1.8.conv1",
+        "layer1.8.conv2",
+        "layer2.0.conv1",
+        "layer2.0.conv2",
+        "layer2.0.downsample.0",
+        "layer2.1.conv1",
+        "layer2.1.conv2",
+        "layer2.2.conv1",
+        "layer2.2.conv2",
+        "layer2.3.conv1",
+        "layer2.3.conv2",
+        "layer2.4.conv1",
+        "layer2.4.conv2",
+        "layer2.5.conv1",
+        "layer2.5.conv2",
+        "layer2.6.conv1",
+        "layer2.6.conv2",
+        "layer2.7.conv1",
+        "layer2.7.conv2",
+        "layer2.8.conv1",
+        "layer2.8.conv2",
+        "layer3.0.conv1",
+        "layer3.0.conv2",
+        "layer3.0.downsample.0",
+        "layer3.1.conv1",
+        "layer3.1.conv2",
+        "layer3.2.conv1",
+        "layer3.2.conv2",
+        "layer3.3.conv1",
+        "layer3.3.conv2",
+        "layer3.4.conv1",
+        "layer3.4.conv2",
+        "layer3.5.conv1",
+        "layer3.5.conv2",
+        "layer3.6.conv1",
+        "layer3.6.conv2",
+        "layer3.7.conv1",
+        "layer3.7.conv2",
+        "layer3.8.conv1",
+        "layer3.8.conv2",
+        "fc"
+      ],
+      "tile_size": 32,
+      "tile_count": 884,
+      "unitary_mesh_count": 1768,
+      "batch_size": 64,
+      "threads": 4,
+      "torch_version": "2.15.0+cpu",
+      "numpy_version": "2.3.5",
+      "python_version": "3.12.14",
+      "timestamp_utc": "2026-11-29T01:22:58Z",
+      "physical_scope": "Native in-house phase-quantized MZI primitive in an explicitly extended tiled USV and real-ResNet pipeline; ideal singular attenuation."
+    }
+  },
+  "compiled_manifests": {
+    "resnet20": {
+      "model": "resnet20",
+      "tile_size": 32,
+      "phase_bits": [
+        0,
+        6,
+        12
+      ],
+      "checkpoint_sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8",
+      "model_source_sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246",
+      "compiler_source_sha256": "0085043fe124e48755dc440c5508e78606274e318bac3b9372e24df1a85b213b",
+      "clements_source_sha256": "e8dc26fcf7dfc09f895f3def0beca91de076e9adac008ccfbfb2f12757c8dcb2",
+      "native_source_sha256": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+      "native_wrapper_sha256": "6813d1c8c0bf149173e6d895370d2d2d8bcdd8b7c5b0d57ff2c9376917b0692a",
+      "native_binding_sha256": "e553f4d78bb833881ee225e0770e5b041f7be78009b601336c9876d8849bda6b",
+      "native_library_sha256": "630115b221257a9609898f30d90dadbf99524cf2b8e8a4ed8790b2968ef77a26",
+      "numpy_version": "2.3.5",
+      "torch_version": "2.15.0+cpu",
+      "layers": [
+        {
+          "name": "conv1",
+          "rows": 16,
+          "cols": 27,
+          "output_tiles": 1,
+          "input_tiles": 1,
+          "tiles": 1,
+          "unitary_meshes": 2,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.3293426978465167e-15,
+          "native_unitary_max_abs_error": 1.6065599023791587e-06,
+          "native_ideal_tile_max_abs_error": 4.094167223152428e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.937730863204507e-07,
+            "6": 0.23164937755630685,
+            "12": 0.003124438058447708
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 4.827417031965405e-07,
+            "6": 0.20390297259447446,
+            "12": 0.0026831172372534413
+          },
+          "file": "conv1.npz",
+          "sha256": "d99f1ab4f54054336e53e64e807ab80d3129e86d0ec48d1f66d0f3d85710e6be"
+        },
+        {
+          "name": "layer1.0.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 5.026844160212875e-15,
+          "native_unitary_max_abs_error": 1.777250161783797e-06,
+          "native_ideal_tile_max_abs_error": 2.591315361068272e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.741536951248299e-07,
+            "6": 0.27632198001232083,
+            "12": 0.0029886743173794476
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.526950753538965e-07,
+            "6": 0.2554930878287137,
+            "12": 0.002569264119287179
+          },
+          "file": "layer1__0__conv1.npz",
+          "sha256": "0e88f7cd8597c7dea2ff0f6665d3cda3f0edba5bbf3d76f2cf923d522fa5f497"
+        },
+        {
+          "name": "layer1.0.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.957887304097308e-15,
+          "native_unitary_max_abs_error": 1.66096072007349e-06,
+          "native_ideal_tile_max_abs_error": 2.307806748771116e-07,
+          "complex_relative_frobenius_error": {
+            "0": 7.667648209316797e-07,
+            "6": 0.2329312294503229,
+            "12": 0.0032946342821617786
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.131014888012466e-07,
+            "6": 0.20633500210011976,
+            "12": 0.002923569381475338
+          },
+          "file": "layer1__0__conv2.npz",
+          "sha256": "2fc982bf402b4f38f191be904a7d41bf744b6de0af78887be2da844662a81e07"
+        },
+        {
+          "name": "layer1.1.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 5.166192115832696e-15,
+          "native_unitary_max_abs_error": 1.6222929843934253e-06,
+          "native_ideal_tile_max_abs_error": 2.8191388024148995e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.617418584839992e-07,
+            "6": 0.21732043250467933,
+            "12": 0.003110381088829727
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.737006722334338e-07,
+            "6": 0.19331123841742834,
+            "12": 0.0027338178871634464
+          },
+          "file": "layer1__1__conv1.npz",
+          "sha256": "c34bdb95083116a1a6f95e08e5d9c2ce12d42333dc551d5ab8357243e8064dea"
+        },
+        {
+          "name": "layer1.1.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 5.389683877482931e-15,
+          "native_unitary_max_abs_error": 2.0099393596229353e-06,
+          "native_ideal_tile_max_abs_error": 2.097397367229443e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.902718433016703e-07,
+            "6": 0.20094077424450088,
+            "12": 0.0040265289500678115
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.775671623173157e-07,
+            "6": 0.17346408277882047,
+            "12": 0.003732386484209845
+          },
+          "file": "layer1__1__conv2.npz",
+          "sha256": "a7e140c510e19ee82ec284595b46b76176ecca19fd224c2b0003119e020d7e58"
+        },
+        {
+          "name": "layer1.2.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.588153073617787e-15,
+          "native_unitary_max_abs_error": 1.6108776878823277e-06,
+          "native_ideal_tile_max_abs_error": 1.9926898682380803e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.359741728722824e-07,
+            "6": 0.2259290347357129,
+            "12": 0.003564934635779884
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.827384389204328e-07,
+            "6": 0.19785077570711002,
+            "12": 0.0031828025265478385
+          },
+          "file": "layer1__2__conv1.npz",
+          "sha256": "5d3b2d3f62a01bdc83e0784c5efb2eee251d07c5676021d7f33143b0f8e6ccd1"
+        },
+        {
+          "name": "layer1.2.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.9586089929601114e-15,
+          "native_unitary_max_abs_error": 1.8874370826805352e-06,
+          "native_ideal_tile_max_abs_error": 3.579314427543041e-07,
+          "complex_relative_frobenius_error": {
+            "0": 9.432570855970867e-07,
+            "6": 0.19826999519381422,
+            "12": 0.0034242914752398343
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 7.509768190575068e-07,
+            "6": 0.1723677643990204,
+            "12": 0.00309196032753918
+          },
+          "file": "layer1__2__conv2.npz",
+          "sha256": "87440cea4be302b0cabaca55815457cccce4319e7490c336bdc9fc2c6a148e7b"
+        },
+        {
+          "name": "layer2.0.conv1",
+          "rows": 32,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 6.079716224190233e-15,
+          "native_unitary_max_abs_error": 1.49417610373348e-06,
+          "native_ideal_tile_max_abs_error": 1.872649246793411e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.276735480676951e-07,
+            "6": 0.2404161756619934,
+            "12": 0.00326019366585356
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.8729210476336566e-07,
+            "6": 0.209159015991326,
+            "12": 0.002802315795093466
+          },
+          "file": "layer2__0__conv1.npz",
+          "sha256": "519781420590b79bc85a0ddc51d2f07bdd12a31300668a4f8a7c8920852e1d44"
+        },
+        {
+          "name": "layer2.0.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.797937792931139e-15,
+          "native_unitary_max_abs_error": 5.227678440026592e-07,
+          "native_ideal_tile_max_abs_error": 1.6921297092571867e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.1461238254426e-07,
+            "6": 0.23963100649530797,
+            "12": 0.00337609568766252
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.779244072049226e-07,
+            "6": 0.20830902135396182,
+            "12": 0.002908579046693948
+          },
+          "file": "layer2__0__conv2.npz",
+          "sha256": "4f9594ad40a1d5390f2f7bf6297735e264adbf59c25e6c453005d1d4a320bfac"
+        },
+        {
+          "name": "layer2.0.downsample.0",
+          "rows": 32,
+          "cols": 16,
+          "output_tiles": 1,
+          "input_tiles": 1,
+          "tiles": 1,
+          "unitary_meshes": 2,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.635208906220124e-15,
+          "native_unitary_max_abs_error": 1.6610217699053464e-06,
+          "native_ideal_tile_max_abs_error": 1.8212324459448773e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.752713759697034e-07,
+            "6": 0.20699130246602812,
+            "12": 0.0032068243054679574
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 4.765335461578368e-07,
+            "6": 0.17511426953957374,
+            "12": 0.0027522415655313963
+          },
+          "file": "layer2__0__downsample__0.npz",
+          "sha256": "6f3fd3d8fe6ee21fa7c6996562c2db0425442b5410c3618e16cee51ca6e6c910"
+        },
+        {
+          "name": "layer2.1.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.1539274392990636e-15,
+          "native_unitary_max_abs_error": 3.8067633980059034e-07,
+          "native_ideal_tile_max_abs_error": 1.3644154968537867e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.034488943281807e-07,
+            "6": 0.2321176520908489,
+            "12": 0.0034851748525422314
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7061022860361557e-07,
+            "6": 0.19827718919036566,
+            "12": 0.003043103845750367
+          },
+          "file": "layer2__1__conv1.npz",
+          "sha256": "0b2f9f4434a08c07ae678fecbf89cc468cbfb7e33b7e29df2b24d1052c05353b"
+        },
+        {
+          "name": "layer2.1.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.2646329069472963e-15,
+          "native_unitary_max_abs_error": 4.3760947374310434e-07,
+          "native_ideal_tile_max_abs_error": 1.0322221015984988e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.208533935905523e-07,
+            "6": 0.24622697967568838,
+            "12": 0.0034716149948175387
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.996567144158717e-07,
+            "6": 0.2148027216858227,
+            "12": 0.0030358944231293396
+          },
+          "file": "layer2__1__conv2.npz",
+          "sha256": "ddbaadfac8c2708292974f14c4dceb8767f2d4e7c289e78ef04f701069ae635a"
+        },
+        {
+          "name": "layer2.2.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.348120285198271e-15,
+          "native_unitary_max_abs_error": 4.313280417289884e-07,
+          "native_ideal_tile_max_abs_error": 1.5293411161466139e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.147781497554019e-07,
+            "6": 0.2386468966486087,
+            "12": 0.0037518748244898177
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.6919464842621153e-07,
+            "6": 0.2056288455761652,
+            "12": 0.003321793757837874
+          },
+          "file": "layer2__2__conv1.npz",
+          "sha256": "480c204bf92e31014d69bd5a361d809610316b1646348c3cc284d47bc8a68cc1"
+        },
+        {
+          "name": "layer2.2.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.827269210542635e-15,
+          "native_unitary_max_abs_error": 3.5392701452211123e-07,
+          "native_ideal_tile_max_abs_error": 1.1396869748008809e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.201143028408587e-07,
+            "6": 0.23169721811524183,
+            "12": 0.0034659986705944234
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.89139272001853e-07,
+            "6": 0.19840140375601262,
+            "12": 0.0030065190528495724
+          },
+          "file": "layer2__2__conv2.npz",
+          "sha256": "119590186b6c2d4295a97d85f49c2d214fd48b38a652510a18f82153479fafa1"
+        },
+        {
+          "name": "layer3.0.conv1",
+          "rows": 64,
+          "cols": 288,
+          "output_tiles": 2,
+          "input_tiles": 9,
+          "tiles": 18,
+          "unitary_meshes": 36,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.6931954089731e-15,
+          "native_unitary_max_abs_error": 4.279065933010742e-07,
+          "native_ideal_tile_max_abs_error": 1.4429597071419847e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.117647220798797e-07,
+            "6": 0.23389396577734645,
+            "12": 0.0034653072761080834
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.808989143526727e-07,
+            "6": 0.20059220035235267,
+            "12": 0.003021121909663536
+          },
+          "file": "layer3__0__conv1.npz",
+          "sha256": "d884b89434961e5e586e7a64f8da5d9c79c80b5d773a570bfb2d263166f74603"
+        },
+        {
+          "name": "layer3.0.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.246961069387678e-15,
+          "native_unitary_max_abs_error": 4.0413554580197726e-07,
+          "native_ideal_tile_max_abs_error": 1.2718040515322828e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.144407782504593e-07,
+            "6": 0.23212283295584715,
+            "12": 0.003577819269979562
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.6709699637508144e-07,
+            "6": 0.19928982265767126,
+            "12": 0.003122838324187924
+          },
+          "file": "layer3__0__conv2.npz",
+          "sha256": "5ddcbbc1df578d7eaa603bb1f21eba46d366a3eb6016740cc5797077d77b866c"
+        },
+        {
+          "name": "layer3.0.downsample.0",
+          "rows": 64,
+          "cols": 32,
+          "output_tiles": 2,
+          "input_tiles": 1,
+          "tiles": 2,
+          "unitary_meshes": 4,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.5848102446759847e-15,
+          "native_unitary_max_abs_error": 2.92838654798319e-07,
+          "native_ideal_tile_max_abs_error": 1.1702440913099327e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.121625947342982e-07,
+            "6": 0.2537354024794278,
+            "12": 0.0036949372794729913
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.809065263748138e-07,
+            "6": 0.22427967811043487,
+            "12": 0.0032207000884040956
+          },
+          "file": "layer3__0__downsample__0.npz",
+          "sha256": "8ae9a9967b5bd21618b474c3f73a207be9331706ea16f1b8893fccefe455abae"
+        },
+        {
+          "name": "layer3.1.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.636760564789193e-15,
+          "native_unitary_max_abs_error": 4.1608939646571083e-07,
+          "native_ideal_tile_max_abs_error": 1.2531694329496457e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.065289172554365e-07,
+            "6": 0.2291059224200917,
+            "12": 0.003494107358641434
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7078519436685736e-07,
+            "6": 0.19651170975188298,
+            "12": 0.003037963610841976
+          },
+          "file": "layer3__1__conv1.npz",
+          "sha256": "c232c94e67895bccf969873184fd20b0639b3266321e21fdae5113a33f68478e"
+        },
+        {
+          "name": "layer3.1.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.036304904249873e-15,
+          "native_unitary_max_abs_error": 5.177689260142808e-07,
+          "native_ideal_tile_max_abs_error": 1.2827096891251758e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.159965608422086e-07,
+            "6": 0.23301226139854456,
+            "12": 0.0035689920488739444
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.780399353693276e-07,
+            "6": 0.19965811606781111,
+            "12": 0.0031148844560441313
+          },
+          "file": "layer3__1__conv2.npz",
+          "sha256": "5a8cf92ff7f7cc3996e7a0f4a737e256968c71331caeab77f07662bf7c3be3c6"
+        },
+        {
+          "name": "layer3.2.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.261042969331853e-15,
+          "native_unitary_max_abs_error": 5.767659671693879e-07,
+          "native_ideal_tile_max_abs_error": 1.2399225769199733e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.129020100259367e-07,
+            "6": 0.2294334591003473,
+            "12": 0.003580964030221269
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7746593951997287e-07,
+            "6": 0.1963072849276487,
+            "12": 0.003140642864306427
+          },
+          "file": "layer3__2__conv1.npz",
+          "sha256": "90f30051b58770c858b1a68fb657fa1bd27b0c4e1a6f24b6c177cf7a33979d78"
+        },
+        {
+          "name": "layer3.2.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.6411635918210155e-15,
+          "native_unitary_max_abs_error": 5.264129447893301e-07,
+          "native_ideal_tile_max_abs_error": 9.98021110945476e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.167535821715219e-07,
+            "6": 0.2357897458987976,
+            "12": 0.003439231272799623
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.695900536062244e-07,
+            "6": 0.2051287409445168,
+            "12": 0.0030052157023780575
+          },
+          "file": "layer3__2__conv2.npz",
+          "sha256": "1260ea24a422f45503a922bb37fece2d71ad7a7ada3e6567a5bba8f0b4db7dcd"
+        },
+        {
+          "name": "fc",
+          "rows": 10,
+          "cols": 64,
+          "output_tiles": 1,
+          "input_tiles": 2,
+          "tiles": 2,
+          "unitary_meshes": 4,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 5.103701802594433e-15,
+          "native_unitary_max_abs_error": 1.7003700349960127e-06,
+          "native_ideal_tile_max_abs_error": 1.5810170250264058e-06,
+          "complex_relative_frobenius_error": {
+            "0": 1.1037269310218116e-06,
+            "6": 0.22000849120779625,
+            "12": 0.003331970377339778
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 9.853189737465696e-07,
+            "6": 0.19416091906819183,
+            "12": 0.002971376628009258
+          },
+          "file": "fc.npz",
+          "sha256": "1bed92310a144b62c8d36ecc7ff3d311ad13c247300fcd564c8d758bc5fafa1f"
+        }
+      ],
+      "tile_count": 284,
+      "unitary_mesh_count": 568,
+      "elapsed_seconds": 9.901047384999401,
+      "mapping": "Wtile=g U diag(s/g) Vt; native-C full32port meshes plus quantized inputphase screens; ideal attenuation",
+      "matrix_cache": "Static quantized mesh transfer matrices are constructed by native C on basis vectors. No entrywise effective-weight quantization."
+    },
+    "resnet56": {
+      "model": "resnet56",
+      "tile_size": 32,
+      "phase_bits": [
+        0,
+        6,
+        12
+      ],
+      "checkpoint_sha256": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b",
+      "model_source_sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246",
+      "compiler_source_sha256": "0085043fe124e48755dc440c5508e78606274e318bac3b9372e24df1a85b213b",
+      "clements_source_sha256": "e8dc26fcf7dfc09f895f3def0beca91de076e9adac008ccfbfb2f12757c8dcb2",
+      "native_source_sha256": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+      "native_wrapper_sha256": "6813d1c8c0bf149173e6d895370d2d2d8bcdd8b7c5b0d57ff2c9376917b0692a",
+      "native_binding_sha256": "e553f4d78bb833881ee225e0770e5b041f7be78009b601336c9876d8849bda6b",
+      "native_library_sha256": "630115b221257a9609898f30d90dadbf99524cf2b8e8a4ed8790b2968ef77a26",
+      "numpy_version": "2.3.5",
+      "torch_version": "2.15.0+cpu",
+      "layers": [
+        {
+          "name": "conv1",
+          "rows": 16,
+          "cols": 27,
+          "output_tiles": 1,
+          "input_tiles": 1,
+          "tiles": 1,
+          "unitary_meshes": 2,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.381441547039745e-15,
+          "native_unitary_max_abs_error": 1.4198711824064958e-06,
+          "native_ideal_tile_max_abs_error": 6.538899243917503e-07,
+          "complex_relative_frobenius_error": {
+            "0": 9.490471044375319e-07,
+            "6": 0.23025856428749117,
+            "12": 0.004257725392352777
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.972326086760478e-07,
+            "6": 0.21012126616145685,
+            "12": 0.0039803779237722525
+          },
+          "file": "conv1.npz",
+          "sha256": "a4d5370ae34b2b5a746ce5a4457a4f2e5c8914fd47ad0771d2351a7b6ddbf51c"
+        },
+        {
+          "name": "layer1.0.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.3384741229367064e-15,
+          "native_unitary_max_abs_error": 1.6342219313559012e-06,
+          "native_ideal_tile_max_abs_error": 2.0571614481382466e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.240053224330653e-07,
+            "6": 0.2448285193845853,
+            "12": 0.0031855614395132075
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.796286530615106e-07,
+            "6": 0.2199541029419348,
+            "12": 0.002800417756238682
+          },
+          "file": "layer1__0__conv1.npz",
+          "sha256": "17f7e93d83f3dda8d69e7540366e9dee5eddae1038775db7c80bd8d9feb59c67"
+        },
+        {
+          "name": "layer1.0.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.524073856732195e-15,
+          "native_unitary_max_abs_error": 1.931548013089923e-06,
+          "native_ideal_tile_max_abs_error": 1.7732516026448083e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.684975404110203e-07,
+            "6": 0.21866484815895956,
+            "12": 0.0034684688049823353
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.403397935463577e-07,
+            "6": 0.19056492551950366,
+            "12": 0.0031236019304330255
+          },
+          "file": "layer1__0__conv2.npz",
+          "sha256": "b51a1735a9ad686e850160146c0165ddcbb11f111870edd96df0c7ac4ef84c0f"
+        },
+        {
+          "name": "layer1.1.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.3798342746431303e-15,
+          "native_unitary_max_abs_error": 1.5736351315354113e-06,
+          "native_ideal_tile_max_abs_error": 1.3326900283937006e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.794396732959474e-07,
+            "6": 0.21877947481446808,
+            "12": 0.003507950705008736
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.615832857182008e-07,
+            "6": 0.1901377707755295,
+            "12": 0.003141671610327279
+          },
+          "file": "layer1__1__conv1.npz",
+          "sha256": "c0203fd993fa38c5ea14f0886a3853d331dcac6fbe211e601d54526a3e653e62"
+        },
+        {
+          "name": "layer1.1.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.868899497569951e-15,
+          "native_unitary_max_abs_error": 1.664331153750615e-06,
+          "native_ideal_tile_max_abs_error": 1.4316162119036456e-07,
+          "complex_relative_frobenius_error": {
+            "0": 9.098898663482409e-07,
+            "6": 0.23993181748479175,
+            "12": 0.0036341118106788333
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.793364228024913e-07,
+            "6": 0.21428099490858982,
+            "12": 0.003313755537774427
+          },
+          "file": "layer1__1__conv2.npz",
+          "sha256": "c5736ee028a449153813ac6321674c5e5289bcf9e9a06eaa4c43f5e1d80e1c55"
+        },
+        {
+          "name": "layer1.2.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.481608368466173e-15,
+          "native_unitary_max_abs_error": 1.8573757610774707e-06,
+          "native_ideal_tile_max_abs_error": 1.2355304707821161e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.956089330885546e-07,
+            "6": 0.22317339330728647,
+            "12": 0.0033456977299099245
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.894283511597008e-07,
+            "6": 0.19536345598178334,
+            "12": 0.002988252354818264
+          },
+          "file": "layer1__2__conv1.npz",
+          "sha256": "c068f9baf12dc19ab6f64f4a615a34992867fa347e34a9280b62786bf9c2e780"
+        },
+        {
+          "name": "layer1.2.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 5.543074217477109e-15,
+          "native_unitary_max_abs_error": 1.665180021534778e-06,
+          "native_ideal_tile_max_abs_error": 1.5664095883954514e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.838848430770278e-07,
+            "6": 0.2051008657347087,
+            "12": 0.003796813635976358
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.285839318402592e-07,
+            "6": 0.17584959019047486,
+            "12": 0.0034795254886956337
+          },
+          "file": "layer1__2__conv2.npz",
+          "sha256": "392f79a0b3d18696fbc437c463f3c90b0bd4f5bb27f0ca6573c8278458edb996"
+        },
+        {
+          "name": "layer1.3.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.7722557389458475e-15,
+          "native_unitary_max_abs_error": 1.8968064028653423e-06,
+          "native_ideal_tile_max_abs_error": 1.7721946322056678e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.941545680360852e-07,
+            "6": 0.21246041258857734,
+            "12": 0.0032951869648888154
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.447629123113939e-07,
+            "6": 0.18377646838261258,
+            "12": 0.002983374446234947
+          },
+          "file": "layer1__3__conv1.npz",
+          "sha256": "679d57534a0dd1f7051a2e03afebbc0ee4c13ce7246727407a2ba9803f5c7624"
+        },
+        {
+          "name": "layer1.3.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.746434655772653e-15,
+          "native_unitary_max_abs_error": 2.1612385155715408e-06,
+          "native_ideal_tile_max_abs_error": 1.6279599495231335e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.43546618285782e-07,
+            "6": 0.21431941964008006,
+            "12": 0.003502002288244346
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.969074991521069e-07,
+            "6": 0.1885169714930302,
+            "12": 0.0031461281193686705
+          },
+          "file": "layer1__3__conv2.npz",
+          "sha256": "a9208708c5cf493220422880eb06742c41abb1366e5e816fedc78d438b02a58a"
+        },
+        {
+          "name": "layer1.4.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.899825159700343e-15,
+          "native_unitary_max_abs_error": 1.6128939578337636e-06,
+          "native_ideal_tile_max_abs_error": 1.43559043513035e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.917186371736873e-07,
+            "6": 0.23922021981319228,
+            "12": 0.003487450972479537
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.778801315823224e-07,
+            "6": 0.21277148750696256,
+            "12": 0.003166527396960441
+          },
+          "file": "layer1__4__conv1.npz",
+          "sha256": "e8186ae35096e20b2bfa3847650416f1b5a0cabe3d740738a85ab6e566463dc2"
+        },
+        {
+          "name": "layer1.4.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.267095356841546e-15,
+          "native_unitary_max_abs_error": 1.6920180314627942e-06,
+          "native_ideal_tile_max_abs_error": 1.0034510588386537e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.492924674142143e-07,
+            "6": 0.22136851175949196,
+            "12": 0.0030341509287928024
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.289881151063782e-07,
+            "6": 0.19504026584922818,
+            "12": 0.0025881064705432057
+          },
+          "file": "layer1__4__conv2.npz",
+          "sha256": "8b38b1849057f6d5591f5a4359bbd10b299d2ee946e773ec4597bd955e4c4d0e"
+        },
+        {
+          "name": "layer1.5.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.436871645804381e-15,
+          "native_unitary_max_abs_error": 1.8071680060267e-06,
+          "native_ideal_tile_max_abs_error": 1.2614774140736389e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.396206955103748e-07,
+            "6": 0.2296055108499161,
+            "12": 0.003585491888963921
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.268029951632078e-07,
+            "6": 0.20277966038938677,
+            "12": 0.003234334697892052
+          },
+          "file": "layer1__5__conv1.npz",
+          "sha256": "efbee3659107961fba14ba0a859d78d26eff1469feb36a37505e928d05b8e633"
+        },
+        {
+          "name": "layer1.5.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.444683796537201e-15,
+          "native_unitary_max_abs_error": 1.6887021274669678e-06,
+          "native_ideal_tile_max_abs_error": 1.0590204004981457e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.26887592430534e-07,
+            "6": 0.20812094633653574,
+            "12": 0.0032137830118473773
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.75722960428112e-07,
+            "6": 0.18200034870420712,
+            "12": 0.002809937317452777
+          },
+          "file": "layer1__5__conv2.npz",
+          "sha256": "b0d98acf85235fa62e83a69a52baace5cb89b9568b57978a98c528ec0684bd99"
+        },
+        {
+          "name": "layer1.6.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.5330783489221116e-15,
+          "native_unitary_max_abs_error": 1.7484551335655851e-06,
+          "native_ideal_tile_max_abs_error": 1.3710491623169164e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.441340041594549e-07,
+            "6": 0.22168159651082184,
+            "12": 0.003500456364910305
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.366069852083795e-07,
+            "6": 0.19605414385815007,
+            "12": 0.0031810384548740037
+          },
+          "file": "layer1__6__conv1.npz",
+          "sha256": "eb2ee44c044e8ce08be3935d2f1d7d4493ea86679092fe32f4a1e22fe9d8f496"
+        },
+        {
+          "name": "layer1.6.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.668355352693861e-15,
+          "native_unitary_max_abs_error": 1.828241962834079e-06,
+          "native_ideal_tile_max_abs_error": 1.2250998117625216e-07,
+          "complex_relative_frobenius_error": {
+            "0": 7.772395729538745e-07,
+            "6": 0.2472563819393044,
+            "12": 0.0034932494819464475
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.152192610121455e-07,
+            "6": 0.2221641474290107,
+            "12": 0.0031328020353952406
+          },
+          "file": "layer1__6__conv2.npz",
+          "sha256": "b58a6df2bcae193d3c2bbab0e79005b62723cfc4c0253bc43a0937b5a3d9e82d"
+        },
+        {
+          "name": "layer1.7.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.860073217272332e-15,
+          "native_unitary_max_abs_error": 1.6932596868814323e-06,
+          "native_ideal_tile_max_abs_error": 2.2537593551543153e-07,
+          "complex_relative_frobenius_error": {
+            "0": 9.535834857212186e-07,
+            "6": 0.21695969468666015,
+            "12": 0.0033401005033746292
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 7.417629554127138e-07,
+            "6": 0.18851699600437144,
+            "12": 0.002972993527170947
+          },
+          "file": "layer1__7__conv1.npz",
+          "sha256": "c2714479d42006e9cd67351d1c7ac85a8024bee72ccdfbfc7b7b0b50b3d9cacf"
+        },
+        {
+          "name": "layer1.7.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.4958531676430114e-15,
+          "native_unitary_max_abs_error": 1.7642680322993676e-06,
+          "native_ideal_tile_max_abs_error": 1.7311192982601677e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.62395159966817e-07,
+            "6": 0.1858081329350294,
+            "12": 0.0034780193075479057
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.406178327878227e-07,
+            "6": 0.15312054402413466,
+            "12": 0.0031636037883711636
+          },
+          "file": "layer1__7__conv2.npz",
+          "sha256": "22728a0ed2b2838a5a769f3b2682e2bb2cd449d6518ec8ce9b2f6a54ce7fa0f9"
+        },
+        {
+          "name": "layer1.8.conv1",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.47057979840146e-15,
+          "native_unitary_max_abs_error": 1.9279668777016923e-06,
+          "native_ideal_tile_max_abs_error": 1.951845291767389e-07,
+          "complex_relative_frobenius_error": {
+            "0": 7.64828059002637e-07,
+            "6": 0.23305567268162478,
+            "12": 0.0033930209419121868
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 5.383562412289048e-07,
+            "6": 0.20736783950999302,
+            "12": 0.0030544177238214583
+          },
+          "file": "layer1__8__conv1.npz",
+          "sha256": "74ca1f98ee907561567d430c74ebbd466ffd29fca662e19d8f2927d10dc43ff2"
+        },
+        {
+          "name": "layer1.8.conv2",
+          "rows": 16,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.547274967630357e-15,
+          "native_unitary_max_abs_error": 1.8443928411215893e-06,
+          "native_ideal_tile_max_abs_error": 1.1774818253622334e-07,
+          "complex_relative_frobenius_error": {
+            "0": 8.804380157583258e-07,
+            "6": 0.23609268870840067,
+            "12": 0.003469136360944021
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 6.650543215868039e-07,
+            "6": 0.21049108096206495,
+            "12": 0.0031499142383990555
+          },
+          "file": "layer1__8__conv2.npz",
+          "sha256": "623bbdd14e6076a5d57ca1decb79d29eb77b5c1e84840661a57f039358df8ef1"
+        },
+        {
+          "name": "layer2.0.conv1",
+          "rows": 32,
+          "cols": 144,
+          "output_tiles": 1,
+          "input_tiles": 5,
+          "tiles": 5,
+          "unitary_meshes": 10,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.3452992270477925e-15,
+          "native_unitary_max_abs_error": 1.5763133660584572e-06,
+          "native_ideal_tile_max_abs_error": 1.1754798939135328e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.251407960577823e-07,
+            "6": 0.2198035735491171,
+            "12": 0.00366676066127469
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 4.130677861475132e-07,
+            "6": 0.18941963633867748,
+            "12": 0.0032267196762503863
+          },
+          "file": "layer2__0__conv1.npz",
+          "sha256": "5261f1a5ab8b1fd507879b3b28c2c2abf2e4562fbaa6226b75ad9f5c3c0fb4b3"
+        },
+        {
+          "name": "layer2.0.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.4913712268798014e-15,
+          "native_unitary_max_abs_error": 3.9756823260538273e-07,
+          "native_ideal_tile_max_abs_error": 1.8058037032031788e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.177301938493447e-07,
+            "6": 0.2376615617850086,
+            "12": 0.0034133178423921334
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.767535959327759e-07,
+            "6": 0.20488056081306866,
+            "12": 0.0029526725758026733
+          },
+          "file": "layer2__0__conv2.npz",
+          "sha256": "c9b961201e200c8c338a847bf3da512a04caea8198d0214315e5abae44517487"
+        },
+        {
+          "name": "layer2.0.downsample.0",
+          "rows": 32,
+          "cols": 16,
+          "output_tiles": 1,
+          "input_tiles": 1,
+          "tiles": 1,
+          "unitary_meshes": 2,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.82826632964646e-15,
+          "native_unitary_max_abs_error": 1.31360866362229e-06,
+          "native_ideal_tile_max_abs_error": 2.2412109574288315e-07,
+          "complex_relative_frobenius_error": {
+            "0": 7.092197070663255e-07,
+            "6": 0.2233178793049435,
+            "12": 0.0029374189068408297
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 4.489029720580385e-07,
+            "6": 0.19688332354529403,
+            "12": 0.0024214753092282005
+          },
+          "file": "layer2__0__downsample__0.npz",
+          "sha256": "2249db3bcb1a0e180ae19ba413b4b5f1b17b999fb236bcc1bdd5dfa34da8b66a"
+        },
+        {
+          "name": "layer2.1.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.046057973631914e-15,
+          "native_unitary_max_abs_error": 4.451963225281365e-07,
+          "native_ideal_tile_max_abs_error": 1.0319261073746475e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.147130446043728e-07,
+            "6": 0.23603140862827235,
+            "12": 0.0034012335317179713
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.624174129214466e-07,
+            "6": 0.20284165360653555,
+            "12": 0.002946757615108831
+          },
+          "file": "layer2__1__conv1.npz",
+          "sha256": "09feb58a7684d0e8e6aac6ddd489f565585bce0d1d64c51153e4ca95361ca463"
+        },
+        {
+          "name": "layer2.1.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.810570194699029e-15,
+          "native_unitary_max_abs_error": 4.472135917081827e-07,
+          "native_ideal_tile_max_abs_error": 6.879395351427735e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.092410055015429e-07,
+            "6": 0.22649292453140396,
+            "12": 0.003719113782923235
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.849637220256019e-07,
+            "6": 0.19268497112065935,
+            "12": 0.0032758977931447233
+          },
+          "file": "layer2__1__conv2.npz",
+          "sha256": "4f554ef6ac6e403a64c19c8ba1d23f2e44e7bcc55aa4a81bd9271a551242dbaf"
+        },
+        {
+          "name": "layer2.2.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.2302937097208237e-15,
+          "native_unitary_max_abs_error": 4.862150027066091e-07,
+          "native_ideal_tile_max_abs_error": 9.052060067204895e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.22186636530674e-07,
+            "6": 0.23061400640388444,
+            "12": 0.003550710694853491
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.607568835196471e-07,
+            "6": 0.19913444434968983,
+            "12": 0.0030678872263592166
+          },
+          "file": "layer2__2__conv1.npz",
+          "sha256": "5f86d0c91c87217f3f2556ab51056d745e28395049f98b4fc5917969300ca60e"
+        },
+        {
+          "name": "layer2.2.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.969838902527383e-15,
+          "native_unitary_max_abs_error": 3.638107682853361e-07,
+          "native_ideal_tile_max_abs_error": 6.272099375761137e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.183372627527468e-07,
+            "6": 0.235307131351057,
+            "12": 0.0036290749128443382
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.724583029028539e-07,
+            "6": 0.20355314238481081,
+            "12": 0.0031958590181044837
+          },
+          "file": "layer2__2__conv2.npz",
+          "sha256": "dd0425eca99ef539e556bfa0e07bfe7528cd4ae75b00d8f81d424cb3761fdac3"
+        },
+        {
+          "name": "layer2.3.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.2569173906541453e-15,
+          "native_unitary_max_abs_error": 4.2945060648047007e-07,
+          "native_ideal_tile_max_abs_error": 8.516778502845538e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.22199168287549e-07,
+            "6": 0.22848939106453714,
+            "12": 0.0034559394764797813
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.791402760884944e-07,
+            "6": 0.19524304949926566,
+            "12": 0.0029879605791582847
+          },
+          "file": "layer2__3__conv1.npz",
+          "sha256": "305e8e23a58e3e448f2e07e8095f5b8f156f756f7dae65454ba3d4c6285fccbc"
+        },
+        {
+          "name": "layer2.3.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.6464160906519632e-15,
+          "native_unitary_max_abs_error": 3.1839325333090795e-07,
+          "native_ideal_tile_max_abs_error": 5.3642081921236105e-08,
+          "complex_relative_frobenius_error": {
+            "0": 5.946510723541292e-07,
+            "6": 0.23278845181139152,
+            "12": 0.0035581751127556215
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.573057481923617e-07,
+            "6": 0.20187402923827627,
+            "12": 0.003096971074865152
+          },
+          "file": "layer2__3__conv2.npz",
+          "sha256": "4b1e85eb6b83d04b2c3a03aa7b51b0f4774046ce8b5f330662c8de0e9db9d1aa"
+        },
+        {
+          "name": "layer2.4.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.90771883086217e-15,
+          "native_unitary_max_abs_error": 4.922007670172517e-07,
+          "native_ideal_tile_max_abs_error": 8.370874827663758e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.151463042140002e-07,
+            "6": 0.23718573892150424,
+            "12": 0.0037981484220895147
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.8086390433930664e-07,
+            "6": 0.20439677126239145,
+            "12": 0.0033876314073473662
+          },
+          "file": "layer2__4__conv1.npz",
+          "sha256": "6d27a0a0626c0b4471767baf5a32ed543d024bc2274608b47befbeb48dd6b3a2"
+        },
+        {
+          "name": "layer2.4.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.4820164992066804e-15,
+          "native_unitary_max_abs_error": 3.368874843886416e-07,
+          "native_ideal_tile_max_abs_error": 6.153060070760767e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.112277014165751e-07,
+            "6": 0.24138963710688857,
+            "12": 0.003780712669097772
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7407407737035116e-07,
+            "6": 0.21130290006396416,
+            "12": 0.003360904339912255
+          },
+          "file": "layer2__4__conv2.npz",
+          "sha256": "0b80f8a8b380b6c18bfe83996d5429434bb5e6f435f940ab4ce7f90f600ae8cf"
+        },
+        {
+          "name": "layer2.5.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.958290053426004e-15,
+          "native_unitary_max_abs_error": 3.597294674516636e-07,
+          "native_ideal_tile_max_abs_error": 9.732804522306081e-08,
+          "complex_relative_frobenius_error": {
+            "0": 5.974887307048324e-07,
+            "6": 0.23254631273281534,
+            "12": 0.0034873204478034084
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.5372148337613446e-07,
+            "6": 0.1996529286236691,
+            "12": 0.00300427467837623
+          },
+          "file": "layer2__5__conv1.npz",
+          "sha256": "1c4b2ce60d8426a78a96ca3987dba385654c4cebf3c1d323234f9a7187253f57"
+        },
+        {
+          "name": "layer2.5.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.5748615133221176e-15,
+          "native_unitary_max_abs_error": 4.0424102623643526e-07,
+          "native_ideal_tile_max_abs_error": 9.137146618925129e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.223294780074368e-07,
+            "6": 0.24597852739012338,
+            "12": 0.003462950223825343
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.9716451574494166e-07,
+            "6": 0.21371083917649783,
+            "12": 0.0030048913103625087
+          },
+          "file": "layer2__5__conv2.npz",
+          "sha256": "68416fe4031661f67ba0356f5739cb57c23b7bd9deb67e61bfe2f86a1900e9d9"
+        },
+        {
+          "name": "layer2.6.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.109247637828181e-15,
+          "native_unitary_max_abs_error": 3.284235231124298e-07,
+          "native_ideal_tile_max_abs_error": 8.154956179886533e-08,
+          "complex_relative_frobenius_error": {
+            "0": 5.999098976288914e-07,
+            "6": 0.23774816745585073,
+            "12": 0.0034793649203013898
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.812253375718133e-07,
+            "6": 0.20585714777267278,
+            "12": 0.0030095447215718737
+          },
+          "file": "layer2__6__conv1.npz",
+          "sha256": "7a99da4ae9a519892742183efa492d85d2cfa0ec89c411dd72b707dbcf6641b1"
+        },
+        {
+          "name": "layer2.6.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.415440719830686e-15,
+          "native_unitary_max_abs_error": 4.6049006928367176e-07,
+          "native_ideal_tile_max_abs_error": 7.474917258303105e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.076256290023158e-07,
+            "6": 0.23042209463190963,
+            "12": 0.0033807378565627122
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.471433252362491e-07,
+            "6": 0.19902657652232764,
+            "12": 0.002935264861057935
+          },
+          "file": "layer2__6__conv2.npz",
+          "sha256": "9433eac4fb7afb30bf337d514a2b39ae443e4b00010a0f8bffede553b7cba2a6"
+        },
+        {
+          "name": "layer2.7.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.3480169320963297e-15,
+          "native_unitary_max_abs_error": 4.6719399681117675e-07,
+          "native_ideal_tile_max_abs_error": 9.255745011301142e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.216866044522468e-07,
+            "6": 0.22994431726969528,
+            "12": 0.00345232099448035
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.711244012047112e-07,
+            "6": 0.19782414233785725,
+            "12": 0.0029971222105023214
+          },
+          "file": "layer2__7__conv1.npz",
+          "sha256": "bd3783c10966fbf0790ee98c0e12543302e735545d3fd4ac647258bea4eaadf9"
+        },
+        {
+          "name": "layer2.7.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.1690552734563183e-15,
+          "native_unitary_max_abs_error": 3.9168794916899457e-07,
+          "native_ideal_tile_max_abs_error": 9.078023149602556e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.185976409832614e-07,
+            "6": 0.23563060401196992,
+            "12": 0.0035048603680299
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.707243634748683e-07,
+            "6": 0.20493210584026567,
+            "12": 0.003043301890284204
+          },
+          "file": "layer2__7__conv2.npz",
+          "sha256": "86fec12a7cff97dd23822d7e79a2ecc89c8689a8f8f29a637b2c29441605975f"
+        },
+        {
+          "name": "layer2.8.conv1",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.3788433439119633e-15,
+          "native_unitary_max_abs_error": 5.295378910909711e-07,
+          "native_ideal_tile_max_abs_error": 8.354875135689814e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.230512295837292e-07,
+            "6": 0.21723063112556865,
+            "12": 0.003612651959343314
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.909382784291388e-07,
+            "6": 0.18204883314902012,
+            "12": 0.003170720610910647
+          },
+          "file": "layer2__8__conv1.npz",
+          "sha256": "06c64e823d79cd1f60af56690410b7d080420d2084c7132ada81688f7d7757d3"
+        },
+        {
+          "name": "layer2.8.conv2",
+          "rows": 32,
+          "cols": 288,
+          "output_tiles": 1,
+          "input_tiles": 9,
+          "tiles": 9,
+          "unitary_meshes": 18,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.009141358296913e-15,
+          "native_unitary_max_abs_error": 4.128714288921745e-07,
+          "native_ideal_tile_max_abs_error": 1.0569897895444646e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.472784551599619e-07,
+            "6": 0.24207000552533978,
+            "12": 0.003596379845843673
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.797524711593528e-07,
+            "6": 0.21076623171790912,
+            "12": 0.0031493291815340332
+          },
+          "file": "layer2__8__conv2.npz",
+          "sha256": "51022628df318585d0c52314ff26b3aa5ad21debb146ac40eb8c8f7c82786b9b"
+        },
+        {
+          "name": "layer3.0.conv1",
+          "rows": 64,
+          "cols": 288,
+          "output_tiles": 2,
+          "input_tiles": 9,
+          "tiles": 18,
+          "unitary_meshes": 36,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.9768297427464606e-15,
+          "native_unitary_max_abs_error": 3.8179225021848684e-07,
+          "native_ideal_tile_max_abs_error": 1.2015329654807404e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.020265722666043e-07,
+            "6": 0.22881871838087314,
+            "12": 0.003664895017216792
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.670203053858595e-07,
+            "6": 0.19675638704674348,
+            "12": 0.0032183031973126693
+          },
+          "file": "layer3__0__conv1.npz",
+          "sha256": "3f30c3e162ca7aad045a16e66fd4ac33af9204a31e9b1477190083d11922b01d"
+        },
+        {
+          "name": "layer3.0.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.660397314847661e-15,
+          "native_unitary_max_abs_error": 4.488229080852468e-07,
+          "native_ideal_tile_max_abs_error": 9.136375740346787e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.170757212190567e-07,
+            "6": 0.2345450490051444,
+            "12": 0.0035581469933850985
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7923074551661756e-07,
+            "6": 0.20201504253928662,
+            "12": 0.003102058874446658
+          },
+          "file": "layer3__0__conv2.npz",
+          "sha256": "a0f1b82dd3852c33788485a75bbc7065b70d5159e39512b27a64135fb9456e81"
+        },
+        {
+          "name": "layer3.0.downsample.0",
+          "rows": 64,
+          "cols": 32,
+          "output_tiles": 2,
+          "input_tiles": 1,
+          "tiles": 2,
+          "unitary_meshes": 4,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.646786724257527e-15,
+          "native_unitary_max_abs_error": 3.263511781822306e-07,
+          "native_ideal_tile_max_abs_error": 1.3405253737987893e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.008570862354801e-07,
+            "6": 0.24257581790337843,
+            "12": 0.003711685310200333
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.570117045597635e-07,
+            "6": 0.20955106603907206,
+            "12": 0.0032984431192445997
+          },
+          "file": "layer3__0__downsample__0.npz",
+          "sha256": "3bd251cad1ea96e604880b9796f4e0f471b6993b2e1607e3800544a83b6f2dd3"
+        },
+        {
+          "name": "layer3.1.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.5092601820363345e-15,
+          "native_unitary_max_abs_error": 3.8000396748596954e-07,
+          "native_ideal_tile_max_abs_error": 6.470688617272023e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.124504164905386e-07,
+            "6": 0.23083164262518677,
+            "12": 0.0035524139947237525
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7525181068222085e-07,
+            "6": 0.19749424773145954,
+            "12": 0.0031131738633925795
+          },
+          "file": "layer3__1__conv1.npz",
+          "sha256": "1079927277f9cc7a393ac733a7c87a450474f63e4c4bbfb7e00ed30eb7c7da5d"
+        },
+        {
+          "name": "layer3.1.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.4608215839356478e-15,
+          "native_unitary_max_abs_error": 4.908292490224344e-07,
+          "native_ideal_tile_max_abs_error": 7.39603339043491e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.196329962209283e-07,
+            "6": 0.2295532690779071,
+            "12": 0.0035484744122600584
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.830647773196394e-07,
+            "6": 0.19647252233916748,
+            "12": 0.003094405659491054
+          },
+          "file": "layer3__1__conv2.npz",
+          "sha256": "271541f57b78f88f9120aff0a26890db60eaef30ab22c13edcfced2600fe2b76"
+        },
+        {
+          "name": "layer3.2.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.1443717973230935e-15,
+          "native_unitary_max_abs_error": 3.964125575104468e-07,
+          "native_ideal_tile_max_abs_error": 8.708059202641703e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.176237076829059e-07,
+            "6": 0.22669166580533778,
+            "12": 0.0034469797634888075
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.76367620774495e-07,
+            "6": 0.1933295578308831,
+            "12": 0.0029904952148333114
+          },
+          "file": "layer3__2__conv1.npz",
+          "sha256": "a99e5c09c608678ee453999cfee96c906f255d6d5dd3e403fbfeb85cca3bcb75"
+        },
+        {
+          "name": "layer3.2.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.2231140552191314e-15,
+          "native_unitary_max_abs_error": 5.3379187387411e-07,
+          "native_ideal_tile_max_abs_error": 6.664708223758886e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.109676972413282e-07,
+            "6": 0.23409410331378483,
+            "12": 0.0035158388169056094
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.67592250084967e-07,
+            "6": 0.20159084916188216,
+            "12": 0.0030562968360584946
+          },
+          "file": "layer3__2__conv2.npz",
+          "sha256": "c5a25d1aaa750572322b5dacd2b0f847d3efe31d5c1b32d4b01425abf557691e"
+        },
+        {
+          "name": "layer3.3.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.331699869308679e-15,
+          "native_unitary_max_abs_error": 4.17016495603475e-07,
+          "native_ideal_tile_max_abs_error": 9.877579079407399e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.115181474878091e-07,
+            "6": 0.23543595492325017,
+            "12": 0.003513908729549674
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.696900077887309e-07,
+            "6": 0.2026984922240533,
+            "12": 0.0030598866275530073
+          },
+          "file": "layer3__3__conv1.npz",
+          "sha256": "500aa28584815a5ed45e9654744cb79a5aefec319ccb28333ff0bf85146f58b8"
+        },
+        {
+          "name": "layer3.3.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.03140135034219e-15,
+          "native_unitary_max_abs_error": 4.506797065164503e-07,
+          "native_ideal_tile_max_abs_error": 1.4893801347302653e-07,
+          "complex_relative_frobenius_error": {
+            "0": 6.1398090556559e-07,
+            "6": 0.2329069415010791,
+            "12": 0.003525994987751819
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7066200341683277e-07,
+            "6": 0.19976081584571406,
+            "12": 0.0030679388001415204
+          },
+          "file": "layer3__3__conv2.npz",
+          "sha256": "f1d20ec060b01ed54aac2e224db1c74b7ecd4a95e3d76df54d54c69fc6af8a7d"
+        },
+        {
+          "name": "layer3.4.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 2.8714742342069015e-15,
+          "native_unitary_max_abs_error": 4.70813726952332e-07,
+          "native_ideal_tile_max_abs_error": 7.547245974136949e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.072140575928147e-07,
+            "6": 0.23048885358462257,
+            "12": 0.0034215013232784613
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.699927472753162e-07,
+            "6": 0.1977778270534461,
+            "12": 0.002967818038542524
+          },
+          "file": "layer3__4__conv1.npz",
+          "sha256": "6ffd76eb9da81d890b16c1786eea7748107df6d8041870b450663c3828bb5dac"
+        },
+        {
+          "name": "layer3.4.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.5994788208857355e-15,
+          "native_unitary_max_abs_error": 4.428261051337701e-07,
+          "native_ideal_tile_max_abs_error": 6.056480203653495e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.054039847842105e-07,
+            "6": 0.23634584739604525,
+            "12": 0.003502693639833088
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.6801293937161166e-07,
+            "6": 0.20358125790927448,
+            "12": 0.0030391946520672676
+          },
+          "file": "layer3__4__conv2.npz",
+          "sha256": "a50320a932cedc202c27ca2ce129e793ae5039a3098cb52b948272e41d261ce1"
+        },
+        {
+          "name": "layer3.5.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.3200480449456404e-15,
+          "native_unitary_max_abs_error": 4.2387468042860977e-07,
+          "native_ideal_tile_max_abs_error": 7.00159181585177e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.134317095514865e-07,
+            "6": 0.23739508271037282,
+            "12": 0.0035805262247546616
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.6771976396080043e-07,
+            "6": 0.20492359879359293,
+            "12": 0.0031364820515156775
+          },
+          "file": "layer3__5__conv1.npz",
+          "sha256": "92315c0dc12ca3e39fd45aee672a20a9be5a1049bab3a7e38c47890e906de96a"
+        },
+        {
+          "name": "layer3.5.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.4486831854157617e-15,
+          "native_unitary_max_abs_error": 4.5772049000148345e-07,
+          "native_ideal_tile_max_abs_error": 6.706643740636311e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.135280136350243e-07,
+            "6": 0.2319839573359238,
+            "12": 0.0034446355338843358
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.7556400347094346e-07,
+            "6": 0.19909697018529293,
+            "12": 0.0029713813246843484
+          },
+          "file": "layer3__5__conv2.npz",
+          "sha256": "9d22e24304e5dd1462af5b01faa42b41816a2372ad9c430f5d543c933d16801f"
+        },
+        {
+          "name": "layer3.6.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.311377063303461e-15,
+          "native_unitary_max_abs_error": 5.358902702130056e-07,
+          "native_ideal_tile_max_abs_error": 8.9189289488094e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.134336811367487e-07,
+            "6": 0.22472428327074137,
+            "12": 0.0036021456861773135
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.700017962731414e-07,
+            "6": 0.19119444911508673,
+            "12": 0.0031659231117036487
+          },
+          "file": "layer3__6__conv1.npz",
+          "sha256": "b9e7f45a7ecd0294b45251aeb5e14793ac1be9bc2dd9b11d7cdc41319b2fe8a0"
+        },
+        {
+          "name": "layer3.6.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.4235950455535093e-15,
+          "native_unitary_max_abs_error": 4.6807989676456665e-07,
+          "native_ideal_tile_max_abs_error": 8.20614052598971e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.031430294804678e-07,
+            "6": 0.2324355197335096,
+            "12": 0.0035948091502646918
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.700399788905188e-07,
+            "6": 0.2004386173998285,
+            "12": 0.0031449301408757327
+          },
+          "file": "layer3__6__conv2.npz",
+          "sha256": "031484e618a4832c513911b25c9c72f8afdbacc3eb3f508d6ec83d6b40865744"
+        },
+        {
+          "name": "layer3.7.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.829009917584335e-15,
+          "native_unitary_max_abs_error": 5.36683771368816e-07,
+          "native_ideal_tile_max_abs_error": 7.993064443078528e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.142746038901016e-07,
+            "6": 0.22862979792117807,
+            "12": 0.0035297652329996324
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.713107499100113e-07,
+            "6": 0.19723920877373893,
+            "12": 0.003066652586580268
+          },
+          "file": "layer3__7__conv1.npz",
+          "sha256": "0e0a62d2b3b658eb3468b547c2b159ad5c65b0dff820f7f415928b7dd0768fa8"
+        },
+        {
+          "name": "layer3.7.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.292423482724949e-15,
+          "native_unitary_max_abs_error": 4.892885090127473e-07,
+          "native_ideal_tile_max_abs_error": 7.419807918921245e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.011045342367205e-07,
+            "6": 0.23049535615080338,
+            "12": 0.003630355856559228
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.6452423530199117e-07,
+            "6": 0.19687510378705672,
+            "12": 0.00319951714462216
+          },
+          "file": "layer3__7__conv2.npz",
+          "sha256": "d81acb708801fbed380657f2051b0b7b392b606ce7193d4ad71b169a34084257"
+        },
+        {
+          "name": "layer3.8.conv1",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 3.486456075813006e-15,
+          "native_unitary_max_abs_error": 5.055135766601424e-07,
+          "native_ideal_tile_max_abs_error": 4.1028759792659814e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.198343791786441e-07,
+            "6": 0.2436889800680134,
+            "12": 0.0038189111886510916
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 3.731765181667948e-07,
+            "6": 0.2125715320543129,
+            "12": 0.003402562727613931
+          },
+          "file": "layer3__8__conv1.npz",
+          "sha256": "1fee51b64aa76f9f10c0a1169cba2586b885c9ee9481cecc46a862a2b774ea6b"
+        },
+        {
+          "name": "layer3.8.conv2",
+          "rows": 64,
+          "cols": 576,
+          "output_tiles": 2,
+          "input_tiles": 18,
+          "tiles": 36,
+          "unitary_meshes": 72,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.771469784175571e-15,
+          "native_unitary_max_abs_error": 4.844344717656494e-07,
+          "native_ideal_tile_max_abs_error": 4.065759710635083e-08,
+          "complex_relative_frobenius_error": {
+            "0": 6.331992349301928e-07,
+            "6": 0.22636828771819126,
+            "12": 0.0036281780763018083
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 4.024916182492213e-07,
+            "6": 0.19389270195389374,
+            "12": 0.003201324590345924
+          },
+          "file": "layer3__8__conv2.npz",
+          "sha256": "4f3c006c72339fd68be46dce214f0ceb8561f1e95f1f4e4ac3d33e37351fdec8"
+        },
+        {
+          "name": "fc",
+          "rows": 10,
+          "cols": 64,
+          "output_tiles": 1,
+          "input_tiles": 2,
+          "tiles": 2,
+          "unitary_meshes": 4,
+          "phase_controls_per_mesh": 992,
+          "input_phase_controls_per_mesh": 32,
+          "compiler_max_abs_error": 4.718361971667053e-15,
+          "native_unitary_max_abs_error": 2.025709818553878e-06,
+          "native_ideal_tile_max_abs_error": 9.312401901546212e-07,
+          "complex_relative_frobenius_error": {
+            "0": 9.95554935180203e-07,
+            "6": 0.2020220293062826,
+            "12": 0.0031531377640255562
+          },
+          "imaginary_relative_frobenius_norm": {
+            "0": 8.239847146460268e-07,
+            "6": 0.17735091876767267,
+            "12": 0.002843352636411035
+          },
+          "file": "fc.npz",
+          "sha256": "df1f024acd099c9e19611e21f4591d16d9325506f512e195816bf4b427b2626c"
+        }
+      ],
+      "tile_count": 884,
+      "unitary_mesh_count": 1768,
+      "elapsed_seconds": 30.473887664000358,
+      "mapping": "Wtile=g U diag(s/g) Vt; native-C full32port meshes plus quantized inputphase screens; ideal attenuation",
+      "matrix_cache": "Static quantized mesh transfer matrices are constructed by native C on basis vectors. No entrywise effective-weight quantization."
+    }
+  },
+  "validation": {
+    "layer_validation_sha256": "c154236412df137bd1844b331a2411a90d94834da7f72097e349e7a436055765",
+    "native_validation_sha256": "0c359584c882238a84ca035921bcfcc96ac802785aa0908b5dfc4115d1864eb6"
+  },
+  "figures": [
+    "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/accuracy_inhouse.pdf",
+    "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/accuracy_inhouse.png",
+    "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/accuracy_inhouse_phase12.pdf",
+    "/workspace/scratch/f607323881b5/inhouse_resnet_revision/results/accuracy_inhouse_phase12.png"
+  ],
+  "missing_comparisons": [],
+  "published_test_n": 10000,
+  "calibration_n": 2048,
+  "inference_engine": "native",
+  "pilot_results_accepted": false,
+  "mapping_error_domain": "Full padded 32x32 complex tile arrays after fixed gain restoration; the denominator is the Frobenius norm of the original unpadded real layer. The derived real-only error retains this padded domain and is not the trimmed real network-operator error.",
+  "precision_scope": "Phase bits quantize native theta/phi and added input phase screens; ideal singular attenuation and digital gains are not claimed to have this bit width.",
+  "physical_scope": "In-house MZI-primitive SVD tile extension with complex ADCs and digital ResNet operations, not the unchanged trained partial-unitary ONN and not measured photonic hardware"
+}

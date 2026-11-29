@@ -1,0 +1,71 @@
+{
+  "purpose": "Runtime settings selection only; no accuracy or scientific outcome selection",
+  "rows": [
+    {
+      "model": "resnet20",
+      "threads": 1,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 1.1017659720000665,
+      "images_per_second": 7.261070139493759,
+      "synthetic": true,
+      "not_accuracy_evaluation": true
+    },
+    {
+      "model": "resnet20",
+      "threads": 4,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 0.44108752600004664,
+      "images_per_second": 18.13698989075278,
+      "synthetic": true,
+      "not_accuracy_evaluation": true
+    },
+    {
+      "model": "resnet20",
+      "threads": 8,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 0.25532933200020125,
+      "images_per_second": 31.332083694926578,
+      "synthetic": true,
+      "not_accuracy_evaluation": true
+    },
+    {
+      "model": "resnet56",
+      "threads": 1,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 3.0125205019999157,
+      "images_per_second": 2.6555835867968556,
+      "synthetic": true,
+      "not_accuracy_evaluation": true
+    },
+    {
+      "model": "resnet56",
+      "threads": 4,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 1.0857399230003466,
+      "images_per_second": 7.368247064078389,
+      "synthetic": true,
+      "not_accuracy_evaluation": true
+    },
+    {
+      "model": "resnet56",
+      "threads": 8,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 1.1303245959998094,
+      "images_per_second": 7.0776129514581925,
+      "synthetic": true,
+      "not_accuracy_evaluation": true
+    }
+  ]
+}

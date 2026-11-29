@@ -1,0 +1,25 @@
+{
+  "command": [
+    "gcc",
+    "-O3",
+    "-march=native",
+    "-std=gnu11",
+    "-shared",
+    "-fPIC",
+    "-fopenmp",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "native_gain_kernel.c",
+    "-lm",
+    "-o",
+    "libnative_mit_ntt.so"
+  ],
+  "source_sha256": {
+    "native_gain_kernel.c": "decf704d0e6eefff29593d12f2de29715d9f7d447bae6e41973b565accf4221c",
+    "../../inhouse_resnet_revision/fast_native.c": "0970b82d59dbe6e32cbeea26bedea91f356a9d3138b59fde3e858ceabcca6c98",
+    "../../inhouse_resnet_revision/validation_native/onn_snapshot.c": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818"
+  },
+  "library_sha256": "7572ac4af53d7adb9bfac815f801826f68150f8e3c1979cc5344fa9f066e55e4",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "scope": "Original native BFP and quantizer; one float32 gain per tile output port before ADC, shared on I/Q."
+}

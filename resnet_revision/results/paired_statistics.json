@@ -1,0 +1,286 @@
+{
+  "method": "paired nonparametric percentile bootstrap via exact multinomial sampling of joint correctness categories",
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261129,
+  "joint_count_convention": "n10: LHS correct/RHS wrong; n01: LHS wrong/RHS correct; difference=(n10-n01)/n",
+  "confidence_interval": "2.5th and 97.5th linear-interpolated percentiles of paired accuracy differences",
+  "significance_test": "exact two-sided McNemar: Binomial(n10+n01, 0.5)",
+  "multiplicity": "unadjusted p-values; q4_two_vs_one is the prespecified primary comparison within each architecture",
+  "uncertainty_scope": "test-image sampling conditional on one pretrained checkpoint, preprocessing and fixed calibration; excludes training-seed or calibration-set variability",
+  "delivery_scope": "The final delivery comprises six conditions for each architecture on the full 10,000-image test set: FP32, 6-bit weights only, Direct q4, two-pass q4, Direct q5, and Direct q6. Three-pass, q3, and ideal-ADC diagnostic modes remain supported optional extensions outside this delivery. Their absence does not make the six-condition primary study incomplete.",
+  "required_conditions": [
+    "fp32",
+    "weight6_only",
+    "direct_q4",
+    "proposed_q4_s2",
+    "direct_q5",
+    "direct_q6"
+  ],
+  "optional_conditions": [
+    "proposed_q4_s3",
+    "direct_q3",
+    "proposed_q3_s2",
+    "proposed_q3_s3",
+    "ideal_adc_q4_s1",
+    "ideal_adc_q4_s2"
+  ],
+  "all_primary_conditions_complete": true,
+  "comparisons": [
+    {
+      "architecture": "resnet20",
+      "comparison": "q4_two_vs_one",
+      "role": "primary",
+      "lhs": "proposed_q4_s2",
+      "rhs": "direct_q4",
+      "test_n": 10000,
+      "lhs_correct": 8566,
+      "rhs_correct": 7644,
+      "lhs_accuracy_percent": 85.66,
+      "rhs_accuracy_percent": 76.44,
+      "n00_neither_correct": 999,
+      "n01_lhs_wrong_rhs_correct": 435,
+      "n10_lhs_correct_rhs_wrong": 1357,
+      "n11_both_correct": 7209,
+      "discordant": 1792,
+      "delta_pp": 9.22,
+      "paired_bootstrap95_low_pp": 8.41,
+      "paired_bootstrap95_high_pp": 10.03,
+      "paired_bootstrap_se_pp": 0.41221994979391813,
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261129,
+      "mcnemar_exact_two_sided_p": 4.927936692099612e-110,
+      "mcnemar_log10_two_sided_p": -109.30733488007401,
+      "mcnemar_p_underflows_float64": false,
+      "multiple_comparison_adjusted": false,
+      "uncertainty_scope": "paired test-example resampling, conditional on one checkpoint and fixed calibration"
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "q4_two_vs_direct_q5",
+      "role": "comparator",
+      "lhs": "proposed_q4_s2",
+      "rhs": "direct_q5",
+      "test_n": 10000,
+      "lhs_correct": 8566,
+      "rhs_correct": 9009,
+      "lhs_accuracy_percent": 85.66,
+      "rhs_accuracy_percent": 90.09,
+      "n00_neither_correct": 674,
+      "n01_lhs_wrong_rhs_correct": 760,
+      "n10_lhs_correct_rhs_wrong": 317,
+      "n11_both_correct": 8249,
+      "discordant": 1077,
+      "delta_pp": -4.43,
+      "paired_bootstrap95_low_pp": -5.06,
+      "paired_bootstrap95_high_pp": -3.7900000000000005,
+      "paired_bootstrap_se_pp": 0.3241350914308336,
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261129,
+      "mcnemar_exact_two_sided_p": 1.5591981428260124e-42,
+      "mcnemar_log10_two_sided_p": -41.80709869118235,
+      "mcnemar_p_underflows_float64": false,
+      "multiple_comparison_adjusted": false,
+      "uncertainty_scope": "paired test-example resampling, conditional on one checkpoint and fixed calibration"
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q4_two_vs_one",
+      "role": "primary",
+      "lhs": "proposed_q4_s2",
+      "rhs": "direct_q4",
+      "test_n": 10000,
+      "lhs_correct": 8950,
+      "rhs_correct": 8325,
+      "lhs_accuracy_percent": 89.5,
+      "rhs_accuracy_percent": 83.25,
+      "n00_neither_correct": 756,
+      "n01_lhs_wrong_rhs_correct": 294,
+      "n10_lhs_correct_rhs_wrong": 919,
+      "n11_both_correct": 8031,
+      "discordant": 1213,
+      "delta_pp": 6.25,
+      "paired_bootstrap95_low_pp": 5.59,
+      "paired_bootstrap95_high_pp": 6.93,
+      "paired_bootstrap_se_pp": 0.3419876234960576,
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261129,
+      "mcnemar_exact_two_sided_p": 3.0717812061509393e-75,
+      "mcnemar_log10_two_sided_p": -74.51260972104527,
+      "mcnemar_p_underflows_float64": false,
+      "multiple_comparison_adjusted": false,
+      "uncertainty_scope": "paired test-example resampling, conditional on one checkpoint and fixed calibration"
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q4_two_vs_direct_q5",
+      "role": "comparator",
+      "lhs": "proposed_q4_s2",
+      "rhs": "direct_q5",
+      "test_n": 10000,
+      "lhs_correct": 8950,
+      "rhs_correct": 9203,
+      "lhs_accuracy_percent": 89.5,
+      "rhs_accuracy_percent": 92.03,
+      "n00_neither_correct": 575,
+      "n01_lhs_wrong_rhs_correct": 475,
+      "n10_lhs_correct_rhs_wrong": 222,
+      "n11_both_correct": 8728,
+      "discordant": 697,
+      "delta_pp": -2.53,
+      "paired_bootstrap95_low_pp": -3.04,
+      "paired_bootstrap95_high_pp": -2.02,
+      "paired_bootstrap_se_pp": 0.2620576600575906,
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261129,
+      "mcnemar_exact_two_sided_p": 4.764359999972092e-22,
+      "mcnemar_log10_two_sided_p": -21.321995430208855,
+      "mcnemar_p_underflows_float64": false,
+      "multiple_comparison_adjusted": false,
+      "uncertainty_scope": "paired test-example resampling, conditional on one checkpoint and fixed calibration"
+    }
+  ],
+  "missing_comparisons": [
+    {
+      "architecture": "resnet20",
+      "comparison": "q4_three_vs_two",
+      "missing_conditions": [
+        "proposed_q4_s3"
+      ]
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "q3_two_vs_one",
+      "missing_conditions": [
+        "proposed_q3_s2",
+        "direct_q3"
+      ]
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "q3_three_vs_two",
+      "missing_conditions": [
+        "proposed_q3_s3",
+        "proposed_q3_s2"
+      ]
+    },
+    {
+      "architecture": "resnet20",
+      "comparison": "ideal_adc_two_vs_one",
+      "missing_conditions": [
+        "ideal_adc_q4_s2",
+        "ideal_adc_q4_s1"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q4_three_vs_two",
+      "missing_conditions": [
+        "proposed_q4_s3"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q3_two_vs_one",
+      "missing_conditions": [
+        "proposed_q3_s2",
+        "direct_q3"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "q3_three_vs_two",
+      "missing_conditions": [
+        "proposed_q3_s3",
+        "proposed_q3_s2"
+      ]
+    },
+    {
+      "architecture": "resnet56",
+      "comparison": "ideal_adc_two_vs_one",
+      "missing_conditions": [
+        "ideal_adc_q4_s2",
+        "ideal_adc_q4_s1"
+      ]
+    }
+  ],
+  "condition_availability": {
+    "resnet20": {
+      "available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "missing": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "incomplete": [],
+      "adc_stats_missing": [],
+      "required_available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "required_missing_or_incomplete": [],
+      "optional_available": [],
+      "optional_not_run": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "required_complete": true
+    },
+    "resnet56": {
+      "available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "missing": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "incomplete": [],
+      "adc_stats_missing": [],
+      "required_available": [
+        "fp32",
+        "weight6_only",
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "required_missing_or_incomplete": [],
+      "optional_available": [],
+      "optional_not_run": [
+        "proposed_q4_s3",
+        "direct_q3",
+        "proposed_q3_s2",
+        "proposed_q3_s3",
+        "ideal_adc_q4_s1",
+        "ideal_adc_q4_s2"
+      ],
+      "required_complete": true
+    }
+  }
+}

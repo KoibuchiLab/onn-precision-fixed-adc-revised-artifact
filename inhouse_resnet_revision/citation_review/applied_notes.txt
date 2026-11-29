@@ -1,0 +1,59 @@
+APPLIED IN THE SEPARATE MANUSCRIPT GENERATOR
+Date: 2026-11-29 UTC
+
+The coordinating agent independently verified the primary sources and
+authorized the preferred replacements in proposed_replacements.tex.
+make_inhouse_manuscript.py now applies those two replacements to a separate
+output manuscript only after all twenty full-test results and strict
+analysis pass. No numeric manuscript was generated during this repair.
+
+1. Thermal phase control
+
+The inherited ADD_thermo_optic sentence asserted a general mesh-settling
+comparison. It is replaced by the preferred measured example: Harris et al.
+report a -3 dB thermal phase-shifter bandwidth of 130 kHz, while Xing et al.
+demonstrate input modulation at 50 GBaud. Bandwidth and symbol rate are
+identified separately. No full-mesh settling time is inferred.
+
+Harris is already present in refs_fixed_adc.bib as harris2014thermo with
+DOI 10.1364/OE.22.010487. The new prose cites that existing key. The candidate
+harris2014thermooptic entry was added to the root refs_inhouse.bib as
+requested, but manuscript bibliography generation deduplicates by DOI and
+retains the existing canonical reference.
+
+2. High-speed computation precision
+
+The inherited ADD_highspeed_bits sentence and generic three-to-five-bit
+claim are replaced by the preferred Wu et al. example, not the alternative
+Xing precision example. It identifies 4.1-4.8 equivalent computation bits
+derived from output-error standard deviations, tested symbol rates of
+10-30 GBaud, and the fixed four-channel weight configuration. The source's
+tested rates are 10, 15, 20 and 30 GBaud; the range notation does not imply
+a continuous sweep. The measurement is not presented as nominal ADC width
+or a generic hardware precision ceiling. A fixed low interface resolution
+is then explicitly introduced as the paper's operating assumption.
+
+3. Bibliography and generated notes
+
+All three verified candidates were appended to root refs_inhouse.bib:
+harris2014thermooptic, wu2026photonic3d, xing2025opticalcloud.
+The generated bibliography filters both existing keys and DOIs. The new
+manuscript therefore adds only the Wu and Xing entries for these repairs,
+alongside its unique Clements implementation reference.
+
+The Japanese summary and manuscript notes now describe these measured
+examples and their limited scope. Obsolete caveats saying the two citation
+placeholders remain unresolved were removed from the generator's outputs.
+Generation fails if either placeholder survives the source transformation.
+
+4. Additional wording precision
+
+The independent staged native propagation check is described as covering
+selected tiles. This does not imply that each quantized tile underwent that
+separate staged check. Full-network ideal reconstruction still covers all
+10,000 official test predictions for both architectures.
+
+Source snapshots original_main.tex and materialized_main.tex were not
+changed. No frozen simulation source, protocol, compiled tile, calibration,
+prediction, or result file was changed. This file records applied generator
+edits; findings.txt and the candidate files remain the original review record.

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "gcc",
+    "-O3",
+    "-std=gnu11",
+    "-shared",
+    "-fPIC",
+    "-fopenmp",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "fast_native.c",
+    "-lm",
+    "-o",
+    "libfast_inhouse.so"
+  ],
+  "source_sha256": "0970b82d59dbe6e32cbeea26bedea91f356a9d3138b59fde3e858ceabcca6c98",
+  "original_c_sha256": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+  "library_sha256": "0622e43b12228a97fdfef3d4ed9cc0b15c1dd9d234ee2abaee16a69e328397e1",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "scope": "Original C scalar quantizer and BFP scale; fused newly specified digital tile gains and accumulation."
+}

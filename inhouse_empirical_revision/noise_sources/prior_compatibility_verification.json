@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "prior_bundle": "torchonn_analog_noise_revision_20261129",
+  "real_projection_exact_value_equality": true,
+  "real_projection_npy_byte_equality": true,
+  "ntt_npy_byte_equality": true,
+  "complex_values_match_prior_archived_complex_pairs": true,
+  "source_raw_and_new_output_digests_checked_by": "extract_noise_pools.py",
+  "no_target_inference_performed": true
+}

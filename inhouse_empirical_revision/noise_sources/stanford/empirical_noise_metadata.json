@@ -1,0 +1,159 @@
+{
+  "source": "Pai et al., Science 380(6643), 398-404 (2023)",
+  "paper_doi": "10.1126/science.ade8450",
+  "paper_url": "https://doi.org/10.1126/science.ade8450",
+  "repository": "https://github.com/solgaardlab/photonicbackprop",
+  "repository_commit": "6558ca0287fb006777190e5fc6c9a011be9d352a",
+  "data_url": "https://raw.githubusercontent.com/solgaardlab/photonicbackprop/6558ca0287fb006777190e5fc6c9a011be9d352a/moon_experiment_fig3_meas.p",
+  "license": "MIT; original LICENSE retained",
+  "raw_file": "moon_experiment_fig3_meas.p",
+  "raw_sha256": "755e4ba05a81939b53a03d976062edf07ff6183c0af1aab17a7fd0a75a13b079",
+  "selected_record_count": 1001,
+  "channels_per_record": 4,
+  "input_key": "experiment[k][pred][input_1][0,:]",
+  "expected_key": "experiment[k][pred][forward_1][-1,0,:]",
+  "measured_key": "experiment[k][meas][forward_out_1][0,:]",
+  "first_layer_input_pairing": "meas/input_1 equals pred/input_1 exactly for all 1001 records; later layers do not share the same actual input",
+  "source_dtype_and_numeric_order": "input and predicted output complex64; measured output complex128; norms=np.linalg.norm(inputs,axis=1).astype(float64); residual=(measured-expected)/norms[:,None]",
+  "complex_pool": "residual_complex_fraction.npy",
+  "complex_pool_sha256": "5e19cc236540ffc4c3d4152265510ac3d66d77e5b5a16c835d1ab3aae4504c5e",
+  "complex_pool_dtype": "complex128",
+  "complex_pool_shape": [
+    4004
+  ],
+  "audit_record_view": "residual_complex_by_record.npy",
+  "prior_real_projection": "residual_real_fraction.npy",
+  "prior_real_projection_sha256": "3a907179304d12edb273b32d212cb9d58fbb6a247d44c7f75cc6ca3f831c0ff9",
+  "real_projection_exactly_matches_prior": true,
+  "source_control_code": {
+    "repository": "https://github.com/solgaardlab/phox",
+    "inspected_commit": "b8b1460e0f1c054911d8e7b6c7b1e9dd7e634193",
+    "forward_prediction_and_measurement": "https://github.com/solgaardlab/phox/blob/b8b1460e0f1c054911d8e7b6c7b1e9dd7e634193/phox/apps/onn.py",
+    "coherent_readout_normalization": "https://github.com/solgaardlab/phox/blob/b8b1460e0f1c054911d8e7b6c7b1e9dd7e634193/phox/experiment/amf420mesh.py",
+    "environment_scope": "Inspected corresponding public control implementation; no claim that the complete original experiment environment was reproduced.",
+    "normalization": "coherent_batch phase-references reconstructed output to a reference channel, normalizes the four output fields to unit L2 norm, then restores the input norm; total insertion-loss/global-amplitude variation is removed.",
+    "selected_condition": "Measured-phase .meas.p, rather than .corr.p using model-derived ground-truth phases; this does not mean the chip phase shifters were uncalibrated."
+  },
+  "source_statistics": {
+    "raw_sha256": "755e4ba05a81939b53a03d976062edf07ff6183c0af1aab17a7fd0a75a13b079",
+    "first_layer_shape": [
+      1001,
+      4
+    ],
+    "input_dtype": "complex64",
+    "expected_dtype": "complex64",
+    "measured_dtype": "complex128",
+    "input_norm_min": 2.999999761581421,
+    "input_norm_max": 3.000000238418579,
+    "input_alignment_all_layers": [
+      {
+        "layer": 1,
+        "records": 1001,
+        "input_exact_match_records": 1001,
+        "max_input_difference": 0.0
+      },
+      {
+        "layer": 2,
+        "records": 1001,
+        "input_exact_match_records": 0,
+        "max_input_difference": 0.1883828804505785
+      },
+      {
+        "layer": 3,
+        "records": 1001,
+        "input_exact_match_records": 0,
+        "max_input_difference": 0.3332595788630982
+      }
+    ],
+    "normalization": "(measured - expected) / norm(input, axis=1), with source complex64 norm before float64 promotion",
+    "real": {
+      "n": 4004,
+      "mean": 0.023235958885784686,
+      "sd_population": 0.040471729461234424,
+      "rms": 0.0466676619397761,
+      "min": -0.09271111844733393,
+      "max": 0.23452078047569708,
+      "quantile_probabilities": [
+        0.001,
+        0.01,
+        0.05,
+        0.5,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "quantiles": [
+        -0.08594009121030369,
+        -0.06065703097505736,
+        -0.04426213688276729,
+        0.025166109964725493,
+        0.0868230389596577,
+        0.13573263061268787,
+        0.17442181814455007
+      ]
+    },
+    "imaginary": {
+      "n": 4004,
+      "mean": -0.01449193453797736,
+      "sd_population": 0.09035673917144633,
+      "rms": 0.09151151009763639,
+      "min": -0.19955494208282462,
+      "max": 0.1439747855926301,
+      "quantile_probabilities": [
+        0.001,
+        0.01,
+        0.05,
+        0.5,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "quantiles": [
+        -0.19735322544260248,
+        -0.18948500257812126,
+        -0.17988897336924564,
+        0.00281697438447486,
+        0.1147335478131682,
+        0.1293625645601595,
+        0.1385557432543345
+      ]
+    },
+    "complex_rms": 0.10272403395152974,
+    "iq_covariance_population": [
+      [
+        0.0016379608855833503,
+        0.0003327000979846664
+      ],
+      [
+        0.0003327000979846664,
+        0.008164340313696786
+      ]
+    ],
+    "iq_correlation": 0.09097888624178672,
+    "bias_removed": false,
+    "extra_global_phase_alignment_applied": false,
+    "real_projection_matches_prior_digest": true
+  },
+  "transfer": {
+    "target": "original native complex-ONN five-workload evaluation",
+    "mapping": "observed_partial[l,j] = clean_partial[l,j] + A_layer[l] * sample(e_complex)",
+    "location": "after the native optical linear output and before the unchanged fixed ADC on real and imaginary components",
+    "amplitude_factor": 1.0,
+    "adc_range": "A_layer is calibrated once in the no-empirical-error reference and remains fixed across input, q, pass and empirical scenario according to the separately frozen evaluation protocol",
+    "units": "e is a dimensionless complex mismatch normalized by the source input L2 norm; mapping that norm scale to target ADC half-range is an explicit transfer assumption",
+    "draw_rule": "Draw one complex marginal entry per target output; keep each source I/Q pair together. Resampling independently across outputs, input records, layers and passes is a simulation assumption.",
+    "runtime_cast": "A single optional cast of the final source pool to complex64 for the native runtime; preserve I/Q pairing.",
+    "bias_removed": false,
+    "extra_global_phase_alignment_applied": false,
+    "separate_IQ_sampling": false,
+    "retained_correlation": "Within-entry joint I/Q distribution only",
+    "excluded_correlation": "Source cross-output, cross-record, parameter-state and temporal dependencies are not retained by the primary marginal transfer."
+  },
+  "limitations": [
+    "Aggregate measured programming, optical, analyzer and readout mismatch is not isolated detector noise or a measured zero-mean stochastic process.",
+    "Source records use changing inputs and trained operator settings, not temporal repeats at one fixed operator; temporal or pass independence cannot be inferred.",
+    "Only matched-input first-layer pairs are used. Using later-layer ideal-vs-measured differences independently at each target layer would include cumulative upstream error.",
+    "Source coherent-reader normalization removes global amplitude variation; extracted residuals do not encode absolute insertion loss.",
+    "A_layer transfer and target low-bit ADC are measurement-informed stress assumptions, not a calibrated reproduction of the source processor."
+  ]
+}

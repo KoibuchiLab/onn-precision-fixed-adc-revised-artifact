@@ -1,0 +1,183 @@
+{
+  "status": "passed",
+  "numpy_version": "2.3.5",
+  "h5py_version": "3.16.0",
+  "stanford": {
+    "raw_sha256": "755e4ba05a81939b53a03d976062edf07ff6183c0af1aab17a7fd0a75a13b079",
+    "first_layer_shape": [
+      1001,
+      4
+    ],
+    "input_dtype": "complex64",
+    "expected_dtype": "complex64",
+    "measured_dtype": "complex128",
+    "input_norm_min": 2.999999761581421,
+    "input_norm_max": 3.000000238418579,
+    "input_alignment_all_layers": [
+      {
+        "layer": 1,
+        "records": 1001,
+        "input_exact_match_records": 1001,
+        "max_input_difference": 0.0
+      },
+      {
+        "layer": 2,
+        "records": 1001,
+        "input_exact_match_records": 0,
+        "max_input_difference": 0.1883828804505785
+      },
+      {
+        "layer": 3,
+        "records": 1001,
+        "input_exact_match_records": 0,
+        "max_input_difference": 0.3332595788630982
+      }
+    ],
+    "normalization": "(measured - expected) / norm(input, axis=1), with source complex64 norm before float64 promotion",
+    "real": {
+      "n": 4004,
+      "mean": 0.023235958885784686,
+      "sd_population": 0.040471729461234424,
+      "rms": 0.0466676619397761,
+      "min": -0.09271111844733393,
+      "max": 0.23452078047569708,
+      "quantile_probabilities": [
+        0.001,
+        0.01,
+        0.05,
+        0.5,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "quantiles": [
+        -0.08594009121030369,
+        -0.06065703097505736,
+        -0.04426213688276729,
+        0.025166109964725493,
+        0.0868230389596577,
+        0.13573263061268787,
+        0.17442181814455007
+      ]
+    },
+    "imaginary": {
+      "n": 4004,
+      "mean": -0.01449193453797736,
+      "sd_population": 0.09035673917144633,
+      "rms": 0.09151151009763639,
+      "min": -0.19955494208282462,
+      "max": 0.1439747855926301,
+      "quantile_probabilities": [
+        0.001,
+        0.01,
+        0.05,
+        0.5,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "quantiles": [
+        -0.19735322544260248,
+        -0.18948500257812126,
+        -0.17988897336924564,
+        0.00281697438447486,
+        0.1147335478131682,
+        0.1293625645601595,
+        0.1385557432543345
+      ]
+    },
+    "complex_rms": 0.10272403395152974,
+    "iq_covariance_population": [
+      [
+        0.0016379608855833503,
+        0.0003327000979846664
+      ],
+      [
+        0.0003327000979846664,
+        0.008164340313696786
+      ]
+    ],
+    "iq_correlation": 0.09097888624178672,
+    "bias_removed": false,
+    "extra_global_phase_alignment_applied": false,
+    "real_projection_matches_prior_digest": true
+  },
+  "mit_ntt": {
+    "raw_sha256": "f2b65e83b2a6c8f0df7af8322b290eb6ddf142471252ee60e4831b8ba068a7d5",
+    "selected_array": "Corrected matrices",
+    "raw_shape": [
+      2500,
+      6,
+      6
+    ],
+    "normalization": "J = max(raw_current, 0); P = J / sum(J, axis=1, keepdims=True); g = diagonal(sqrt(P))",
+    "raw_negative_fraction": 0.5405666666666666,
+    "diagonal_amplitude_retention": {
+      "n": 15000,
+      "mean": 0.9892698873408184,
+      "sd_population": 0.017360885547436863,
+      "rms": 0.98942221035628,
+      "min": 0.78347485794117,
+      "max": 1.0,
+      "quantile_probabilities": [
+        0.001,
+        0.01,
+        0.05,
+        0.5,
+        0.95,
+        0.99,
+        0.999
+      ],
+      "quantiles": [
+        0.8537749122032773,
+        0.9156417565230642,
+        0.9566405755136964,
+        0.9958086484061385,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "matches_prior_pool_digest": true,
+    "mean_normalized_to_one": false
+  },
+  "outputs": [
+    {
+      "path": "stanford/residual_complex_fraction.npy",
+      "sha256": "5e19cc236540ffc4c3d4152265510ac3d66d77e5b5a16c835d1ab3aae4504c5e",
+      "bytes": 64192,
+      "dtype": "complex128",
+      "shape": [
+        4004
+      ]
+    },
+    {
+      "path": "stanford/residual_complex_by_record.npy",
+      "sha256": "08dc5165a63e5e79a47fe60fbc8773ecb9d47bbed439862d14a0de614315e285",
+      "bytes": 64192,
+      "dtype": "complex128",
+      "shape": [
+        1001,
+        4
+      ]
+    },
+    {
+      "path": "stanford/residual_real_fraction.npy",
+      "sha256": "3a907179304d12edb273b32d212cb9d58fbb6a247d44c7f75cc6ca3f831c0ff9",
+      "bytes": 32160,
+      "dtype": "float64",
+      "shape": [
+        4004
+      ]
+    },
+    {
+      "path": "mit_ntt/diagonal_amplitude_retention.npy",
+      "sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+      "bytes": 120128,
+      "dtype": "float64",
+      "shape": [
+        15000
+      ]
+    }
+  ]
+}

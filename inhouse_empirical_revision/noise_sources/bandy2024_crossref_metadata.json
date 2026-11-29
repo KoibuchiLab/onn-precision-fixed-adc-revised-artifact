@@ -1,0 +1,1257 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          26
+        ]
+      ],
+      "date-time": "2026-11-26T15:27:36Z",
+      "timestamp": 1795706856488,
+      "version": "4.11.3"
+    },
+    "reference-count": 86,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "12",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              1
+            ]
+          ],
+          "date-time": "2024-12-01T00:00:00Z",
+          "timestamp": 1733011200000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              12,
+              1
+            ]
+          ],
+          "date-time": "2024-12-01T00:00:00Z",
+          "timestamp": 1733011200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/100000001",
+        "name": "National Science Foundation",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "1745302, 1839159, 2040695"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "1745302, 1839159, 2040695"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000001",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000001",
+        "name": "National Science Foundation",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "1745302, 1946976"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "1745302, 1946976"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000001",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000181",
+        "name": "United States Department of Defense | United States Air Force | AFMC | Air Force Office of Scientific Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "FA9550-20-1-0113"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "FA9550-20-1-0113"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000181",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100000181",
+        "name": "United States Department of Defense | United States Air Force | AFMC | Air Force Office of Scientific Research",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "FA9550-20-1-0113"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "FA9550-20-1-0113"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000181",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "link.springer.com"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Nat. Photon."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          12
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41566-024-01567-z",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2024-12-02T11:01:49Z",
+      "timestamp": 1733137309000
+    },
+    "page": "1335-1343",
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 229,
+    "title": [
+      "Single-chip photonic deep neural network with forward-only training"
+    ],
+    "prefix": "10.1038",
+    "volume": "18",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7761-337X",
+        "authenticated-orcid": false,
+        "given": "Saumil",
+        "family": "Bandyopadhyay",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7443-1378",
+        "authenticated-orcid": false,
+        "given": "Alexander",
+        "family": "Sludds",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5550-5258",
+        "authenticated-orcid": false,
+        "given": "Stefan",
+        "family": "Krastanov",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4976-2236",
+        "authenticated-orcid": false,
+        "given": "Ryan",
+        "family": "Hamerly",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3009-563X",
+        "authenticated-orcid": false,
+        "given": "Nicholas",
+        "family": "Harris",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Darius",
+        "family": "Bunandar",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Matthew",
+        "family": "Streshinsky",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael",
+        "family": "Hochberg",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1043-3489",
+        "authenticated-orcid": false,
+        "given": "Dirk",
+        "family": "Englund",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          2
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "1567_CR1",
+        "unstructured": "Krizhevsky, A., Sutskever, I. & Hinton, G. E. ImageNet classification with deep convolutional neural networks. In Advances in Neural Information Processing Systems 1097\u20131105 (Curran Associates, 2012)."
+      },
+      {
+        "key": "1567_CR2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "He, K., Zhang, X., Ren, S. & Sun, J. Deep residual learning for image recognition. In 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) 770\u2013778 (IEEE, 2016).",
+        "DOI": "10.1109/CVPR.2016.90"
+      },
+      {
+        "key": "1567_CR3",
+        "unstructured": "Brown, T. et al. Language models are few-shot learners. In Advances in Neural Information Processing Systems 1877\u20131901 (Curran Associates, 2020)."
+      },
+      {
+        "key": "1567_CR4",
+        "doi-asserted-by": "publisher",
+        "first-page": "207",
+        "DOI": "10.1038/s41586-021-03544-w",
+        "volume": "594",
+        "author": "A Mirhoseini",
+        "year": "2021",
+        "unstructured": "Mirhoseini, A. et al. A graph placement methodology for fast chip design. Nature 594, 207\u2013212 (2021).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR5",
+        "doi-asserted-by": "publisher",
+        "first-page": "350",
+        "DOI": "10.1038/s41586-019-1724-z",
+        "volume": "575",
+        "author": "O Vinyals",
+        "year": "2019",
+        "unstructured": "Vinyals, O. et al. Grandmaster level in StarCraft II using multi-agent reinforcement learning. Nature 575, 350\u2013354 (2019).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR6",
+        "doi-asserted-by": "publisher",
+        "first-page": "354",
+        "DOI": "10.1038/nature24270",
+        "volume": "550",
+        "author": "D Silver",
+        "year": "2017",
+        "unstructured": "Silver, D. et al. Mastering the game of Go without human knowledge. Nature 550, 354\u2013359 (2017).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR7",
+        "doi-asserted-by": "publisher",
+        "first-page": "39",
+        "DOI": "10.1038/s41586-020-2973-6",
+        "volume": "588",
+        "author": "G Wetzstein",
+        "year": "2020",
+        "unstructured": "Wetzstein, G. et al. Inference in artificial intelligence with deep optics and photonics. Nature 588, 39\u201347 (2020).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR8",
+        "doi-asserted-by": "publisher",
+        "first-page": "441",
+        "DOI": "10.1038/nphoton.2017.93",
+        "volume": "11",
+        "author": "Y Shen",
+        "year": "2017",
+        "unstructured": "Shen, Y. et al. Deep learning with coherent nanophotonic circuits. Nat. Photon. 11, 441\u2013446 (2017).",
+        "journal-title": "Nat. Photon."
+      },
+      {
+        "key": "1567_CR9",
+        "doi-asserted-by": "publisher",
+        "first-page": "270",
+        "DOI": "10.1126/science.abq8271",
+        "volume": "378",
+        "author": "A Sludds",
+        "year": "2022",
+        "unstructured": "Sludds, A. et al. Delocalized photonic deep learning on the internet\u2019s edge. Science 378, 270\u2013276 (2022).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "1567_CR10",
+        "doi-asserted-by": "publisher",
+        "first-page": "52",
+        "DOI": "10.1038/s41586-020-03070-1",
+        "volume": "589",
+        "author": "J Feldmann",
+        "year": "2021",
+        "unstructured": "Feldmann, J. et al. Parallel convolutional processing using an integrated photonic tensor core. Nature 589, 52\u201358 (2021).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR11",
+        "doi-asserted-by": "publisher",
+        "first-page": "44",
+        "DOI": "10.1038/s41586-020-03063-0",
+        "volume": "589",
+        "author": "X Xu",
+        "year": "2021",
+        "unstructured": "Xu, X. et al. 11\u2009TOPS photonic convolutional accelerator for optical neural networks. Nature 589, 44\u201351 (2021).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-021-27774-8",
+        "volume": "13",
+        "author": "T Wang",
+        "year": "2022",
+        "unstructured": "Wang, T. et al. An optical neural network using less than 1 photon per multiplication. Nat. Commun. 13, 123 (2022).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "1567_CR13",
+        "doi-asserted-by": "publisher",
+        "first-page": "4029",
+        "DOI": "10.1109/JLT.2014.2345652",
+        "volume": "32",
+        "author": "AN Tait",
+        "year": "2014",
+        "unstructured": "Tait, A. N., Nahmias, M. A., Shastri, B. J. & Prucnal, P. R. Broadcast and weight: an integrated network for scalable photonic spike processing. J. Light. Technol. 32, 4029\u20134041 (2014).",
+        "journal-title": "J. Light. Technol."
+      },
+      {
+        "key": "1567_CR14",
+        "doi-asserted-by": "publisher",
+        "first-page": "501",
+        "DOI": "10.1038/s41586-022-04714-0",
+        "volume": "606",
+        "author": "F Ashtiani",
+        "year": "2022",
+        "unstructured": "Ashtiani, F., Geers, A. J. & Aflatouni, F. An on-chip photonic deep neural network for image classification. Nature 606, 501\u2013506 (2022).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "eadg7904",
+        "DOI": "10.1126/sciadv.adg7904",
+        "volume": "9",
+        "author": "L Bernstein",
+        "year": "2023",
+        "unstructured": "Bernstein, L. et al. Single-shot optical neural network. Sci. Adv. 9, eadg7904 (2023).",
+        "journal-title": "Sci. Adv."
+      },
+      {
+        "key": "1567_CR16",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Liu, Z. et al. Efficient and robust LiDAR-based end-to-end navigation. In 2021 IEEE International Conference on Robotics and Automation (ICRA) 13247\u201313254 (IEEE Press, 2021).",
+        "DOI": "10.1109/ICRA48506.2021.9561299"
+      },
+      {
+        "key": "1567_CR17",
+        "doi-asserted-by": "publisher",
+        "first-page": "042001",
+        "DOI": "10.1103/PhysRevD.95.042001",
+        "volume": "95",
+        "author": "C Messick",
+        "year": "2017",
+        "unstructured": "Messick, C. et al. Analysis framework for the prompt discovery of compact binary mergers in gravitational-wave data. Phys. Rev. D 95, 042001 (2017).",
+        "journal-title": "Phys. Rev. D"
+      },
+      {
+        "key": "1567_CR18",
+        "doi-asserted-by": "publisher",
+        "first-page": "600",
+        "DOI": "10.1038/s42254-019-0097-4",
+        "volume": "1",
+        "author": "EA Huerta",
+        "year": "2019",
+        "unstructured": "Huerta, E. A. et al. Enabling real-time multi-messenger astrophysics discoveries with deep learning. Nat. Rev. Phys. 1, 600\u2013608 (2019).",
+        "journal-title": "Nat. Rev. Phys."
+      },
+      {
+        "key": "1567_CR19",
+        "doi-asserted-by": "publisher",
+        "first-page": "P07027",
+        "DOI": "10.1088/1748-0221/13/07/P07027",
+        "volume": "13",
+        "author": "J Duarte",
+        "year": "2018",
+        "unstructured": "Duarte, J. et al. Fast inference of deep neural networks in FPGAs for particle physics. J. Instrum. 13, P07027 (2018).",
+        "journal-title": "J. Instrum."
+      },
+      {
+        "key": "1567_CR20",
+        "doi-asserted-by": "publisher",
+        "first-page": "675",
+        "DOI": "10.1038/s42256-021-00356-5",
+        "volume": "3",
+        "author": "CN Coelho",
+        "year": "2021",
+        "unstructured": "Coelho, C. N. et al. Automatic heterogeneous quantization of deep neural networks for low-latency inference on the edge for particle detectors. Nat. Mach. Intell. 3, 675\u2013686 (2021).",
+        "journal-title": "Nat. Mach. Intell."
+      },
+      {
+        "key": "1567_CR21",
+        "doi-asserted-by": "publisher",
+        "first-page": "1442",
+        "DOI": "10.1109/JLT.2015.2508502",
+        "volume": "34",
+        "author": "D Zibar",
+        "year": "2016",
+        "unstructured": "Zibar, D., Piels, M., Jones, R. & Schaeffer, C. G. Machine learning techniques in optical communication. J. Light. Technol. 34, 1442\u20131452 (2016).",
+        "journal-title": "J. Light. Technol."
+      },
+      {
+        "key": "1567_CR22",
+        "doi-asserted-by": "publisher",
+        "first-page": "7701518",
+        "DOI": "10.1109/JSTQE.2019.2941485",
+        "volume": "26",
+        "author": "MA Nahmias",
+        "year": "2020",
+        "unstructured": "Nahmias, M. A. et al. Photonic multiply-accumulate operations for neural networks. IEEE J. Sel. Topics Quantum Electron. 26, 7701518 (2020).",
+        "journal-title": "IEEE J. Sel. Topics Quantum Electron."
+      },
+      {
+        "key": "1567_CR23",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Neefs, H., Heuven, P. V. & Campenhout, J. M. V. Latency requirements of optical interconnects at different memory hierarchy levels of a computer system. In Proc. SPIE 3490, Optics in Computing \u201998 552\u2013555 (SPIE, 1998).",
+        "DOI": "10.1117/12.308874"
+      },
+      {
+        "key": "1567_CR24",
+        "doi-asserted-by": "publisher",
+        "first-page": "7700412",
+        "DOI": "10.1109/JSTQE.2019.2930455",
+        "volume": "26",
+        "author": "IAD Williamson",
+        "year": "2020",
+        "unstructured": "Williamson, I. A. D. et al. Reprogrammable electro-optic nonlinear activation functions for optical neural networks. IEEE J. Sel. Topics Quantum Electron. 26, 7700412 (2020).",
+        "journal-title": "IEEE J. Sel. Topics Quantum Electron."
+      },
+      {
+        "key": "1567_CR25",
+        "doi-asserted-by": "publisher",
+        "first-page": "12138\u201312148",
+        "DOI": "10.1364/OE.391473",
+        "volume": "28",
+        "author": "MM Pour Fard",
+        "year": "2020",
+        "unstructured": "Pour Fard, M. M. et al. Experimental realization of arbitrary activation functions for optical neural networks. Opt. Express 28, 12138\u201312148 (2020).",
+        "journal-title": "Opt. Express"
+      },
+      {
+        "key": "1567_CR26",
+        "doi-asserted-by": "publisher",
+        "first-page": "064043",
+        "DOI": "10.1103/PhysRevApplied.11.064043",
+        "volume": "11",
+        "author": "AN Tait",
+        "year": "2019",
+        "unstructured": "Tait, A. N. et al. Silicon photonic modulator neuron. Phys. Rev. Appl. 11, 064043 (2019).",
+        "journal-title": "Phys. Rev. Appl."
+      },
+      {
+        "key": "1567_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "151106",
+        "DOI": "10.1063/1.4945368",
+        "volume": "108",
+        "author": "MA Nahmias",
+        "year": "2016",
+        "unstructured": "Nahmias, M. A. et al. An integrated analog O/E/O link for multi-channel laser neurons. Appl. Phys. Lett. 108, 151106 (2016).",
+        "journal-title": "Appl. Phys. Lett."
+      },
+      {
+        "key": "1567_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "1\u201315",
+        "DOI": "10.1364/PRJ.1.000001",
+        "volume": "1",
+        "author": "DAB Miller",
+        "year": "2013",
+        "unstructured": "Miller, D. A. B. Self-configuring universal linear optical component. Photon. Res. 1, 1\u201315 (2013).",
+        "journal-title": "Photon. Res."
+      },
+      {
+        "key": "1567_CR29",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-020-20719-7",
+        "volume": "12",
+        "author": "H Zhang",
+        "year": "2021",
+        "unstructured": "Zhang, H. et al. An optical neural chip for implementing complex-valued neural network. Nat. Commun. 12, 457 (2021).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "1567_CR30",
+        "doi-asserted-by": "publisher",
+        "first-page": "837",
+        "DOI": "10.1038/s41928-021-00661-2",
+        "volume": "4",
+        "author": "C Huang",
+        "year": "2021",
+        "unstructured": "Huang, C. et al. A silicon photonic-electronic neural network for fibre nonlinearity compensation. Nat. Electron. 4, 837\u2013844 (2021).",
+        "journal-title": "Nat. Electron."
+      },
+      {
+        "key": "1567_CR31",
+        "unstructured": "Kone\u010dn\u00fd, J., McMahan, B. & Ramage, D. Federated optimization: distributed optimization beyond the datacenter. In 8th NIPS Workshop on Optimization for Machine Learning http://opt-ml.org/papers/OPT2015_paper_10.pdf (2015)."
+      },
+      {
+        "key": "1567_CR32",
+        "doi-asserted-by": "publisher",
+        "first-page": "398",
+        "DOI": "10.1126/science.ade8450",
+        "volume": "380",
+        "author": "S Pai",
+        "year": "2023",
+        "unstructured": "Pai, S. et al. Experimentally realized in situ backpropagation for deep learning in photonic neural networks. Science 380, 398\u2013404 (2023).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "1567_CR33",
+        "doi-asserted-by": "publisher",
+        "first-page": "1662",
+        "DOI": "10.1021/acsphotonics.1c00035",
+        "volume": "8",
+        "author": "H Zhang",
+        "year": "2021",
+        "unstructured": "Zhang, H. et al. Efficient on-chip training of optical neural networks using genetic algorithm. ACS Photonics 8, 1662\u20131672 (2021).",
+        "journal-title": "ACS Photonics"
+      },
+      {
+        "key": "1567_CR34",
+        "doi-asserted-by": "publisher",
+        "first-page": "756",
+        "DOI": "10.1364/OPTICA.5.000756",
+        "volume": "5",
+        "author": "J Bueno",
+        "year": "2018",
+        "unstructured": "Bueno, J. et al. Reinforcement learning in a large-scale photonic recurrent neural network. Optica 5, 756\u2013760 (2018).",
+        "journal-title": "Optica"
+      },
+      {
+        "key": "1567_CR35",
+        "doi-asserted-by": "publisher",
+        "first-page": "207",
+        "DOI": "10.1038/s41586-020-2764-0",
+        "volume": "586",
+        "author": "W Bogaerts",
+        "year": "2020",
+        "unstructured": "Bogaerts, W. et al. Programmable photonic circuits. Nature 586, 207\u2013216 (2020).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR36",
+        "doi-asserted-by": "publisher",
+        "first-page": "1460\u20131465",
+        "DOI": "10.1364/OPTICA.3.001460",
+        "volume": "3",
+        "author": "WR Clements",
+        "year": "2016",
+        "unstructured": "Clements, W. R., Humphreys, P. C., Metcalf, B. J., Kolthammer, W. S. & Walsmley, I. A. Optimal design for universal multiport interferometers. Optica 3, 1460\u20131465 (2016).",
+        "journal-title": "Optica"
+      },
+      {
+        "key": "1567_CR37",
+        "unstructured": "Jing, L. et al. Tunable efficient unitary neural networks (EUNN) and their application to RNNs. In Proc. Machine Learning Research 1733\u20131741 (PMLR, 2017)."
+      },
+      {
+        "key": "1567_CR38",
+        "doi-asserted-by": "publisher",
+        "first-page": "1247",
+        "DOI": "10.1364/OPTICA.424052",
+        "volume": "8",
+        "author": "S Bandyopadhyay",
+        "year": "2021",
+        "unstructured": "Bandyopadhyay, S., Hamerly, R. & Englund, D. Hardware error correction for programmable photonics. Optica 8, 1247\u20131255 (2021).",
+        "journal-title": "Optica"
+      },
+      {
+        "key": "1567_CR39",
+        "doi-asserted-by": "publisher",
+        "first-page": "024018",
+        "DOI": "10.1103/PhysRevApplied.18.024018",
+        "volume": "18",
+        "author": "R Hamerly",
+        "year": "2022",
+        "unstructured": "Hamerly, R., Bandyopadhyay, S. & Englund, D. Stability of self-configuring large multiport interferometers. Phys. Rev. Appl. 18, 024018 (2022).",
+        "journal-title": "Phys. Rev. Appl."
+      },
+      {
+        "key": "1567_CR40",
+        "doi-asserted-by": "publisher",
+        "first-page": "024019",
+        "DOI": "10.1103/PhysRevApplied.18.024019",
+        "volume": "18",
+        "author": "R Hamerly",
+        "year": "2022",
+        "unstructured": "Hamerly, R., Bandyopadhyay, S. & Englund, D. Accurate self-configuration of rectangular multiport interferometers. Phys. Rev. Appl. 18, 024019 (2022).",
+        "journal-title": "Phys. Rev. Appl."
+      },
+      {
+        "key": "1567_CR41",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ahmed, M. G. et al. A 34Gbaud linear transimpedance amplifier with automatic gain control for 200Gb/s DP-16QAM optical coherent receivers. In 2018 Optical Fiber Communications Conference and Exposition (OFC) 1\u20133 (IEEE, 2018).",
+        "DOI": "10.1364/OFC.2018.M2D.1"
+      },
+      {
+        "key": "1567_CR42",
+        "first-page": "461",
+        "volume": "59",
+        "author": "B Sedighi",
+        "year": "2012",
+        "unstructured": "Sedighi, B. & Scheytt, J. C. Low-power SiGe BiCMOS transimpedance amplifier for 25-GBaud optical links. IEEE Trans. Circuits Syst., II: Exp. Briefs 59, 461\u2013465 (2012).",
+        "journal-title": "IEEE Trans. Circuits Syst., II: Exp. Briefs"
+      },
+      {
+        "key": "1567_CR43",
+        "doi-asserted-by": "publisher",
+        "first-page": "346",
+        "DOI": "10.1109/JLT.2017.2647779",
+        "volume": "35",
+        "author": "DAB Miller",
+        "year": "2017",
+        "unstructured": "Miller, D. A. B. Attojoule optoelectronics for low-energy information processing and communications. J. Light. Technol. 35, 346\u2013396 (2017).",
+        "journal-title": "J. Light. Technol."
+      },
+      {
+        "key": "1567_CR44",
+        "doi-asserted-by": "publisher",
+        "first-page": "549",
+        "DOI": "10.1038/s41586-021-04223-6",
+        "volume": "601",
+        "author": "LG Wright",
+        "year": "2022",
+        "unstructured": "Wright, L. G. et al. Deep physical neural networks trained with backpropagation. Nature 601, 549\u2013555 (2022).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR45",
+        "doi-asserted-by": "publisher",
+        "first-page": "864\u2013871",
+        "DOI": "10.1364/OPTICA.5.000864",
+        "volume": "5",
+        "author": "TW Hughes",
+        "year": "2018",
+        "unstructured": "Hughes, T. W., Minkov, M., Shi, Y. & Fan, S. Training of photonic neural networks through in situ backpropagation and gradient measurement. Optica 5, 864\u2013871 (2018).",
+        "journal-title": "Optica"
+      },
+      {
+        "key": "1567_CR46",
+        "doi-asserted-by": "publisher",
+        "first-page": "792",
+        "DOI": "10.1021/acsphotonics.9b01673",
+        "volume": "7",
+        "author": "H Zhou",
+        "year": "2020",
+        "unstructured": "Zhou, H. et al. Self-configuring and reconfigurable silicon photonic signal processor. ACS Photonics 7, 792\u2013799 (2020).",
+        "journal-title": "ACS Photonics"
+      },
+      {
+        "key": "1567_CR47",
+        "unstructured": "Cauwenberghs, G. A fast stochastic error-descent algorithm for supervised learning and optimization. In Advances in Neural Information Processing Systems 244\u2013251 (Morgan-Kaufmann, 1992)."
+      },
+      {
+        "key": "1567_CR48",
+        "unstructured": "Spall, J. C. An Overview of the Simultaneous Perturbation Method for Efficient Optimization. Report No. 19 (Johns Hopkins Applied Physics Laboratory, 1998)."
+      },
+      {
+        "key": "1567_CR49",
+        "unstructured": "Hillenbrand, J. M. Internet Archive (1995); https://web.archive.org/web/20221024030937/https://homepages.wmich.edu/~hillenbr/voweldata.html"
+      },
+      {
+        "key": "1567_CR50",
+        "unstructured": "Micikevicius, P. et al. Mixed precision training. In International Conference on Learning Representations https://openreview.net/pdf?id=r1gs9JgRZ (ICLR, 2018)."
+      },
+      {
+        "key": "1567_CR51",
+        "doi-asserted-by": "publisher",
+        "first-page": "28",
+        "DOI": "10.1109/MSSC.2020.3002140",
+        "volume": "12",
+        "author": "V Sze",
+        "year": "2020",
+        "unstructured": "Sze, V., Chen, Y.-H., Yang, T.-J. & Emer, J. S. How to evaluate deep neural network processors: TOPS/W (alone) considered harmful. IEEE Solid-State Circuits Magazine 12, 28\u201341 (2020).",
+        "journal-title": "IEEE Solid-State Circuits Magazine"
+      },
+      {
+        "key": "1567_CR52",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/ncomms5008",
+        "volume": "5",
+        "author": "E Timurdogan",
+        "year": "2014",
+        "unstructured": "Timurdogan, E. et al. An ultralow power athermal silicon modulator. Nat. Commun. 5, 4008 (2014).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "1567_CR53",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-021-21624-3",
+        "volume": "12",
+        "author": "S Gyger",
+        "year": "2021",
+        "unstructured": "Gyger, S. et al. Reconfigurable photonics with on-chip single-photon detectors. Nat. Commun. 12, 1408 (2021).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "1567_CR54",
+        "doi-asserted-by": "publisher",
+        "first-page": "19113\u201319119",
+        "DOI": "10.1364/OE.423949",
+        "volume": "29",
+        "author": "R Baghdadi",
+        "year": "2021",
+        "unstructured": "Baghdadi, R. et al. Dual slot-mode NOEM phase shifter. Opt. Express 29, 19113\u201319119 (2021).",
+        "journal-title": "Opt. Express"
+      },
+      {
+        "key": "1567_CR55",
+        "doi-asserted-by": "publisher",
+        "first-page": "5671\u20135674",
+        "DOI": "10.1364/OL.436288",
+        "volume": "46",
+        "author": "P Edinger",
+        "year": "2021",
+        "unstructured": "Edinger, P. et al. Silicon photonic microelectromechanical phase shifters for scalable programmable photonics. Opt. Lett. 46, 5671\u20135674 (2021).",
+        "journal-title": "Opt. Lett."
+      },
+      {
+        "key": "1567_CR56",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kwon, K. et al. 128\u2009\u00d7\u2009128 silicon photonic MEMS switch with scalable row/column addressing. In 2018 Conference on Lasers and Electro-Optics (CLEO) SF1A.4 (Optica Publishing Group, 2018).",
+        "DOI": "10.1364/CLEO_SI.2018.SF1A.4"
+      },
+      {
+        "key": "1567_CR57",
+        "unstructured": "Jouppi, N. P. et al. In-datacenter performance analysis of a tensor processing unit. In Proc. 44th Annual International Symposium on Computer Architecture 1\u201312 (Association for Computing Machinery, 2017)."
+      },
+      {
+        "key": "1567_CR58",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-023-42901-3",
+        "volume": "14",
+        "author": "K Reuer",
+        "year": "2023",
+        "unstructured": "Reuer, K. et al. Realizing a deep reinforcement learning agent for real-time quantum feedback. Nat. Commun. 14, 7138 (2023).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "1567_CR59",
+        "first-page": "13693",
+        "volume": "34",
+        "author": "E Strubell",
+        "year": "2020",
+        "unstructured": "Strubell, E., Ganesh, A. & McCallum, A. Energy and policy considerations for modern deep learning research. Proc. AAAI Conf. Artif. Intell. 34, 13693\u201313696 (2020).",
+        "journal-title": "Proc. AAAI Conf. Artif. Intell."
+      },
+      {
+        "key": "1567_CR60",
+        "doi-asserted-by": "crossref",
+        "unstructured": "You, Y., Zhang, Z., Hsieh, C.-J., Demmel, J. & Keutzer, K. ImageNet training in minutes. In Proc. 47th International Conference on Parallel Processing 1 (Association for Computing Machinery, 2018).",
+        "DOI": "10.1145/3225058.3225069"
+      },
+      {
+        "key": "1567_CR61",
+        "doi-asserted-by": "publisher",
+        "first-page": "67",
+        "DOI": "10.1145/3360307",
+        "volume": "63",
+        "author": "NP Jouppi",
+        "year": "2020",
+        "unstructured": "Jouppi, N. P. et al. A domain-specific supercomputer for training deep neural networks. Commun. ACM 63, 67\u201378 (2020).",
+        "journal-title": "Commun. ACM"
+      },
+      {
+        "key": "1567_CR62",
+        "doi-asserted-by": "publisher",
+        "first-page": "1046",
+        "DOI": "10.1109/LPT.2017.2702611",
+        "volume": "29",
+        "author": "R Li",
+        "year": "2017",
+        "unstructured": "Li, R. et al. Silicon photonic ring-assisted MZI for 50\u2009Gb/s DAC-less and DSP-free PAM-4 transmission. IEEE Photon. Technol. Lett. 29, 1046\u20131049 (2017).",
+        "journal-title": "IEEE Photon. Technol. Lett."
+      },
+      {
+        "key": "1567_CR63",
+        "first-page": "1",
+        "volume": "20",
+        "author": "CJ Shallue",
+        "year": "2019",
+        "unstructured": "Shallue, C. J. et al. Measuring the effects of data parallelism on neural network training. J. Mach. Learn. Res. 20, 1\u201349 (2019).",
+        "journal-title": "J. Mach. Learn. Res."
+      },
+      {
+        "key": "1567_CR64",
+        "unstructured": "Akiba, T., Suzuki, S. & Fukuda, K. Extremely large minibatch SGD: training ResNet-50 on ImageNet in 15\u2009minutes. Preprint at https://arxiv.org/abs/1711.04325 (2017)."
+      },
+      {
+        "key": "1567_CR65",
+        "doi-asserted-by": "publisher",
+        "first-page": "026118",
+        "DOI": "10.1063/5.0157645",
+        "volume": "1",
+        "author": "AN McCaughan",
+        "year": "2023",
+        "unstructured": "McCaughan, A. N. et al. Multiplexed gradient descent: fast online training of modern datasets on hardware neural networks without backpropagation. APL Mach. Learn. 1, 026118 (2023).",
+        "journal-title": "APL Mach. Learn."
+      },
+      {
+        "key": "1567_CR66",
+        "unstructured": "Camuto, A., Willetts, M., Simsekli, U., Roberts, S. J. & Holmes, C. C. Explicit regularisation in Gaussian noise injections. In Advances in Neural Information Processing Systems 16603\u201316614 (Curran Associates, 2020)."
+      },
+      {
+        "key": "1567_CR67",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Liu, X., Cheng, M., Zhang, H. & Hsieh, C.-J. Towards robust neural networks via random self-ensemble. In Proc. European Conference on Computer Vision (ECCV) 369\u2013385 (Springer, 2018).",
+        "DOI": "10.1007/978-3-030-01234-2_23"
+      },
+      {
+        "key": "1567_CR68",
+        "doi-asserted-by": "publisher",
+        "first-page": "208",
+        "DOI": "10.1038/s41586-019-1157-8",
+        "volume": "569",
+        "author": "J Feldmann",
+        "year": "2019",
+        "unstructured": "Feldmann, J., Youngblood, N., Wright, C. D., Bhaskaran, H. & Pernice, W. H. P. All-optical spiking neurosynaptic networks with self-learning capabilities. Nature 569, 208\u2013214 (2019).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR69",
+        "first-page": "031020",
+        "volume": "13",
+        "author": "V L\u00f3pez-Pastor",
+        "year": "2023",
+        "unstructured": "L\u00f3pez-Pastor, V. & Marquardt, F. Self-learning machines based on Hamiltonian echo backpropagation. Phys. Rev. X 13, 031020 (2023).",
+        "journal-title": "Phys. Rev. X"
+      },
+      {
+        "key": "1567_CR70",
+        "doi-asserted-by": "publisher",
+        "first-page": "195",
+        "DOI": "10.1038/nature11727",
+        "volume": "493",
+        "author": "J Sun",
+        "year": "2013",
+        "unstructured": "Sun, J., Timurdogan, E., Yaacobi, A., Hosseini, E. S. & Watts, M. R. Large-scale nanophotonic phased array. Nature 493, 195\u2013199 (2013).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR71",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Harris, N. C. et al. Accelerating artificial intelligence with silicon photonics. In Optical Fiber Communication Conference (OFC) 2020 W3A.3 (Optica Publishing Group, 2020).",
+        "DOI": "10.1364/OFC.2020.W3A.3"
+      },
+      {
+        "key": "1567_CR72",
+        "doi-asserted-by": "publisher",
+        "first-page": "457",
+        "DOI": "10.1038/s41586-022-04579-3",
+        "volume": "605",
+        "author": "H Shu",
+        "year": "2022",
+        "unstructured": "Shu, H. et al. Microcomb-driven silicon photonic systems. Nature 605, 457\u2013463 (2022).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR73",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Harris, N. C., Bunandar, D., Joshi, A., Basumallik, A. & Turner, R. Passage: a wafer-scale programmable photonic communication substrate. In 2022 IEEE Hot Chips 34 Symposium (HCS) 1\u201326 (IEEE, 2022).",
+        "DOI": "10.1109/HCS55958.2022.9895610"
+      },
+      {
+        "key": "1567_CR74",
+        "doi-asserted-by": "publisher",
+        "first-page": "71",
+        "DOI": "10.1038/s41377-020-0272-5",
+        "volume": "9",
+        "author": "M Blaicher",
+        "year": "2020",
+        "unstructured": "Blaicher, M. et al. Hybrid multi-chip assembly of optical communication engines by in situ 3D nano-lithography. Light: Sci. Appl. 9, 71 (2020).",
+        "journal-title": "Light: Sci. Appl."
+      },
+      {
+        "key": "1567_CR75",
+        "doi-asserted-by": "publisher",
+        "first-page": "17667\u201317677",
+        "DOI": "10.1364/OE.20.017667",
+        "volume": "20",
+        "author": "N Lindenmann",
+        "year": "2012",
+        "unstructured": "Lindenmann, N. et al. Photonic wire bonding: a novel concept for chip-scale interconnects. Opt. Express 20, 17667\u201317677 (2012).",
+        "journal-title": "Opt. Express"
+      },
+      {
+        "key": "1567_CR76",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Flory, N. et al. Highly reliable polymer waveguide platform for multi-port photonic chip-packaging. In 2021 IEEE 71st Electronic Components and Technology Conference (ECTC) 1689\u20131694 (IEEE, 2021).",
+        "DOI": "10.1109/ECTC32696.2021.00267"
+      },
+      {
+        "key": "1567_CR77",
+        "doi-asserted-by": "crossref",
+        "first-page": "293\u2013302",
+        "DOI": "10.1364/OE.27.000293",
+        "volume": "27",
+        "author": "K Van Gasse",
+        "year": "2019",
+        "unstructured": "Van Gasse, K., Wang, R. & Roelkens, G. 27\u2009dB gain III-V-on-silicon semiconductor optical amplifier with > 17\u2009dBm output power. Opt. Express 27, 293\u2013302 (2019).",
+        "journal-title": "Opt. Express"
+      },
+      {
+        "key": "1567_CR78",
+        "doi-asserted-by": "publisher",
+        "first-page": "78",
+        "DOI": "10.1109/JSTQE.2016.2593103",
+        "volume": "22",
+        "author": "ML Davenport",
+        "year": "2016",
+        "unstructured": "Davenport, M. L. et al. Heterogeneous silicon/III-V semiconductor optical amplifiers. IEEE J. Sel. Topics Quantum Electron. 22, 78\u201388 (2016).",
+        "journal-title": "IEEE J. Sel. Topics Quantum Electron."
+      },
+      {
+        "key": "1567_CR79",
+        "doi-asserted-by": "publisher",
+        "first-page": "1309",
+        "DOI": "10.1126/science.abo2631",
+        "volume": "376",
+        "author": "Y Liu",
+        "year": "2022",
+        "unstructured": "Liu, Y. et al. A photonic integrated circuit-based erbium-doped amplifier. Science 376, 1309\u20131313 (2022).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "1567_CR80",
+        "doi-asserted-by": "publisher",
+        "first-page": "454",
+        "DOI": "10.1038/s41566-019-0397-3",
+        "volume": "13",
+        "author": "K Nozaki",
+        "year": "2019",
+        "unstructured": "Nozaki, K. et al. Femtofarad optoelectronic integration demonstrating energy-saving signal conversion and nonlinear functions. Nat. Photon. 13, 454\u2013459 (2019).",
+        "journal-title": "Nat. Photon."
+      },
+      {
+        "key": "1567_CR81",
+        "doi-asserted-by": "publisher",
+        "first-page": "847",
+        "DOI": "10.1515/nanoph-2022-0137",
+        "volume": "12",
+        "author": "GH Li",
+        "year": "2022",
+        "unstructured": "Li, G. H. et al. All-optical ultrafast ReLU function for energy-efficient nanophotonic deep learning. Nanophotonics 12, 847\u2013855 (2022).",
+        "journal-title": "Nanophotonics"
+      },
+      {
+        "key": "1567_CR82",
+        "doi-asserted-by": "publisher",
+        "first-page": "101",
+        "DOI": "10.1038/s41586-018-0551-y",
+        "volume": "562",
+        "author": "C Wang",
+        "year": "2018",
+        "unstructured": "Wang, C. et al. Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages. Nature 562, 101\u2013104 (2018).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "1567_CR83",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-020-19608-w",
+        "volume": "11",
+        "author": "D P\u00e9rez-L\u00f3pez",
+        "year": "2020",
+        "unstructured": "P\u00e9rez-L\u00f3pez, D., L\u00f3pez, A., DasMahapatra, P. & Capmany, J. Multipurpose self-configuration of programmable photonic circuits. Nat. Commun. 11, 6359 (2020).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "1567_CR84",
+        "doi-asserted-by": "publisher",
+        "first-page": "5900212",
+        "DOI": "10.1109/JSTQE.2020.2975644",
+        "volume": "26",
+        "author": "JCC Mak",
+        "year": "2020",
+        "unstructured": "Mak, J. C. C., Xue, T., Yong, Z. & Poon, J. K. S. Wavelength tunable matched-pair Vernier multi-ring filters using derivative-free optimization algorithms. IEEE J. Sel. Topics Quantum Electron. 26, 5900212 (2020).",
+        "journal-title": "IEEE J. Sel. Topics Quantum Electron."
+      },
+      {
+        "key": "1567_CR85",
+        "doi-asserted-by": "publisher",
+        "first-page": "551\u2013558",
+        "DOI": "10.1364/OPTICA.386613",
+        "volume": "7",
+        "author": "M Prabhu",
+        "year": "2020",
+        "unstructured": "Prabhu, M. et al. Accelerating recurrent Ising machines in photonic integrated circuits. Optica 7, 551\u2013558 (2020).",
+        "journal-title": "Optica"
+      },
+      {
+        "key": "1567_CR86",
+        "doi-asserted-by": "publisher",
+        "first-page": "064044",
+        "DOI": "10.1103/PhysRevApplied.11.064044",
+        "volume": "11",
+        "author": "S Pai",
+        "year": "2019",
+        "unstructured": "Pai, S., Bartlett, B., Solgaard, O. & Miller, D. A. B. Matrix optimization on universal unitary photonic devices. Phys. Rev. Appl. 11, 064044 (2019).",
+        "journal-title": "Phys. Rev. Appl."
+      }
+    ],
+    "container-title": [
+      "Nature Photonics"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.nature.com/articles/s41566-024-01567-z.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41566-024-01567-z",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41566-024-01567-z.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          3
+        ]
+      ],
+      "date-time": "2024-12-03T07:04:13Z",
+      "timestamp": 1733209453000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.nature.com/articles/s41566-024-01567-z"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          12
+        ]
+      ]
+    },
+    "references-count": 86,
+    "journal-issue": {
+      "issue": "12",
+      "published-print": {
+        "date-parts": [
+          [
+            2024,
+            12
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "1567"
+    ],
+    "URL": "https://doi.org/10.1038/s41566-024-01567-z",
+    "relation": {},
+    "ISSN": [
+      "1749-4885",
+      "1749-4893"
+    ],
+    "issn-type": [
+      {
+        "value": "1749-4885",
+        "type": "print"
+      },
+      {
+        "value": "1749-4893",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          12
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "19 October 2023",
+        "order": 1,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "17 October 2024",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "2 December 2024",
+        "order": 3,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "S.B., R.H. and D.E. have filed US patent application nos. 17/556,033 and 17/711,640 on error correction algorithms for programmable photonics. A.S. is a photonics architect at Lightmatter and holds stock in the company. N.H. is the CEO of Lightmatter. D.B. is the Chief Scientist at Lightmatter. M.S. is the CEO of Enosemi. M.H. is the President of Periplous, LLC. D.E. holds shares in Lightmatter, but received no support for this work. The other authors declare no competing interests.",
+        "order": 1,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Competing interests"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+\subsection{Phase-Compiled In-House MZI Tile Evaluation}
+\label{subsec:resnet_inhouse}
+
+To evaluate the deeper networks with the in-house optical primitive,
+we additionally compile the same CIFAR-10 checkpoints used in
+Section~\ref{subsec:resnet_extension} into quantized MZI circuits.
+This is an explicit extension of the native MZI primitive, rather
+than a reuse of the original three-layer complex ONN architecture.
+It retains the original two-mode transfer, alternating mesh
+topology, and phase/DAC/ADC quantizer, while adding SVD cascades,
+input phase screens, finite tiles, and the pretrained ResNet
+digital nonlinearities. Every convolution, learned shortcut
+projection, and classifier is included; no additional training or
+quantization-aware fine-tuning is performed.
+
+\paragraph{Native phase compilation and finite tiles.}
+Each flattened real convolution or classifier matrix is divided
+into contiguous $T\times T$ tiles, with $T=32$ and zero padding
+of incomplete row and column tiles. For each padded tile,
+\begin{equation}
+ W_{rc}=g_{rc}U_{rc}\operatorname{diag}(s_{rc}/g_{rc})V_{rc}^{\dagger},
+ \qquad g_{rc}=\max_j s_{rc,j},
+ \label{eq:native_usv_tile}
+\end{equation}
+with $g_{rc}=1$ for an all-zero tile. The normalized singular
+values are fixed ideal amplitude attenuations in $[0,1]$. The
+gain $g_{rc}$ is restored digitally after ADC conversion. These
+attenuations and gains are not assigned the phase bit width.
+
+Each unitary factor is compiled into the native 32-port mesh,
+which has 32 alternating adjacent-pair stages and 496 MZI cells.
+The Clements decomposition~\cite{clements2016optimal} is adapted
+from a pinned decomposition implementation~\cite{xanadu2026clements_code}
+to the native output-side external-phase convention. A required
+diagonal input phase screen is retained explicitly for each mesh.
+The principal-phase gauge is fixed before quantization and reused
+across all conditions. The native signed quantizer with
+$2^{p_\phi}-1$ levels quantizes $(\theta,\phi)$ using one
+maximum-absolute-value scale per mesh. Each input phase screen
+uses the same bit width and its own maximum-absolute-value scale.
+The predeclared primary setting is $p_\phi=6$; $p_\phi=12$ is a
+diagnostic setting. No entrywise quantization of the resulting
+effective matrix replaces phase quantization.
+
+ResNet-20 and ResNet-56 require 284 and 884 logical tiles, or 568 and 1768 logical unitary meshes, respectively.
+These are logical mapping counts, not a claim that every mesh is
+physically instantiated simultaneously. One real activation is
+placed in each complex input mode with zero imaginary part.
+There is no intermediate conversion between $V^{\dagger}$,
+the singular-value attenuation, and $U$.
+
+Each unitary transfer is constructed by propagating basis
+vectors through the original, unmodified native C mesh functions.
+The added phase screens and singular attenuation are composed
+explicitly to obtain the complex tile transfer, which is cached
+for inference. Independent staged native propagation on selected
+tiles verifies the two-mesh cascade, phase screens,
+and orientation; the fused inference path calls the original C
+scalar quantizer and BFP scaling function. With unquantized
+compiled phases and ideal interfaces, the full-test predictions
+match the FP32 checkpoint for every image in both architectures.
+The maximum absolute logit differences are $4.29\times 10^{-5}$
+and $5.67\times 10^{-5}$, respectively,
+within the predeclared $10^{-3}$ numerical tolerance.
+
+\paragraph{Stationary tiles and fixed complex readout.}
+BFP scaling is computed once per full unfolded convolution patch
+or classifier vector and residual pass, then shared by its column
+tiles. It is not recomputed separately for each tile. The same
+quantized phases, screens, attenuations, and gains are reused by
+every residual pass of each logical tile. A time-multiplexed
+implementation must retain the tile configuration or execute its
+residual passes consecutively; programming between distinct
+tiles or layers is not assumed absent.
+
+For each tile and each residual pass, the real and imaginary
+output components are independently digitized with the same
+layer range $A_{\ell}^{(p_\phi)}$. All 32 output ports are
+converted and counted, including padded ports. Conversion
+precedes both gain restoration and summation across column tiles:
+\begin{equation}
+ \widehat{y}_{\ell,r}=b_{\ell,r}+\operatorname{Re}\!\left[
+ \sum_{i=0}^{s_x-1}\sum_c
+ \alpha_{\ell}^{(i)}g_{\ell,rc}
+ Q_q\!\left(C_{\ell,rc}^{(p_\phi)}m_{\ell,c}^{(i)};
+ A_{\ell}^{(p_\phi)}\right)\right],
+ \label{eq:native_tiled_readout}
+\end{equation}
+where $C_{\ell,rc}^{(p_\phi)}$ is the complex normalized
+optical cascade and $Q_q$ acts on the two quadratures separately.
+The real part is selected after complex tile/pass accumulation,
+padded coordinates are discarded, and bias is added once.
+Batch normalization, ReLU, residual additions, pooling, and
+digital accumulation remain FP32. If a layer has $P_\ell$
+output positions, $R_\ell$ row tiles, and $C_\ell$ column
+tiles, its counted ADC components are
+\begin{equation}
+ N_{\ell,\mathrm{ADC}}=2N_{\mathrm{test}}P_\ell R_\ell C_\ell T s_x.
+ \label{eq:native_adc_count}
+\end{equation}
+
+Ranges are calibrated separately for $p_\phi=6$ and 12 from the
+same first 2,048 official training images. Observation uses
+$q_x=6$ and $s_x=2$ with ADC quantization bypassed. The exact
+linearly interpolated 99.9th percentile pools the absolute values
+of all pre-ADC tile outputs, both quadratures, all padded ports,
+all spatial positions, and both passes, before either gain is
+restored. A streaming upper-tail order statistic includes the
+complete observation set without a fixed-length truncation cap.
+The range is rounded once to the native float32 representation
+and frozen per layer and phase configuration. Direct and two-pass
+comparisons within that configuration reuse the same range;
+test images do not enter calibration.
+
+\paragraph{Full-test results and interpretation.}
+Table~\ref{tab:inhouse_resnet_full} reports all ten predeclared
+conditions on the same complete 10,000-image test set for each
+architecture. Figure~\ref{fig:inhouse_resnet_primary} presents
+the seven primary conditions. Phase-only controls use ideal
+input/readout interfaces to separate static phase-mapping error
+from finite-interface effects.
+
+\begin{table}[tb]
+ \centering
+ \caption{Full-test CIFAR-10 accuracy (\%) for the native MZI
+ USV tile extension. Phase precision $p_\phi$ applies to mesh
+ controls and input screens; singular attenuation and digital
+ gains remain ideal. Finite-interface rows have $q_x=q_y=q$.}
+ \label{tab:inhouse_resnet_full}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabular}{lrr}
+  \hline
+  Configuration & ResNet-20 & ResNet-56 \\
+  \hline
+  FP32 & 92.60 & 94.37 \\
+  Compiled, ideal controls & 92.60 & 94.37 \\
+  Phase-only $p_\phi=6$ & 90.02 & 92.69 \\
+  $p_\phi=6$, Direct $q=6$ & 87.95 & 92.06 \\
+  $p_\phi=6$, Direct $q=5$ & 85.12 & 90.58 \\
+  $p_\phi=6$, Direct $q=4$ & 72.35 & 82.06 \\
+  $p_\phi=6$, two-pass $q=4$ & 79.69 & 87.61 \\
+  \hline
+  Phase-only $p_\phi=12$ & 92.60 & 94.36 \\
+  $p_\phi=12$, Direct $q=4$ & 80.94 & 86.23 \\
+  $p_\phi=12$, two-pass $q=4$ & 87.37 & 90.85 \\
+  \hline
+ \end{tabular}
+\end{table}
+
+\begin{figure*}[tb]
+ \centering
+ \includegraphics[width=0.98\textwidth]{fig/inhouse/accuracy_inhouse.pdf}
+ \caption{Seven primary full-test conditions for the native
+ phase-compiled tile extension. Error bars are 95\% Wilson
+ intervals over test images. The proposed versus Direct
+ four-bit effect is assessed with the paired intervals in
+ the text. The separately calibrated phase-12 diagnostic
+ conditions are reported in Table~\ref{tab:inhouse_resnet_full}.}
+ \label{fig:inhouse_resnet_primary}
+\end{figure*}
+
+At the primary six-bit phase setting, ResNet-20 changes from 72.35\% to 79.69\%, a paired difference of +7.34 percentage points (95\% paired bootstrap interval [6.56,\,8.12]).
+ResNet-56 changes from 82.06\% to 87.61\%, a paired difference of +5.55 percentage points (95\% paired bootstrap interval [4.90,\,6.20]).
+
+The predeclared phase-12 diagnostic uses a separately
+calibrated fixed optical configuration. Within this configuration,
+ResNet-20 changes from 80.94\% to 87.37\%, a paired difference of +6.43 percentage points (95\% paired bootstrap interval [5.72,\,7.14]).
+ResNet-56 changes from 86.23\% to 90.85\%, a paired difference of +4.62 percentage points (95\% paired bootstrap interval [4.02,\,5.23]).
+
+Intervals use 20,000 paired bootstrap resamples of the joint
+correctness outcomes (seed 20261129). They quantify image
+sampling uncertainty conditional on the checkpoint, fixed
+compiler gauge, and calibration; they do not measure training
+seed or calibration-set variability. Because finite-interface
+phase-6 and phase-12 rows also use separately calibrated
+ranges, their difference is not attributed solely to phase
+precision. The within-configuration one/two-pass contrasts
+are the controlled recovery comparisons.
+
+For ResNet-20, the phase-6 two-pass four-bit minus Direct five-bit difference is -5.43 percentage points (paired 95\% interval [-6.08,\,-4.77]).
+For ResNet-56, the phase-6 two-pass four-bit minus Direct five-bit difference is -2.97 percentage points (paired 95\% interval [-3.48,\,-2.46]).
+
+This extension adds phase compilation and a finite 32-port
+tile model to the earlier effective-matrix evidence. It does
+not establish fabricated-device performance. Singular-value
+attenuation, digital gains, coherent I/Q receiver operation,
+and their physical implementation costs remain uncalibrated;
+propagation loss, detector/receiver noise, thermal drift, and
+laser-power effects are not included. Six-bit phase control
+is not six-bit precision for the complete optical weight
+operator. The original partial-unitary ONN nonlinearities
+and optical-power readout are replaced by the explicitly
+specified real ResNet digital path. ImageNet-scale and
+Transformer workloads, including BERT, remain untested.

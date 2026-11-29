@@ -1,0 +1,185 @@
+PRIMARY SOURCES, PRECISION SEMANTICS, AND REPRODUCIBILITY
+=======================================================
+
+1. Exact original in-house source
+--------------------------------
+Repository:
+https://github.com/KoibuchiLab/onn-precision-fixed-adc-artifact
+Pinned commit: 4f25499b4ff59964d05cd26442b6a28cad693ec9
+Original file: code/inhouse/onn.c
+Original SHA256:
+a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818
+The unmodified source is retained at validation_native/onn_snapshot.c. The
+wrapper native_mzi.c includes this file and calls its existing static functions.
+Its build provenance records compiler flags and source/wrapper/library hashes.
+License: MIT; retained as validation_native/UPSTREAM_LICENSE.
+
+The original C primitive uses a two-phase lossless 2-by-2 MZI with phi applied
+to the first output row. Its native plan executes columns, then active rows,
+in an alternating adjacent-pair mesh. The original per-mesh weight-side
+quantization is on active theta/phi controls, not individual effective matrix
+entries. The scalar quantizer promotes float32 x/scale to double for nearbyint,
+then stores float32. Bits=0 bypasses this quantizer; bits=32 is still quantized.
+The nominal six-bit phase setting is inherited as the primary precision family.
+The source's command-line default of 12 bits is not evidence that the paper's
+reported six-bit comparisons used 12 bits. No eight-bit setting is evaluated in
+this extension. The manuscript's high-precision comparison disables quantizers.
+
+The original training script code/inhouse/scripts/train_har_mzi.py confirms
+the same primitive in PyTorch, using row-vector storage. Its matrix() is the
+transpose of the native column-transfer matrix, not the Hermitian adjoint.
+Original networks train phases directly and use complex nonlinear activation
+and optical-power readout; they cannot simply accept arbitrary real pretrained
+ResNet matrices as one partial-unitary mesh per layer.
+
+2. Clements compiler and added USV structure
+-------------------------------------------
+Research references already in the manuscript:
+  clements2016optimal:
+  William R. Clements et al., Optimal Design for Universal Multiport
+  Interferometers, Optica 3(12), 1460-1465 (2016).
+  DOI https://doi.org/10.1364/OPTICA.3.001460
+  Author manuscript https://arxiv.org/abs/1603.08788
+
+  shen2017deep:
+  Yichen Shen et al., Deep Learning with Coherent Nanophotonic Circuits,
+  Nature Photonics 11, 441-446 (2017).
+  DOI https://doi.org/10.1038/nphoton.2017.93
+  Publisher https://www.nature.com/articles/nphoton.2017.93
+  Author manuscript https://arxiv.org/abs/1610.02365
+
+The native compiler's elimination/diagonal-pushing algorithm is adapted from
+the primary Strawberry Fields implementation, with explicit conversion to the
+in-house external-output-phase convention and sparse two-mode updates:
+https://github.com/XanaduAI/strawberryfields/tree/162125d8ad5fd5488322a30c520253189596adf5
+Exact file:
+https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/decompositions.py
+Source SHA256:
+afa89d2b3350229ba51b74c42de6b7731b83af1da2f2c3a8d332c0bd4ce4a1ae
+Copyright 2019 Xanadu Quantum Technologies Inc.; Apache License 2.0.
+The full reference source, license and pinned manifest are in prototypes/.
+Documentation:
+https://strawberryfields.readthedocs.io/en/latest/_modules/strawberryfields/decompositions.html
+
+The compiler uses principal phases in [-pi,pi) and supplies an input phase
+screen so that U = M_native(theta,phi) diag(exp(i*input_phase)). It preserves
+the original even-first 32-column layout and all 496 active cells. The screen
+is on the input side because the native external phase is on the output side;
+this orientation is derived and numerically checked in compiler_notes.txt.
+Simply substituting standard Clements MZI phases into native C would be wrong.
+
+For each fixed, zero-padded 32-by-32 weight tile, W=g U diag(s/g) Vt, with
+g=max(s). The two unitary factors are compiled and quantized using original C.
+Both added input screens are separately quantized at the same phase bit width,
+each with its own maximum-absolute screen scale. The normalized singular
+attenuation remains ideal and stationary; g is restored digitally after ADC.
+These explicit additions extend the original operator class. Therefore six
+phase bits do not imply six-bit attenuation, six-bit gain, or six-bit effective
+weight entries. No intermediate ADC is inserted between Vt, attenuation and U.
+
+Each fixed complex transfer is built by native-C basis-vector propagation and
+saved in the cache. Multiplication by that transfer is exactly the corresponding
+linear optical map, up to declared floating-point arithmetic, when controls and
+noise-free propagation are stationary. Native-vector and basis-matrix agreement
+is checked independently. Complex tile outputs are ADC-quantized before gain
+restoration and cross-tile summation, preserving the finite-tile readout model.
+Taking the real component after electronic accumulation gives the input to the
+ordinary ResNet BN/ReLU/residual pipeline; power readout is not substituted.
+
+The reported inference engine is --engine native. fast_native.c includes the
+original C source and directly calls its scalar quantizer and BFP scale, while
+fusing the newly specified electronic gain restoration and accumulation. This
+engine requires the Linux/WSL GCC/OpenMP build even when optical transfer caches
+are supplied. --engine python is the explicitly selected, slower portable
+reference fallback; it uses the same cached optical transfers and independently
+checked interface semantics. Engine identity and source hashes are recorded in
+the run configuration and must remain unchanged when resuming a run.
+
+3. ResNet architecture, implementation and pretrained checkpoints
+----------------------------------------------------------------
+Original research paper:
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun, Deep Residual Learning for
+Image Recognition, CVPR 2016, pp. 770-778.
+https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html
+
+Pretrained implementation:
+https://github.com/chenyaofo/pytorch-cifar-models
+Pinned commit: 786c16252c0fc58ee9adac063f8337cc4a7a497a
+Source file:
+https://raw.githubusercontent.com/chenyaofo/pytorch-cifar-models/786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/resnet.py
+SHA256 885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246
+License: BSD 3-Clause, including the embedded TorchVision notice; retained in
+assets/CIFAR_MODEL_LICENSE. The checkpoint state dictionaries are loaded with
+torch.load(...,weights_only=True) and strict architecture matching.
+
+ResNet-20 checkpoint:
+https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet20-4118986f.pt
+SHA256 4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8
+272,474 parameters; source-reported CIFAR-10 accuracy 92.60%.
+
+ResNet-56 checkpoint:
+https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet56-187c023a.pt
+SHA256 187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b
+855,770 parameters; source-reported CIFAR-10 accuracy 94.37%.
+
+The source uses two learned 1-by-1 projection shortcuts. Consequently the
+actual converted module counts are 21 Conv2d+1 Linear for ResNet-20 and
+57 Conv2d+1 Linear for ResNet-56. The conventional names reflect main-path
+depth; the original CIFAR ResNet paper also describes parameter-free shortcut
+options. This artifact follows the exact checkpoint architecture, including
+all learned shortcut operators. It does not label a newly modified architecture
+as an identical checkpoint.
+
+4. CIFAR-10 data and preprocessing
+----------------------------------
+Official dataset page:
+https://www.cs.toronto.edu/~kriz/cifar.html
+Technical report requested by the data author:
+Alex Krizhevsky, Learning Multiple Layers of Features from Tiny Images,
+University of Toronto, April 2009.
+https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf
+
+Official Python archive (legacy URL redirects to the current author host):
+https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz
+Bytes: 170,498,071
+Official MD5: c58f30108f718f92721af3b95e74349a
+Verified SHA256:
+6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce
+The official split contains 50,000 training and 10,000 test images. All 10,000
+test examples are used in their stored order. Calibration selects training
+indices 0 through 2047 only. Source-file and extracted-file hashes are retained
+in assets/source_manifest.json. The dataset is not covered by the model-code
+BSD or simulator-code MIT licenses; it is obtained from its author distribution.
+
+Checkpoint-specific normalization source:
+https://raw.githubusercontent.com/chenyaofo/image-classification-codebase/610e6523ab462351700aaf629e6c739a9a30e903/conf/cifar10.conf
+SHA256 31fe87685702e3939c9df52975925e50bae013fad196d2fd523347c41e220686
+RGB /255, mean (0.4914,0.4822,0.4465), std (0.2023,0.1994,0.2010), resolution
+32-by-32, no calibration or test augmentation. Alternative commonly used
+CIFAR-10 standard deviations do not reproduce this checkpoint's preprocessing.
+
+5. Interpretation and citation integration
+------------------------------------------
+The primary comparison is phase6_twoq4 minus phase6_directq4 on paired test
+images with the identical fixed phase6 compilation and training-calibrated
+ranges. phase12_only, phase12_directq4 and phase12_twoq4 are predeclared
+diagnostics, not replacements selected after seeing the primary result. Separate
+phase6/phase12 calibration uses the same training subset and policy. Therefore
+cross-phase finite-interface differences also involve recalibration; the
+phase-only controls are the cleaner static-mapping comparison.
+
+The experiment addresses end-to-end natural-image classification with deeper
+residual CNNs and all learned linear operators. It supports a phase-quantized
+in-house MZI-primitive extension, not a fabricated-device demonstration. It does
+not establish energy/latency advantage, physical receiver performance, BERT
+accuracy, or seed-to-seed training robustness. Cached native phase propagation
+is distinct from the earlier entrywise-six-bit effective-matrix experiment;
+their nominal weight-side bit labels are not physically equivalent.
+
+refs_inhouse.bib provides the additional ResNet/data/checkpoint/compiler source
+entries and reuses existing clements2016optimal and shen2017deep citations.
+The first three keys overlap refs_resnet.bib from the earlier artifact. Include
+only one copy when assembling a combined bibliography. No final low-bit
+classification results are asserted by these source notes; use the completed
+result JSONs, paired statistics, and accompanying evaluation report.

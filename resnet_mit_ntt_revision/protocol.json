@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "study_name": "CIFAR-10 ResNet MIT/NTT static amplitude-error sensitivity extension",
+  "declared_utc": "2026-11-29T09:27:39.551796+00:00",
+  "declaration_scope": "Declared after the existing clean ResNet and five-task error studies, before any full-test ResNet MIT/NTT inference. Source choice follows the user-requested study focus; it is not claimed to have been preregistered before prior five-task outcomes.",
+  "status": "frozen_before_full_test_execution",
+  "sampler_version": "mit_ntt_resnet_static_gain_v1",
+  "primary_question": "At fixed input/output precision q=4, stationary phase6 or qw6 weights and unchanged training-calibrated ADC ranges, does a second input-residual pass improve full-test ResNet accuracy with static measurement-informed output-amplitude errors?",
+  "models": [
+    "resnet20",
+    "resnet56"
+  ],
+  "simulators": [
+    "inhouse",
+    "torchonn_compatible"
+  ],
+  "conditions": [
+    {
+      "id": "direct_q3",
+      "input_bits": 3,
+      "adc_bits": 3,
+      "passes": 1
+    },
+    {
+      "id": "proposed_q3_s2",
+      "input_bits": 3,
+      "adc_bits": 3,
+      "passes": 2
+    },
+    {
+      "id": "proposed_q3_s3",
+      "input_bits": 3,
+      "adc_bits": 3,
+      "passes": 3
+    },
+    {
+      "id": "direct_q4",
+      "input_bits": 4,
+      "adc_bits": 4,
+      "passes": 1
+    },
+    {
+      "id": "proposed_q4_s2",
+      "input_bits": 4,
+      "adc_bits": 4,
+      "passes": 2
+    },
+    {
+      "id": "proposed_q4_s3",
+      "input_bits": 4,
+      "adc_bits": 4,
+      "passes": 3
+    },
+    {
+      "id": "direct_q5",
+      "input_bits": 5,
+      "adc_bits": 5,
+      "passes": 1
+    },
+    {
+      "id": "direct_q6",
+      "input_bits": 6,
+      "adc_bits": 6,
+      "passes": 1
+    }
+  ],
+  "primary_comparison": [
+    "proposed_q4_s2",
+    "direct_q4"
+  ],
+  "secondary_comparisons": [
+    [
+      "proposed_q4_s3",
+      "direct_q4"
+    ],
+    [
+      "proposed_q3_s2",
+      "direct_q3"
+    ],
+    [
+      "proposed_q3_s3",
+      "direct_q3"
+    ]
+  ],
+  "higher_precision_references": [
+    "direct_q5",
+    "direct_q6"
+  ],
+  "data": {
+    "dataset": "CIFAR-10 official Python archive",
+    "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+    "test_images": 10000,
+    "order": "Original official test order, identical across all comparisons",
+    "preprocessing": {
+      "uint8_divisor": 255,
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.2023,
+        0.1994,
+        0.201
+      ],
+      "augmentation": false
+    }
+  },
+  "weights": {
+    "inhouse": "Reuse archived phase6 native-C compiled 32x32 complex USV tile caches; ideal singular attenuation and digital tile gain restoration. No new compiler gauge or entrywise weight quantization.",
+    "torchonn_compatible": "Reuse original pretrained model and global layer-wise qw6 effective-matrix quantization. This is independently implemented PyTorch code following the TorchONN-style protocol, not a new actual TorchONN framework run.",
+    "checkpoints": {
+      "resnet20": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8",
+      "resnet56": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b"
+    },
+    "same_weights_across_conditions": true,
+    "training_or_finetuning": false
+  },
+  "calibration": {
+    "policy": "Reuse byte-identical archived clean training-only calibration for each model/path; do not recalibrate for the error realization or q/pass count.",
+    "training_images": 2048,
+    "selection": "First 2048 official training images",
+    "observation_input_bits": 6,
+    "observation_passes": 2,
+    "observation_adc": "bypassed",
+    "percentile": 99.9,
+    "scale_scope": "One frozen full scale per layer. Native phase6 range shared by every tile, physical output port and I/Q component.",
+    "no_test_time_fitting": true
+  },
+  "error_model": {
+    "environment": "mit_ntt",
+    "label": "MIT/NTT measurement-informed static amplitude-retention proxy",
+    "source_paper_doi": "10.1038/s41566-024-01567-z",
+    "source_data_doi": "10.6084/m9.figshare.27174468.v1",
+    "pool": "inhouse_empirical_revision/noise_sources/mit_ntt/diagonal_amplitude_retention.npy",
+    "pool_sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+    "pool_shape": [
+      15000
+    ],
+    "pool_dtype": "float64",
+    "extraction": "g=sqrt(P_jj) from normalized corrected measured intensity matrices; inherited byte-identically from the prior study.",
+    "realization_seeds": [
+      2026112901,
+      2026112902,
+      2026112903
+    ],
+    "native_gain_shape": [
+      "input_tiles",
+      "output_tiles",
+      32
+    ],
+    "native_injection": "raw complex tile output multiplied by one real gain before both I/Q ADC quantizers; same gain for I/Q; includes padded ports; before digital tile gain and BFP scale restoration.",
+    "materialized_gain_shape": [
+      "output_channels"
+    ],
+    "materialized_injection": "raw effective-matrix output channel multiplied by one real gain before the per-pass real ADC; before BFP scale restoration.",
+    "held_fixed_across": [
+      "test_images",
+      "spatial_patches",
+      "q",
+      "residual_passes",
+      "methods",
+      "batch_size"
+    ],
+    "independently_sampled_across": [
+      "model",
+      "simulator",
+      "layer",
+      "physical_or_logical_output_identity",
+      "declared_error_realization"
+    ],
+    "rng": "np.random.Generator(np.random.PCG64(seed128))",
+    "seed128": "First 16 bytes of SHA256 of canonical JSON identity, interpreted as an unsigned big-endian integer. See gain_common.py; q/pass/input are absent.",
+    "sampling": "Uniform indices with replacement into the frozen empirical marginal pool; source cross-port/operator correlations are not retained.",
+    "float_conversion": "Select original float64 gains, record selected values and indices, cast once to contiguous float32 for inference.",
+    "scale_factor": 1.0,
+    "mean_renormalization": false,
+    "accuracy_based_parameter_selection": false
+  },
+  "execution": {
+    "mit_ntt_new_conditions": 96,
+    "clean_new_conditions": 16,
+    "clean_reused_conditions": 16,
+    "total_new_conditions": 112,
+    "total_reportable_conditions": 128,
+    "mit_ntt_scope": "2 models x 2 paths x 8 conditions x 3 error realizations",
+    "new_clean_condition_ids": [
+      "direct_q3",
+      "proposed_q3_s2",
+      "proposed_q3_s3",
+      "proposed_q4_s3"
+    ],
+    "reused_clean_condition_ids": [
+      "direct_q4",
+      "proposed_q4_s2",
+      "direct_q5",
+      "direct_q6"
+    ],
+    "partial_runs": "Any test_n below 10000 is validation/pilot only and cannot satisfy completion.",
+    "resume": "Reject changed protocol, source, model, phase-cache, calibration, dataset or gain hashes. Completed result receipts and ordered predictions are required.",
+    "original_records_read_only": true
+  },
+  "statistics": {
+    "n_checkpoints_per_model": 1,
+    "n_error_realizations": 3,
+    "condition_summary": "Accuracy mean and sample SD (ddof=1) across the three prescribed gain realizations, conditional on the one checkpoint and frozen calibration.",
+    "paired_gain": "For each seed, compare proposed and Direct predictions on the identical ordered 10000 images with identical fixed gains. Report mean and sample SD of those three paired gains.",
+    "clean_summary": "Single-checkpoint point estimates; no invented sample SD. Mark reused versus newly executed evidence.",
+    "not_training_seed_variability": true,
+    "retain_negative_and_zero_effects": true,
+    "do_not_pool_simulator_accuracies": "Native complex tile ADCs and real effective-matrix ADCs are different mappings. Compare modes within each path; do not interpret equal q or error-pool identity as equal device error strength."
+  },
+  "scientific_gates": [
+    "Source pool hash and all model/calibration/cache identities match frozen inputs.",
+    "Unit gains reproduce original engine semantics and archived clean prefix predictions within documented floating-point tolerance.",
+    "Independent pre-ADC gain reference agrees with fused/native or materialized implementation including clipping, rounding and I/Q sharing.",
+    "Same gain arrays are retained across q, residual passes, batches and all inputs; the three realization identities generate distinct gains.",
+    "All reported full conditions retain 10000 finite logits, identical ordered labels/indices, and accuracies recomputed from saved predictions."
+  ],
+  "scope_limits": [
+    "Static output-amplitude error proxy; not a measured temporal-noise law.",
+    "Does not identify phase/sign error, coherent off-diagonal leakage, global insertion loss, shot/detector noise, thermal drift, laser fluctuation or crosstalk separately.",
+    "Marginal transfer from a small measured device to logical layer outputs or 32-port tiles is an explicit sensitivity assumption.",
+    "No fabricated ResNet hardware demonstration or measured energy/latency/throughput result.",
+    "MIT/NTT gains are stationary across passes; this study does not establish robustness to independently fluctuating pass noise."
+  ],
+  "reused_clean_evidence": [
+    {
+      "model": "resnet20",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "direct_q4",
+      "original_condition": "phase6_directq4",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet20/result_phase6_directq4.json",
+      "result_sha256": "776d0b4a22b746bd9a134f0dad34c4d99e6172bf709e1e367acbb1a0598d2483",
+      "predictions": "inhouse_resnet_revision/results/resnet20/predictions_phase6_directq4.npz",
+      "predictions_sha256": "f97114de8fc50f2b196ffa121d9274a65a91c9528347231980d473da34111e48",
+      "calibration": "inhouse_resnet_revision/results/resnet20/calibration_phase6.json",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "proposed_q4_s2",
+      "original_condition": "phase6_twoq4",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet20/result_phase6_twoq4.json",
+      "result_sha256": "b7994f88d5b2b9c7bed313c66506889b280589410e28ca66a6e7455c3e49cb3b",
+      "predictions": "inhouse_resnet_revision/results/resnet20/predictions_phase6_twoq4.npz",
+      "predictions_sha256": "47ee8383f8847f061c0147ba0048b22650f924513e1923bdf9ee549979fd822a",
+      "calibration": "inhouse_resnet_revision/results/resnet20/calibration_phase6.json",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "direct_q5",
+      "original_condition": "phase6_directq5",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet20/result_phase6_directq5.json",
+      "result_sha256": "a0adeb539f9df75d358cc44eba30004908db622a3a8b2f783b1d981297983fb9",
+      "predictions": "inhouse_resnet_revision/results/resnet20/predictions_phase6_directq5.npz",
+      "predictions_sha256": "75d7c86d01848842616f5e0df0010c4464b2b2b227c618aabcab54654c06b7e7",
+      "calibration": "inhouse_resnet_revision/results/resnet20/calibration_phase6.json",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "direct_q6",
+      "original_condition": "phase6_directq6",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet20/result_phase6_directq6.json",
+      "result_sha256": "10e49c13f4e08220cc686d2d4209b0a66af054977a3304cbad058b906a6cba2f",
+      "predictions": "inhouse_resnet_revision/results/resnet20/predictions_phase6_directq6.npz",
+      "predictions_sha256": "585ee078ed47c25b7eddee1784f23a42aeee718bee2ccbeef208c07935b0a005",
+      "calibration": "inhouse_resnet_revision/results/resnet20/calibration_phase6.json",
+      "calibration_sha256": "c29c786bdd494263bd2c0bcb7f4adc99d5e4ccec881fc5030b03faca3fe534e7"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "direct_q4",
+      "original_condition": "direct_q4",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet20/result_direct_q4.json",
+      "result_sha256": "4105aa7113168df8ce8fed2f8edd04e1534667016cb90f9fa9d257dc83e4c3a4",
+      "predictions": "resnet_revision/results/resnet20/predictions_direct_q4.npz",
+      "predictions_sha256": "b5912193595781b009f0e6d3b52e1e2d21d75bc13e7cb34cad5f0ead77ace561",
+      "calibration": "resnet_revision/results/resnet20/calibration.json",
+      "calibration_sha256": "f1aeff86a2cc684fe9e3be1c73b8656fe63a95970aa45fea6da1692d24fe321b"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "proposed_q4_s2",
+      "original_condition": "proposed_q4_s2",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet20/result_proposed_q4_s2.json",
+      "result_sha256": "f7571281c3affb0ae746ed6084e6666a5f4f9473e83a13c8870bcd8f50f57a21",
+      "predictions": "resnet_revision/results/resnet20/predictions_proposed_q4_s2.npz",
+      "predictions_sha256": "d63616f1d7004254c9b9476bae5688208448e1bc360b71a73742deb1bdd0e36a",
+      "calibration": "resnet_revision/results/resnet20/calibration.json",
+      "calibration_sha256": "f1aeff86a2cc684fe9e3be1c73b8656fe63a95970aa45fea6da1692d24fe321b"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "direct_q5",
+      "original_condition": "direct_q5",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet20/result_direct_q5.json",
+      "result_sha256": "46119fc129fd69e7d123efbd13ac52812084c84f60257b0b09927e5d2bbeec08",
+      "predictions": "resnet_revision/results/resnet20/predictions_direct_q5.npz",
+      "predictions_sha256": "d9cbbceab9b8edf11787e38ab2f4e5bec26ad79d689d3eeb4062a13ed4205f45",
+      "calibration": "resnet_revision/results/resnet20/calibration.json",
+      "calibration_sha256": "f1aeff86a2cc684fe9e3be1c73b8656fe63a95970aa45fea6da1692d24fe321b"
+    },
+    {
+      "model": "resnet20",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "direct_q6",
+      "original_condition": "direct_q6",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet20/result_direct_q6.json",
+      "result_sha256": "3c4030deb46e94976a688f668ec1812641045a3ce674abaa3675820a469a49ad",
+      "predictions": "resnet_revision/results/resnet20/predictions_direct_q6.npz",
+      "predictions_sha256": "ac3080f9f0cceb6178afbb15250e6eba9bcc6d4aa654a8fe31c6ec7458c0cb4b",
+      "calibration": "resnet_revision/results/resnet20/calibration.json",
+      "calibration_sha256": "f1aeff86a2cc684fe9e3be1c73b8656fe63a95970aa45fea6da1692d24fe321b"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "direct_q4",
+      "original_condition": "phase6_directq4",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet56/result_phase6_directq4.json",
+      "result_sha256": "bcbffe195b604b59ff99446898676f21243abfb167bcf2d349ddcec50c12e5cf",
+      "predictions": "inhouse_resnet_revision/results/resnet56/predictions_phase6_directq4.npz",
+      "predictions_sha256": "e190c9955fe4b85d2751cd7d3fe0639cb62cf25f23bb06c39c556f059a185d4d",
+      "calibration": "inhouse_resnet_revision/results/resnet56/calibration_phase6.json",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "proposed_q4_s2",
+      "original_condition": "phase6_twoq4",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet56/result_phase6_twoq4.json",
+      "result_sha256": "87a88b4b1ac3026811647bb841ca6964866049681fbc098badb4402d22606a23",
+      "predictions": "inhouse_resnet_revision/results/resnet56/predictions_phase6_twoq4.npz",
+      "predictions_sha256": "8742a42539a8c7d9fe5f896d324868ca5332845d59a77ffec0f173f112e8499c",
+      "calibration": "inhouse_resnet_revision/results/resnet56/calibration_phase6.json",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "direct_q5",
+      "original_condition": "phase6_directq5",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet56/result_phase6_directq5.json",
+      "result_sha256": "1b4cd79252e2c4364ca92decb86fce85ad1263b8b0fa48f65916e0d6c8f20eab",
+      "predictions": "inhouse_resnet_revision/results/resnet56/predictions_phase6_directq5.npz",
+      "predictions_sha256": "1a2db2004b8db055a8e03a200c8a6014f70d7431ad939b09e9849e1387efdb6e",
+      "calibration": "inhouse_resnet_revision/results/resnet56/calibration_phase6.json",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "inhouse",
+      "environment": "clean",
+      "condition": "direct_q6",
+      "original_condition": "phase6_directq6",
+      "test_n": 10000,
+      "result": "inhouse_resnet_revision/results/resnet56/result_phase6_directq6.json",
+      "result_sha256": "79524ac53941152b690ca8da381b44471d10578bfa6314c135b7bc80af693518",
+      "predictions": "inhouse_resnet_revision/results/resnet56/predictions_phase6_directq6.npz",
+      "predictions_sha256": "dffafb622a894d672cc1154bf8529c5c6c361283ce1113a880d7544fe5e99737",
+      "calibration": "inhouse_resnet_revision/results/resnet56/calibration_phase6.json",
+      "calibration_sha256": "e08c3475deeeaf270db259c7a3d6616e7b85d44bd0bf259bf63dc8fa15a99f5e"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "direct_q4",
+      "original_condition": "direct_q4",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet56/result_direct_q4.json",
+      "result_sha256": "5fa3664d3d34fe79a251bc25e8f7803e9674896eb62fd6c5dc276aea00d068be",
+      "predictions": "resnet_revision/results/resnet56/predictions_direct_q4.npz",
+      "predictions_sha256": "7238a24f4c31356ef9b22c49d7d2f04787f48beedf525c07f4470fd44cfd3033",
+      "calibration": "resnet_revision/results/resnet56/calibration.json",
+      "calibration_sha256": "c15716097d0724b6dcd2e283b9012dede421164d799902614e6eccacd1df12a5"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "proposed_q4_s2",
+      "original_condition": "proposed_q4_s2",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet56/result_proposed_q4_s2.json",
+      "result_sha256": "baec1be9a274d4f210c1d0f6b4346fe520f7dfeeeb8ebcb4e028ea0f65c729f3",
+      "predictions": "resnet_revision/results/resnet56/predictions_proposed_q4_s2.npz",
+      "predictions_sha256": "66648d20ad71d2935707ece0ec6943aada778d91940793f46bd7694ef0bf6317",
+      "calibration": "resnet_revision/results/resnet56/calibration.json",
+      "calibration_sha256": "c15716097d0724b6dcd2e283b9012dede421164d799902614e6eccacd1df12a5"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "direct_q5",
+      "original_condition": "direct_q5",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet56/result_direct_q5.json",
+      "result_sha256": "d45c1e66ae0627039c73448943a8bdc28d8184fe2d2fc0bd737c8798ed434ba4",
+      "predictions": "resnet_revision/results/resnet56/predictions_direct_q5.npz",
+      "predictions_sha256": "b389f81393377a3c590ab28c88286c0b9bbeecff4e58c15735a2499307259d0c",
+      "calibration": "resnet_revision/results/resnet56/calibration.json",
+      "calibration_sha256": "c15716097d0724b6dcd2e283b9012dede421164d799902614e6eccacd1df12a5"
+    },
+    {
+      "model": "resnet56",
+      "simulator": "torchonn_compatible",
+      "environment": "clean",
+      "condition": "direct_q6",
+      "original_condition": "direct_q6",
+      "test_n": 10000,
+      "result": "resnet_revision/results/resnet56/result_direct_q6.json",
+      "result_sha256": "b435c58d53e6f242ac13efc07659866d0021bd34677d001dc74047854ca4a39d",
+      "predictions": "resnet_revision/results/resnet56/predictions_direct_q6.npz",
+      "predictions_sha256": "cd3d6046ecac39b20e6b2a1adeec3c25d45a6b54b1532be2201176b0d8e5331d",
+      "calibration": "resnet_revision/results/resnet56/calibration.json",
+      "calibration_sha256": "c15716097d0724b6dcd2e283b9012dede421164d799902614e6eccacd1df12a5"
+    }
+  ],
+  "shared_sampler_sha256": "ce9b814d4916c50aff821e77bb51b34c0f476213eccb639175ed0eade9e4b994"
+}

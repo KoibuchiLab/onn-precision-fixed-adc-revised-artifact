@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "hardening_review_passed_before_full_results",
+  "reviewed_utc": "2026-11-29T09:39:03.467643+00:00",
+  "analyzer_sha256": "f8c84d2f35a8b30b2cda28ee951d1fe1f876cf15e13999c12f66d26596ac4495",
+  "scope": "Independent review of the original aggregation logic followed by reviewer-authored audit hardening. This is not an independent verification of full inference outcomes.",
+  "coverage_review": {
+    "declared_new_mit_ntt": 96,
+    "declared_new_clean": 16,
+    "reused_clean": 16,
+    "total": 128,
+    "resnet_summary_rows": 64,
+    "legacy_clean_mit_summary_rows": 160,
+    "combined_summary_rows": 224,
+    "resnet_paired_rows": 48,
+    "legacy_clean_mit_paired_rows": 120,
+    "combined_paired_rows": 168,
+    "legacy_csv_headers_match_generated_headers": true
+  },
+  "hardening": [
+    "Gain dimensions and operator coverage are derived from archived phase manifests, never from the gain archive under audit. Native cache array geometry and every cache file hash are verified.",
+    "Current phase manifest/checkpoint/model identities are checked against the original configurations; new native configurations must identify that exact phase6 manifest and tile geometry.",
+    "Each configuration identifies the official CIFAR test bytes and the labels from pinned archived full-test predictions; native normalized inputs must remain identical across runs.",
+    "Every new result is bound to its intended simulator/environment/seed/condition and phase6 or qw6 path, as well as the already required configuration/prediction/ADC hashes.",
+    "Reconstructed gains are checked against actual model dimensions and the stored canonical sampler identity, source-pool identity, selected indices and selected-value hashes.",
+    "The numeric n=1 SD=0 CSV convention is explicitly a placeholder; downstream tables and figures must show a point estimate without SD/error bars."
+  ],
+  "validation_performed": [
+    "Python bytecode compilation succeeded.",
+    "Input-only checkpoint/model/manifest/cache gates passed: ResNet20 has22 operators/284 tiles, ResNet56 has58 operators/884 tiles.",
+    "All11 previously frozen engine/shared-protocol source hashes remain unchanged.",
+    "Condition-to-output-mode translations and the n=1 numeric placeholder convention were checked."
+  ],
+  "full_inference_results_analyzed": false,
+  "full_condition_completion_claimed": false,
+  "engine_or_protocol_modified": false,
+  "remaining_gate": "Run the analyzer only after all112 new conditions complete; then independently review its predictions and final summaries."
+}

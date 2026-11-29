@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/XanaduAI/strawberryfields",
+  "commit": "162125d8ad5fd5488322a30c520253189596adf5",
+  "retrieved_utc": "2026-11-29",
+  "files": {
+    "strawberryfields_decompositions_reference.py": {
+      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/strawberryfields/decompositions.py",
+      "sha256": "afa89d2b3350229ba51b74c42de6b7731b83af1da2f2c3a8d332c0bd4ce4a1ae",
+      "bytes": 56766
+    },
+    "STRAWBERRYFIELDS_LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/XanaduAI/strawberryfields/162125d8ad5fd5488322a30c520253189596adf5/LICENSE",
+      "sha256": "a43f34f6b21a358aca8db22e004aea3c1c6b8f73f9abbe69908ac21cd0104b6c",
+      "bytes": 11748
+    }
+  },
+  "purpose": "Primary-source Clements MZ decomposition reference; adapted sparse two-mode implementation and native output-phase gauge in native_clements.py"
+}

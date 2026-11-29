@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "exact_kernel_validation": {
+    "status": "passed",
+    "cases": [
+      {
+        "tile_size": 4,
+        "q": 3,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 4,
+        "q": 3,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 336,
+        "clipped_components": 94
+      },
+      {
+        "tile_size": 4,
+        "q": 4,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 4,
+        "q": 4,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 336,
+        "clipped_components": 94
+      },
+      {
+        "tile_size": 4,
+        "q": 6,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 4,
+        "q": 6,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 336,
+        "clipped_components": 94
+      },
+      {
+        "tile_size": 32,
+        "q": 3,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 32,
+        "q": 3,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 2688,
+        "clipped_components": 788
+      },
+      {
+        "tile_size": 32,
+        "q": 4,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 32,
+        "q": 4,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 2688,
+        "clipped_components": 788
+      },
+      {
+        "tile_size": 32,
+        "q": 6,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 32,
+        "q": 6,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 2688,
+        "clipped_components": 788
+      }
+    ],
+    "adc_before_gain_counterexample_verified": true,
+    "same_physical_gain_on_IQ_verified": true
+  },
+  "synthetic_outputs_bit_identical": true,
+  "rows": [
+    {
+      "model": "resnet20",
+      "kernel": "generic",
+      "threads": 4,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 0.43936262799979886
+    },
+    {
+      "model": "resnet20",
+      "kernel": "march_native",
+      "threads": 4,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 0.3017376930001774
+    },
+    {
+      "model": "resnet56",
+      "kernel": "generic",
+      "threads": 4,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 1.1793446980000226
+    },
+    {
+      "model": "resnet56",
+      "kernel": "march_native",
+      "threads": 4,
+      "batch_size": 8,
+      "images": 8,
+      "passes": 2,
+      "seconds": 1.0676729170008912
+    }
+  ],
+  "scope": "CPU compiler-target runtime probe only; no accuracy outcome selection"
+}

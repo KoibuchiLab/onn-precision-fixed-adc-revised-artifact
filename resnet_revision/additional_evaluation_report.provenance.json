@@ -1,0 +1,11 @@
+{
+  "report": "additional_evaluation_report.pdf",
+  "report_sha256": "f80a94566713798ac6184bef2e6d10a571cf4cac23186ef231a3c058c0ec6e57",
+  "generator_sha256": "fceb640a5eff6f23bfd0b2f2a63a83d954de6993f4b45d17b35b7c8ee72a7bd5",
+  "analysis_manifest_sha256": "a589b901bb342e40cc3a5b58363d6a307fac7cea7027cbe3b3f4c367fa3cb6df",
+  "paired_statistics_sha256": "e971215bc0c819a7949579512da7069b593ec324bdab55c15fb48b97e60ecd09",
+  "figure_sha256": "02ef5df3bdbb8246a5f4f3ad85b00ad895be878814945e4bfaae8cbc8c552507",
+  "required_records": 12,
+  "scope": "six completed conditions per architecture; full test; one checkpoint each",
+  "visual_qa_required": true
+}

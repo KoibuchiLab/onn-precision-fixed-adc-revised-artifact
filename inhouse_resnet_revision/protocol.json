@@ -1,0 +1,118 @@
+{
+  "protocol_version": "1.0",
+  "date_japan": "2026-11-29",
+  "status": "Predeclared before the phase-control accuracy evaluation; scientific outcomes are not assumed.",
+  "study_name": "CIFAR-10 ResNet evaluation with an in-house MZI-primitive SVD tile extension",
+  "primary_question": "Within one fixed six-bit phase-compiled optical configuration, does a second four-bit input residual pass improve full-test CIFAR-10 accuracy with training-calibrated fixed-range per-tile complex ADCs?",
+  "models": [
+    {"name": "resnet20", "checkpoint": "assets/cifar10_resnet20-4118986f.pt", "checkpoint_sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8", "convolution_operators": 21, "fully_connected_operators": 1, "parameters": 272474},
+    {"name": "resnet56", "checkpoint": "assets/cifar10_resnet56-187c023a.pt", "checkpoint_sha256": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b", "convolution_operators": 57, "fully_connected_operators": 1, "parameters": 855770}
+  ],
+  "data": {
+    "dataset": "Official CIFAR-10 Python archive",
+    "test_images": 10000,
+    "test_selection": "Complete official test set in dataset order, identical across all conditions",
+    "calibration_images": 2048,
+    "calibration_selection": "First 2048 official training images in dataset order",
+    "preprocessing": {"uint8_divisor": 255, "mean": [0.4914, 0.4822, 0.4465], "std": [0.2023, 0.1994, 0.2010], "augmentation": false},
+    "additional_training": false,
+    "quantization_aware_finetuning": false,
+    "test_time_parameter_selection": false
+  },
+  "native_reference": {
+    "path": "reference-artifact/code/inhouse/onn.c",
+    "sha256": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+    "transfer_column_vector": "T(theta,phi) = i exp(i theta/2) [[exp(i phi) sin(theta/2), exp(i phi) cos(theta/2)], [cos(theta/2), -sin(theta/2)]]",
+    "topology": "32-mode rectangular adjacent-pair mesh: 32 alternating even and odd stages; even pairs (0,1),(2,3),..., odd pairs (1,2),(3,4),...; full mesh has 496 active two-mode MZIs",
+    "quantizer": "B_p=2^(p-1)-1; Q_p(x;A)=A clip(round_to_nearest_even(B_p*x/A),-B_p,B_p)/B_p",
+    "phase_scale": "One A=max absolute active theta/phi parameter over each individual mesh; phases quantized before transfer evaluation",
+    "zero_scale": "Native scalar quantizer returns zero when A<1e-12; no division by zero",
+    "orientation": "The native C implementation acts on column vectors. The training script's MziMesh.matrix returns its transpose for row-vector multiplication, not its Hermitian adjoint.",
+    "original_architecture_scope": "Original trained three-layer complex partial-unitary ONN with paired real-to-complex inputs, AIST nonlinearities and power readout; this architecture is not claimed to be unchanged by the ResNet extension."
+  },
+  "optical_mapping": {
+    "tile_shape": [32, 32],
+    "tile_partition": "Partition each flattened Conv/FC matrix along output and input dimensions into contiguous 32x32 tiles, padding incomplete tiles with zeros",
+    "decomposition": "For each padded tile W, compute W=g U diag(s/g) V_dagger, where g=max(s) is fixed from the unquantized tile",
+    "zero_tile": "An all-zero tile remains exactly zero; use a safe normalization convention (g=1, all attenuation values zero) and retain its declared output/counting policy",
+    "unitary_compilation": "Compile U and V_dagger as their actual unitary targets into native two-mode MZI transfers plus the required added diagonal input phase screens",
+    "phase_gauge": "Choose and record one deterministic compiler/gauge convention before quantization. Reuse the same ideal compiled parameters for all phase precisions; no test-accuracy-based gauge or decomposition selection.",
+    "phase_bits": [6, 12],
+    "added_input_phase_screens": "Quantize each added diagonal input phase vector with the same native signed scalar rule and its own maximum-absolute-value scale; use the same phase bit width as its mesh",
+    "singular_value_precision": "Ideal fixed analog diagonal attenuation diag(s/g), explicitly unquantized; no invented amplitude-device quantization/noise model",
+    "gain_precision": "Fixed high-precision digital gain g applied after ADC conversion; arbitrary per-tile gain multiplication is an added overhead, not assumed free",
+    "input_encoding": "One real activation per complex input mode with zero imaginary component; no pairwise packing of two real features into one complex mode",
+    "intermediate_conversion": "No DAC/ADC conversion between V_dagger, diagonal attenuation and U; they form one complex optical tile cascade",
+    "stationarity": "Each logical tile's quantized mesh phases, input screens, diagonal attenuation and gain are unchanged across residual passes. A time-multiplexed implementation requires tile-major residual execution or retained tile configurations; reprogramming between different tiles/layers is not claimed absent.",
+    "cached_transfer": "Caching the complex transfer reconstructed from native phase-quantized MZI gates is permitted for deterministic static inference, after comparison with explicit native gate propagation. No entrywise quantization of the effective weight matrix substitutes for phase quantization."
+  },
+  "input_residuals": {
+    "block": "Full unfolded convolution patch or full FC input vector, shared across its column tiles",
+    "scale": "alpha_i=2^ceil(log2(max abs residual_i)); alpha=1 for an all-zero/tiny vector using the declared threshold",
+    "mantissa": "Signed symmetric q_x-bit mantissa on [-1,1] with 2^q_x-1 levels",
+    "update": "r_(i+1)=r_i-alpha_i*m_i; generate residuals digitally without modifying the original activation",
+    "per_tile_input": "Slice the same normalized mantissa into tile input groups, then zero-pad the final group; never recompute a different BFP scale for each tile",
+    "passes": {"direct": 1, "proposed": 2}
+  },
+  "adc_and_reconstruction": {
+    "complex_adc": "Quantize real and imaginary components independently with one common frozen A_layer",
+    "observed_outputs": "All 32 output ports of every tile, including padded/unretained ports and both quadratures, are included in calibration and ADC accounting",
+    "conversion_location": "Each tile and each residual pass is digitized independently before multiplication by g or alpha and before summation across tiles/passes",
+    "reconstruction": "Accumulate alpha_i*g_tile*Q_qy(complex tile output;A_layer) in complex digital arithmetic across column tiles and residual passes, discard padded output coordinates, then take the real part for the digital ResNet path and add bias once",
+    "digital_operations": "BatchNorm.eval, ReLU, residual additions, pooling and bias use FP32, following the pretrained ResNet computation",
+    "bits": "q_y=q_x for all finite-interface conditions",
+    "adc_component_count_per_layer": "N_images * N_output_positions * ceil(N_out/32) * ceil(N_in/32) * residual_passes * 32 * 2",
+    "physical_scope": "Complex amplitude/IQ ADC model inherited from the numerical simulator; coherent receiver architecture, local oscillator, detector noise and conversion costs are not device-validated"
+  },
+  "calibration": {
+    "phase_configurations": "Calibrate phase6 and phase12 separately from the same 2048 training images, because they are different fixed optical configurations",
+    "input_bits": 6,
+    "residual_passes": 2,
+    "adc_during_observation": "Bypassed, matching the original observer behavior",
+    "observed_values": "Absolute values of both real and imaginary normalized pre-ADC tile output components, before g or alpha restoration, over all tiles, passes, positions and all32ports",
+    "percentile": 99.9,
+    "order_statistic": "Exact linearly interpolated percentile over the complete declared observation set; do not inherit the original 2000000-value truncation cap",
+    "freeze_scope": "One A per network layer and phase configuration, shared by all tiles and all tested interface bit widths/pass counts within that phase configuration",
+    "cross_phase_interpretation": "q4 two-pass versus one-pass comparisons are paired within one phase configuration. Comparisons of finite-interface phase6 versus phase12 also change their separately calibrated ranges; phase-only controls isolate the static mapping floor."
+  },
+  "primary_conditions": [
+    {"id": "fp32", "phase_bits": null, "input_bits": null, "adc_bits": null, "passes": 1, "purpose": "Original pretrained digital reference"},
+    {"id": "compiled_ideal", "phase_bits": null, "input_bits": null, "adc_bits": null, "passes": 1, "purpose": "Ideal compiled SVD/MZI reconstruction, with ideal interfaces"},
+    {"id": "phase6_only", "phase_bits": 6, "input_bits": null, "adc_bits": null, "passes": 1, "purpose": "Static phase-quantization error floor, ideal interfaces"},
+    {"id": "phase6_directq4", "phase_bits": 6, "input_bits": 4, "adc_bits": 4, "passes": 1, "purpose": "Primary same-bit direct baseline"},
+    {"id": "phase6_twoq4", "phase_bits": 6, "input_bits": 4, "adc_bits": 4, "passes": 2, "purpose": "Primary input residual recovery"},
+    {"id": "phase6_directq5", "phase_bits": 6, "input_bits": 5, "adc_bits": 5, "passes": 1, "purpose": "Higher interface precision comparator"},
+    {"id": "phase6_directq6", "phase_bits": 6, "input_bits": 6, "adc_bits": 6, "passes": 1, "purpose": "Higher interface precision comparator"}
+  ],
+  "predeclared_diagnostic_conditions": [
+    {"id": "phase12_only", "phase_bits": 12, "input_bits": null, "adc_bits": null, "passes": 1, "purpose": "Higher phase precision static mapping diagnostic"},
+    {"id": "phase12_directq4", "phase_bits": 12, "input_bits": 4, "adc_bits": 4, "passes": 1, "purpose": "Direct baseline at the diagnostic phase configuration"},
+    {"id": "phase12_twoq4", "phase_bits": 12, "input_bits": 4, "adc_bits": 4, "passes": 2, "purpose": "Within-phase12 same-bit input recovery diagnostic"}
+  ],
+  "scientific_gates": [
+    "Compare the Python/native compiled two-mode transfer and full mesh against the exact original C primitive on independent vectors, including orientation and phase quantization",
+    "Verify unitarity of ideal and phase-quantized meshes and the bound ||W_tile||_2<=g from ideal attenuation",
+    "Verify ideal reconstruction for every SVD tile and retain absolute/relative residuals; reconstruction target tolerance must be fixed from numerical precision, not accuracy results",
+    "Require compiled_ideal end-to-end predictions to reproduce the original FP32 reference within a documented floating-point tolerance; investigate any mismatch before interpreting quantized comparisons",
+    "Verify ADC-before-gain-and-summation, both-quadrature/padded-port counting, bias once, BFP block scope and batch independence using independent small examples",
+    "Record phase6/phase12 real-part mapping error and imaginary leakage separately from input/ADC error; retain poor or negative recovery outcomes"
+  ],
+  "statistics": {
+    "pairing": "Identical ordered test indices and labels within every comparison",
+    "primary_comparison": ["phase6_twoq4", "phase6_directq4"],
+    "diagnostic_comparison": ["phase12_twoq4", "phase12_directq4"],
+    "paired_bootstrap": {"draws": 20000, "seed": 20261129, "method": "Multinomial resampling of the four joint correctness categories; percentile95 interval"},
+    "significance_test": "Exact two-sided McNemar test from discordant correctness counts",
+    "uncertainty_scope": "Test-image sampling conditional on one pretrained checkpoint, compiler/gauge and frozen calibration; not training-seed variability",
+    "reported_outcomes": "All predeclared completed conditions, including zero/negative effects, with incomplete conditions explicitly marked if execution is interrupted"
+  },
+  "claims_and_limits": {
+    "supported_label": "In-house MZI-primitive, phase-quantized SVD-tile extension for end-to-end CIFAR-10 ResNet inference",
+    "not_original_network": "Retains native MZI transfer and phase quantization semantics but extends topology with SVD cascades, input phase screens, padding/tiling, ideal attenuation and digital ResNet nonlinearities",
+    "not_full_weight_6bit": "Six phase bits do not imply six-bit precision for singular-value attenuation, digital gain or the final effective weight entries",
+    "not_same_as_materialized_w6": "The previous materialized entrywise six-bit ResNet result is a different error model; its accuracy must not be treated as the same physical weight precision",
+    "not_measured_hardware": "No fabricated-device validation, receiver-noise calibration, thermal drift, propagation loss, finite analog bandwidth, laser power, latency or total-energy advantage is established",
+    "untested_workloads": ["ImageNet-scale inputs", "BERT", "other Transformer architectures"],
+    "timing": "Host simulation time may be recorded only as software runtime, never as photonic hardware latency"
+  }
+}

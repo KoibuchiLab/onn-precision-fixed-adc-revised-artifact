@@ -1,0 +1,15 @@
+{
+  "path_base": "this noise_sources directory",
+  "models": {
+    "stanford": {
+      "path": "stanford/residual_complex_fraction.npy",
+      "sha256": "5e19cc236540ffc4c3d4152265510ac3d66d77e5b5a16c835d1ab3aae4504c5e",
+      "source_metadata": "stanford/empirical_noise_metadata.json"
+    },
+    "mit_ntt": {
+      "path": "mit_ntt/diagonal_amplitude_retention.npy",
+      "sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+      "source_metadata": "mit_ntt/empirical_noise_metadata.json"
+    }
+  }
+}

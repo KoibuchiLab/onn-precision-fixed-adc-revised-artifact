@@ -1,0 +1,7 @@
+{
+  "elapsed_seconds": 30.400974485000006,
+  "max_rss_kib": 630052,
+  "user_seconds": 37.292496,
+  "system_seconds": 19.071162,
+  "scope": "unit + archived64-image prefix checks; not full-test inference"
+}

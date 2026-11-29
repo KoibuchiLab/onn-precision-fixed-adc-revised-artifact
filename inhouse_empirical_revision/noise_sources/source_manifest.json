@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "package_scope": "empirical sources/extraction only; no target inference",
+  "stanford_source_commit": "6558ca0287fb006777190e5fc6c9a011be9d352a",
+  "mit_ntt_dataset_doi": "10.6084/m9.figshare.27174468.v1",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 8591,
+      "sha256": "10618a8159d521f9086509ccf60d0273801b91e3bc560d914365c427edb074cc"
+    },
+    {
+      "path": "bandy2024_crossref_metadata.json",
+      "bytes": 45402,
+      "sha256": "dd7630002e5a61e82001b0d4defbcf50ebab3d6083ba539f524d4a6ac4c176fc"
+    },
+    {
+      "path": "extract_noise_pools.py",
+      "bytes": 10606,
+      "sha256": "a9e75e812ad720842a8db7cc6df3f44295d50bc404b36ff10de66049d94f8db4"
+    },
+    {
+      "path": "extraction_report.json",
+      "bytes": 4610,
+      "sha256": "f7562d4f0d36a058b3050f357c275d9d9c0203d1fa03713c82de42bfc102fe1c"
+    },
+    {
+      "path": "mit_ntt/ATTRIBUTION.txt",
+      "bytes": 1227,
+      "sha256": "339adc360c5bc1da98595d1ea766b0a100fca23599ae9ea44d05202893e587ce"
+    },
+    {
+      "path": "mit_ntt/Fig2.h5",
+      "bytes": 1449344,
+      "sha256": "f2b65e83b2a6c8f0df7af8322b290eb6ddf142471252ee60e4831b8ba068a7d5"
+    },
+    {
+      "path": "mit_ntt/diagonal_amplitude_retention.npy",
+      "bytes": 120128,
+      "sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0"
+    },
+    {
+      "path": "mit_ntt/empirical_noise_metadata.json",
+      "bytes": 4152,
+      "sha256": "7ffbbe36cad5e39ff33a5dcab761f50c6f90a565b82a9afb946a628a2599e37f"
+    },
+    {
+      "path": "mit_ntt/plot.py",
+      "bytes": 7572,
+      "sha256": "67370b5e237d00f198ed5fa831e4cccab8dc4a2c14a9b98fc90a095f8c51ada4"
+    },
+    {
+      "path": "noise_models.json",
+      "bytes": 1654,
+      "sha256": "7ef5b005674ab82024860952781203a0827385505bdfdd124b1f4da12df96d54"
+    },
+    {
+      "path": "ntt_figshare_metadata.json",
+      "bytes": 5985,
+      "sha256": "e61c2d924b70251d82ed8b5ba5b73a37910d76bd99867111246cff0cb273ad35"
+    },
+    {
+      "path": "pai2023_crossref_metadata.json",
+      "bytes": 26252,
+      "sha256": "75bbdd1dbf911142c9454a221118325480764b3688e940703d86063e81570387"
+    },
+    {
+      "path": "prior_compatibility_verification.json",
+      "bytes": 390,
+      "sha256": "236f70809005e56f00d3dc6d3c9518493042d3acfbf71b6cc0543be8f42ca7ca"
+    },
+    {
+      "path": "refs_noise.bib",
+      "bytes": 2293,
+      "sha256": "d85ccf23f0317cacc12c643c07cf16460a918bdae1fe9c78dfba4815f51e3181"
+    },
+    {
+      "path": "selected_model_inputs.json",
+      "bytes": 530,
+      "sha256": "677656cc0582491f1b175dcd2d2485d461c61cebc4cb4b093554b3c8a68031a0"
+    },
+    {
+      "path": "stanford/LICENSE",
+      "bytes": 1069,
+      "sha256": "7d947e32996d5c1dcaf49542cbd5cea49e43dee059209f0d3625cfe383ac88ea"
+    },
+    {
+      "path": "stanford/empirical_noise_metadata.json",
+      "bytes": 7490,
+      "sha256": "fb156ce21a883904d9926b3a7791c7d572b2d51eb36bc4fcc17a5c154d2184c7"
+    },
+    {
+      "path": "stanford/first_layer_forward_pairs.npz",
+      "bytes": 236176,
+      "sha256": "102895f8e9322d4017e194c54b7fb9befda19911d65a080071a493b4dbcbe932"
+    },
+    {
+      "path": "stanford/moon_experiment_fig3_meas.p",
+      "bytes": 18372568,
+      "sha256": "755e4ba05a81939b53a03d976062edf07ff6183c0af1aab17a7fd0a75a13b079"
+    },
+    {
+      "path": "stanford/residual_complex_by_record.npy",
+      "bytes": 64192,
+      "sha256": "08dc5165a63e5e79a47fe60fbc8773ecb9d47bbed439862d14a0de614315e285"
+    },
+    {
+      "path": "stanford/residual_complex_fraction.npy",
+      "bytes": 64192,
+      "sha256": "5e19cc236540ffc4c3d4152265510ac3d66d77e5b5a16c835d1ab3aae4504c5e"
+    },
+    {
+      "path": "stanford/residual_real_fraction.npy",
+      "bytes": 32160,
+      "sha256": "3a907179304d12edb273b32d212cb9d58fbb6a247d44c7f75cc6ca3f831c0ff9"
+    },
+    {
+      "path": "stanford_commit_metadata.json",
+      "bytes": 10335,
+      "sha256": "c0cc74e2fae2b0abb9bfd94ce46f68c8be8a6edeaefb563e86ab971e80b96c25"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+IN-HOUSE COMPLEX EXTENSION OF THE RECOVERED EMPIRICAL-ERROR STUDY
+
+This protocol extends the exact recovered 2026-11-29 TorchONN study to the
+original five in-house complex ONN workloads. It preserves the separate
+noise-free CIFAR-10 ResNet evidence. No new noisy ResNet or BERT claim is made.
+
+Two source families, not a new Gaussian fabrication model
+--------------------------------------------------------
+The user continuity record identifies Stanford measured complex-output errors
+and MIT/NTT measured normalized intensity retention. The Hamerly Gaussian
+coupler-offset model is a different literature model and is not substituted.
+The two adopted families are evaluated separately, not added together.
+
+Stanford first-layer measurements use the same input as their ideal prediction.
+Later layers use different actual and ideal inputs, and their differences
+contain upstream errors; those records are excluded. The 4,004 complex samples
+retain their measured real/imaginary pairing, bias and normalization. The real
+projection exactly recovers the prior TorchONN pool. The target error is A*e,
+where A is the already frozen ADC half-range. This transfer of normalized
+source input units to target receiver units is an explicit modeling assumption;
+it does not follow uniquely from device physics and is not fitted to accuracy.
+
+The source records span changing weights and inputs. Resampling them as
+independent pass-local errors is a sensitivity scenario, not identification of
+temporal noise for one fixed device. Within each complex sample I/Q dependence
+is retained; source correlations across ports, records, inputs and programmed
+states are not preserved. The Stanford source normalization removes absolute
+insertion loss and common amplitude scale.
+
+MIT/NTT uses corrected, normalized basis-response powers, not complex transfer
+matrices. sqrt(P_jj), rather than P_jj, is the amplitude-retention coefficient.
+Its source column normalization removes absolute loss. A positive diagonal gain
+proxy omits off-diagonal leakage and unobserved phase. One output gain is fixed
+for all inputs and passes of a checkpoint/realization; there is no invented
+phase, sign, dynamic variation, or extra multiplication by A.
+
+Pairing and calibration
+-----------------------
+Training seeds and perturbation seeds are separate. Native model seeds are 0
+for each legacy task and 0/1/2 for HAR/ISOLET; perturbation seeds are 0/1/2.
+Use a fixed hash-derived generator per layer/pass, generate all three pass
+banks in advance, then slice by absolute test-image index. Neither q nor sx
+changes the key. A new pass must not shift later layers' random draws.
+
+Reuse the original published in-house ADC range files. Do not recalibrate from
+noisy test outputs or silently replace the original capped/racy observer with
+a different calibration algorithm. Record accurate new ADC statistics using
+the formula 2*N*mesh_ports*sx. The original legacy first layer has 392 output
+ports even though only 32 are retained after activation; all ports remain in
+the declared conversion/error accounting. Current native ResNet calibration
+uses its own already audited exact observer and is unrelated to this legacy
+range-provenance caveat.
+
+Neither output-error family changes compiled/programmed phases. Therefore
+fresh TorchONN mesh compilation is not needed to reuse its effective-matrix
+results. The native extension uses actual original phases, complex AIST
+activations and power readout, rather than adapting the ResNet SVD cascade.
+
+Scheduled zero/tiny residual passes remain scheduled
+--------------------------------------------------
+The inherited alpha=1 fallback and fixed sx are preserved. A Stanford error
+sample is still injected when the scheduled mantissa is zero. Skipping those
+passes would alter the prior protocol. The geometric scale/noise-growth bound
+cannot be applied unconditionally when this fallback resets alpha; statements
+about a less-than 2.1% noise-variance increase require their stated scale and
+zero-pass guard assumptions. Biased empirical errors also cannot be treated
+as an independent zero-mean noise model without qualification.
+
+Prior results can be reused
+--------------------------
+audit_prior_torchonn.py independently checks all 504 stored condition/prediction
+pairs, input-array provenance, checkpoints, original ranges, source pools,
+validated code hashes, 120 summaries and 90 paired-gain summaries. It performs
+no inference and never edits the recovered bundle. The known 8 HAR/ISOLET clean
+differences of 1–2 examples remain documented. The new native clean controls
+must receive their own compatibility audit; no match is assumed in advance.
+
+Reporting and computational scope
+--------------------------------
+Nine native checkpoints times 8 modes times (1 clean + 2 families * 3 realizations) means
+504 new evaluations. The prior 504 real TorchONN evaluations are reused. Native
+work totals 2,437,008 example-condition evaluations and 2,935,634,688 scalar ADC
+components under the full-port policy. These are computational counts, not
+hardware energy or latency. Wall time depends on cache/BLAS and native kernels.
+
+Figures 2/3 and Table II should present clean, Stanford and MIT/NTT rows/panels
+for each simulation path, retain negative gains, and distinguish the real
+Stanford projection from joint complex injection. Displayed SDs describe the
+evaluated checkpoint/perturbation combinations; they are neither confidence
+intervals nor nine independent training runs. The native complex scenario
+does not assert identical perturbation strength to the real projection.
+
+Sources
+-------
+Pai et al., Science 380, 398–404 (2023), https://doi.org/10.1126/science.ade8450
+https://github.com/solgaardlab/photonicbackprop
+Pinned commit 6558ca0287fb006777190e5fc6c9a011be9d352a.
+Bandyopadhyay et al., Nature Photonics 18, 1335–1343 (2024),
+https://doi.org/10.1038/s41566-024-01567-z
+https://doi.org/10.6084/m9.figshare.27174468.v1
+Exact raw/pool hashes and transfer definitions are in protocol.json and the
+noise_sources extraction manifest. This is a measurement-informed sensitivity
+evaluation, not a fabricated-device experiment or calibrated reproduction of
+either source processor.

@@ -1,0 +1,37 @@
+{
+  "date_japan": "2026-11-29",
+  "runtime": "CPU, PyTorch 2.15.0+cpu, Python 3.12.14",
+  "threads_per_process": 4,
+  "models": [
+    "resnet20",
+    "resnet56"
+  ],
+  "invocations": [
+    {
+      "phase": "baseline",
+      "conditions": [
+        "fp32",
+        "weight6_only"
+      ],
+      "batch_size": 64,
+      "test_n": 10000,
+      "calibration": "not required for these two conditions"
+    },
+    {
+      "phase": "fixed_adc_and_diagnostics",
+      "resume": true,
+      "batch_size": 16,
+      "calibration_n": 2048,
+      "test_n": 10000,
+      "conditions": [
+        "direct_q4",
+        "proposed_q4_s2",
+        "direct_q5",
+        "direct_q6"
+      ],
+      "stop": "Intentional interruption after successful q6 completion; no optional condition reported"
+    }
+  ],
+  "metadata_note": "Each model configuration.json records its initial baseline invocation (batch size64) and the predefined condition list. This manifest records the actual resumed batch size16 and selected conditions. Core arithmetic and checkpoint hashes were unchanged between invocations. Batch invariance was checked independently.",
+  "timing_scope": "Host CPU simulation wall time only. Two model processes may run concurrently; these times are not photonic hardware performance measurements."
+}

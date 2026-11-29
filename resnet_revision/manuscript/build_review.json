@@ -1,0 +1,25 @@
+{
+  "original_source_sha256": "bd46fdf89a03ab09de824847190027d7e6a882f9301c402f924351dadf39f022",
+  "revised_source_sha256": "390dca73f3e8c9b0759bd028e8f32432f6bce588b84d6e5a407b888f1da42685",
+  "compiled_pdf_sha256": "f7c642f3bd367700065ee3466f6ec219db64541d4a387c17be6ff509a12c543d",
+  "pages": 14,
+  "new_evidence": "Six completed conditions for each of CIFAR-10 ResNet-20 and ResNet-56, with all 10,000 test images in each condition.",
+  "new_section": "IV.D, Extension to Deeper Residual Networks on CIFAR-10",
+  "new_table": "III",
+  "new_figure": "4",
+  "new_result_pages": [
+    9,
+    10
+  ],
+  "visual_review": "All four report pages and manuscript pages containing the added section/table/figure were rendered and inspected. No content clipping or overfull boxes in the added content.",
+  "existing_citation_placeholders": [
+    "ADD_thermo_optic",
+    "ADD_highspeed_bits"
+  ],
+  "other_inherited_build_warnings": [
+    "revtex4-1 default journal cha",
+    "revtex4-1 float-package repair warning",
+    "float is stuck warning at original system.png figure, which is rendered in the final PDF"
+  ],
+  "source_policy": "Separate revised copy; the specified Dropbox source has not been overwritten."
+}

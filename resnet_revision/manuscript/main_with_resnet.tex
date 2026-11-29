@@ -1,0 +1,1503 @@
+% onn.c https://www.arc.ics.keio.ac.jp/~matutani/tmp/ONN-20251221.zip
+%\documentclass[aip,graphicx]{revtex4-1}
+\documentclass[%
+ aip,
+% jmp,
+% bmf,
+% sd,
+% rsi,
+ amsmath,amssymb,
+%preprint,%
+ reprint,%
+ longbibliography,
+%author-year,%
+%author-numerical,%
+% Conference Proceedings
+]{revtex4-1}
+
+%\draft
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{subfigure}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+
+\usepackage{xspace}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{float}      % required for the [H] float specifier used below
+%\usepackage{umoline}
+\usepackage{comment}
+
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+
+% kasen
+\usepackage[normalem]{ulem}
+%\usepackage[normalem]{ulem}
+%\renewcommand{\reviewstrike}[1]{\sout{#1}}
+
+% tpds sakujo taiou textbf wo mukou
+%\renewcommand{\textbf}[1]{#1}
+%\renewcommand{\sout}[1]{} % sout de kakomaretahanni wo sakujo
+
+
+
+
+
+
+%%% kossori
+%\renewcommand{\baselinestretch}{1.02}
+%\addtolength{\textwidth}{-2.1mm}
+%\addtolength{\oddsidemargin}{1.0mm}
+%\addtolength{\evensidemargin}{1.0mm}
+%\addtolength{\textheight}{-4mm}
+%\addtolength{\topmargin}{2.0mm}
+
+
+\begin{document}
+
+\title{Fixed-Range Precision Recovery via Weight-Stationary Input Decomposition
+in MZI-Based Optical Neural Networks}
+%\title{Weight-Stationary Input Decomposition for Precision Recovery in MZI-Based Optical Neural Networks}
+
+
+\author{Michihiro Koibuchi}
+\altaffiliation[Also at ]{SOKENDAI.}
+ \email{koibuchi@nii.ac.jp}
+\affiliation{National Institute of Informatics (NII), 2-1-2, Hitotsubashi, Chiyoda-ku, Tokyo, JAPAN 101-8430}
+\author{Shoichi Hirasawa}%
+\email{hirasawa@nii.ac.jp}
+\affiliation{National Institute of Informatics (NII), 2-1-2, Hitotsubashi, Chiyoda-ku, Tokyo, JAPAN 101-8430}
+\author{Hiroki Matsutani}
+\email{matutani@arc.ics.keio.ac.jp}
+\affiliation{Keio University, 3-14-1, Hiyoshi, Kohoku-ku, Yokohama, Kanagawa, JAPAN 223-8522} 
+\author{Guangwei Cong}
+\email{gw-cong@aist.go.jp}
+\affiliation{National Institute of Advanced Industrial Science and Technology (AIST), Tsukuba Central 2, 1-1-1 Umezono, Tsukuba, Ibaraki, JAPAN 305-8568}
+
+
+% Collaboration name, if desired (requires use of superscriptaddress option in \ documentclass).
+% \noaffiliation is required (may also be used with the \author command).
+%\collaboration{}
+%\noaffiliation
+
+\date{\today}
+
+
+%\author{
+%\IEEEauthorblockN{Michihiro Koibuchi, Shoichi Hirasawa}
+%\IEEEauthorblockA{
+%\textit{National Institute of Informatics} \\
+%\{koibuchi, hirasawa\}@nii.ac.jp
+%}
+%\IEEEauthorblockN{Hiroki Matsutani}
+%\IEEEauthorblockA{
+%\textit{Keio University} \\
+%matutani@arc.ics.keio.ac.jp
+%}
+%\IEEEauthorblockN{Guangwei Cong}
+%\IEEEauthorblockA{
+%\textit{National Institute of Advanced Industrial Science and Technology} \\
+%gw-cong@aist.go.jp
+%}
+%}
+
+\begin{abstract}
+Optical neural networks (ONNs) are attractive for low-power and low-latency
+inference, but low-resolution electronic--photonic interfaces can reduce
+classification accuracy.  
+This paper targets resolution-constrained interfaces and presents a
+Mach--Zehnder interferometer
+(MZI)-aware precision-recovery method that keeps the calibrated optical weight
+matrix fixed and decomposes only the input or activation vector.  For each
+residual pass, the electronic processor (xPU) forms a block-floating-point representation.
+The normalized low-bit mantissa is processed by the same fixed optical linear
+operator, and the partial output is digitized by a layer-shared fixed-range ADC.  
+Across MNIST, Fashion-MNIST, RadChar-Small, UCI HAR, and ISOLET,
+two-pass four-bit decomposition improves same-bit Direct inference in all ten
+simulator--workload comparisons: by 0.92--2.33 percentage points in TorchONN
+and 1.56--5.30 points in an in-house complex MZI simulator.  
+On CIFAR-10, two-pass four-bit inference improves Direct four-bit accuracy by 9.22 and 6.25 percentage points on ResNet-20 and ResNet-56, respectively.
+An error budget shows that residual decomposition geometrically reduces the input-representation error while leaving the weight precision and per-pass ADC configuration fixed. In the original five-workload evaluation, the two-pass mode recovers part, but not all, of the observed gap to Direct five-bit inference.
+\end{abstract}
+
+\pacs{}
+\maketitle
+
+
+%\begin{IEEEkeywords}
+%Optical neural network, Ozaki scheme, algorithm based fault tolerance (ABFT), sparse Gaussian perturbation
+%\end{IEEEkeywords}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+
+Integrated photonic computing has emerged as a promising direction for
+energy-efficient and low-latency artificial-intelligence inference~\cite{shen2017deep,Nature2025}. 
+In particular, coherent ONNs based on Mach--Zehnder interferometer
+(MZI) meshes can implement programmable linear transformations by
+exploiting optical interference~\cite{reck1994experimental,clements2016optimal}.
+Such MZI-based nanophotonic neural networks have been studied as a
+promising platform for accelerating neural-network inference and
+training~\cite{shen2017deep,hughes2018training,shastri2021photonics},
+offering high-throughput matrix--vector multiplication with potentially
+low energy consumption and high parallelism.
+
+Recent demonstrations of photonic accelerators and photonic tensor cores
+suggest that optical computing is moving from isolated device concepts
+toward integrated computing systems, where photonic linear operations are
+combined with electronic control, memory access, digital preprocessing,
+and nonlinear activation functions~\cite{Lightelligence2025,Cong25}.
+That is, ONN research has expanded from device physics to computer architecture and system-level design, where the key challenge is no longer only how to build photonic hardware, but also how to use it reliably under realistic precision constraints.
+
+Despite this progress, practical ONN inference remains strongly affected
+by finite numerical precision. In an integrated photonic accelerator, the
+effective precision is limited not only by the optical core itself, but
+also by the electronic--photonic interface, including digital-to-analog
+converters, analog-to-digital converters, finite phase-control precision,
+photodetector noise, thermal drift, optical loss, and other device
+nonidealities~\cite{banerjee2023characterizing}. 
+These effects are particularly important for MZI-based
+linear layers, because small errors in an optical matrix--vector product
+can be amplified or reshaped by subsequent nonlinear activations and later
+layers. Consequently, even when a trained neural-network model is accurate
+in floating-point arithmetic, its accuracy can degrade substantially when
+implemented using low-bit photonic computation.
+
+A common strategy for reducing hardware cost is to lower the precision of
+the optical interface and internal numerical representation. Low-bit
+quantization can reduce the requirements on converters and control
+circuits, and can improve the energy efficiency of photonic inference.
+However, aggressive quantization can also cause a significant loss of
+classification accuracy. This tradeoff raises a central question for
+photonic AI accelerators: how can low-precision optical matrix--vector
+multiplication be used while preserving the effective inference accuracy
+required by the application?
+
+In electronic numerical computing, high-precision results can be recovered
+from low-precision arithmetic units by decomposing operands into multiple
+low-precision components and accumulating the resulting partial products.
+The Ozaki scheme is a representative example of this approach and has
+been used to express high-precision matrix multiplication as a sum of
+low-precision matrix multiplications~\cite{ozaki2012error,ootomo2024dgemm}.
+A direct application of this idea to MZI-based ONNs, however, is not
+straightforward. Conventional two-sided decomposition splits both the
+activation operand and the weight operand. In an electronic processor,
+both operands are ordinary numerical arrays and can be decomposed freely.
+In an MZI-based photonic core, by contrast, the weight matrix is encoded
+by calibrated optical parameters, such as phase settings of an MZI mesh.
+A residual weight matrix obtained by numerical decomposition is not
+generally guaranteed to be representable by the same calibrated photonic
+structure. Moreover, switching among multiple weight residuals would
+require repeated optical reprogramming, additional calibrated arrays, or
+additional mapping and calibration overhead.
+
+This paper proposes a weight-stationary input-side residual decomposition
+method for low-precision MZI-based ONN inference. The key idea is to keep
+the MZI-implemented weight matrix fixed and to decompose only the input or
+activation vector into multiple low-precision residual components. Each
+component is injected into the same photonic linear layer, and the
+electronic processor accumulates the partial outputs before applying the
+nonlinear activation function. 
+In this way, the photonic core continues to
+perform simple low-bit matrix--vector operations using the same calibrated
+weight matrix, while the electronic side reconstructs a
+higher-effective-precision layer output.
+
+The proposed method is motivated by the hardware constraints of integrated
+photonic inference systems.  It targets an electronic--photonic co-design
+point: the optical core is reused as a low-precision, weight-stationary linear
+operator, while the electronic processor performs residual decomposition,
+block-exponent generation, partial-sum alignment, accumulation, and
+activation.  Each residual block is normalized before DAC conversion, so a
+small second residual can use the available DAC swing without requiring the
+ADC to discover the output maximum.  The ADC full scale is calibrated per
+layer from training data and is held fixed throughout inference.  For a
+four-bit DAC/ADC interface fixed by hardware design, Direct $q=4$ is the
+one-pass mode and $s_x=2$ is a configurable accuracy-on-demand mode.  This
+trades one additional pass for accuracy without residual-weight mapping or
+MZI reprogramming.
+
+Weight stationarity has a second, less obvious consequence that we make
+explicit in this work.  Because every residual pass is executed by the same
+physical mesh, a static weight-mapping or phase-calibration error is not
+replicated as $s_x$ independent matrix errors; it acts as a single common
+perturbed operator applied to the digitally reconstructed input.  A two-sided
+decomposition that reprograms the mesh between passes, or that distributes
+residuals over replicated arrays, would not share this property, because each
+pass would then carry its own independent mapping error.  Increasing the pass
+count therefore does not multiply the dominant static error term of a
+calibrated mesh. %We formalize this in Section~\ref{subsec:analog_nonidealities}.
+
+
+%We evaluate the proposed method at two simulators
+
+%We evaluate the proposed method at two simulators for complementary purposes.  First, we use a TorchONN-based simulator as an algorithm-level validation platform with more standard deep-learning components. This evaluation compares the proposed one-sided decomposition with a two-sided Ozaki-style reference and verifies whether input-side decomposition can reproduce most of the accuracy benefit of residual decomposition without decomposing the MZI weight matrix. 
+%Second, we use an in-house complex-valued MZI-mesh ONN simulator as a more hardware-oriented validation platform. This simulator represents complex MZI propagation, complex nonlinear activation, and optical-power readout, and is used to evaluate precision recovery in a simpler ONN model that is more sensitive to direct low-bit inference.
+
+The main contributions of this paper are as follows.
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item We propose a weight-stationary input-side residual decomposition
+    method for MZI-based ONN inference.  A power-of-two block exponent is
+    generated from the digitally resident residual, while every normalized
+    low-bit mantissa reuses the same calibrated optical weight matrix.
+
+%    \item We replace output-dependent auto-ranging with a realizable
+%    layer-shared fixed-range ADC model.  Each range is calibrated using only
+%    training examples, frozen before testing, and shared by Direct and
+%    decomposed inference at three to six bits.
+
+%    \item We show that weight stationarity is also an error-structure property, not only an implementation convenience.  Because one calibrated mesh serves every residual pass, a static weight-mapping or phase-calibration error enters the reconstructed output as a single common operator perturbation rather than as $s_x$ independent matrix errors, so the dominant static error term does not grow with the pass count.
+
+    \item We evaluate a configurable accuracy-on-demand mode for fixed
+    four-bit DAC/ADC interfaces across five applications in TorchONN and an
+    in-house complex MZI simulator.  Adding one residual pass improves all ten
+    same-bit Direct comparisons and closes approximately 35--94\% of the
+    Direct four-to-five-bit accuracy gap.
+
+    \item We extend the effective-matrix evaluation to all convolution
+    and classifier operators in CIFAR-10 ResNet-20 and ResNet-56,
+    using one pretrained checkpoint per architecture and the full
+    10,000-image test set with training-calibrated fixed ADC ranges.
+    On CIFAR-10, two-pass four-bit inference improves Direct four-bit accuracy by 9.22 and 6.25 percentage points on ResNet-20 and ResNet-56, respectively.
+
+    \item We give an error budget that separates the weight-, input-, and
+    ADC-side contributions and shows that residual decomposition reduces only
+    the input-side term, geometrically in the pass count.  The budget predicts
+    the useful pass count from $(q_x,q_w)$, reproducing the measured
+    two-pass operating point, and explains why the two-pass mode remains below
+    Direct five-bit inference.
+\end{itemize}
+
+The remainder of this paper is organized as follows.
+Section~\ref{sec:related} provides background information.
+Section~\ref{sec:proposal} presents the proposed
+weight-stationary input-side decomposition method. 
+Section~\ref{sec:eval} evaluates
+the method using both TorchONN-based and in-house MZI-mesh simulations.
+Section~\ref{sec:discuss} discusses overheads and limitations, and Section~\ref{sec:conc} concludes this paper.
+
+
+\section{Background and Related Work}
+\label{sec:related}
+
+\subsection*{\sout{Optical Neural Networks}}
+
+\subsection{MZI-Based Photonic Linear Operators}
+\label{subsec:mzi_operators}
+
+
+Coherent optical neural networks implement neural-network linear
+operations by mapping matrix--vector multiplication onto optical
+interference.  An ideal lossless Mach--Zehnder interferometer (MZI) mesh
+directly realizes a unitary transformation through calibrated phase
+settings~\cite{reck1994experimental,clements2016optimal}.  Rectangular
+partial-unitary operators can be obtained by selecting subsets of the input
+and output ports of a larger unitary mesh, whereas a general non-unitary
+matrix requires, for example, an SVD/USV realization
+$W=U\Sigma V^{\dagger}$ comprising two unitary transformations and a
+diagonal singular-value modulation stage~\cite{shen2017deep}.
+These meshes form a natural substrate for ONN linear layers because
+the dominant operation in many neural-network workloads is a sequence
+of matrix--vector or matrix--matrix multiplications.
+
+\sout{MZI-based and coherent nanophotonic neural networks have been explored
+as a promising approach to low-latency and energy-efficient inference.}
+Early demonstrations showed that nanophotonic circuits can execute
+trained linear transformations for neural-network classification
+tasks~\cite{shen2017deep}, and subsequent work studied in-situ or
+hardware-in-the-loop training methods for photonic neural
+networks~\cite{hughes2018training}.
+\sout{More broadly, photonic AI and neuromorphic photonic systems have been
+surveyed as candidate platforms for accelerating neural-network workloads
+with optical parallelism and high
+bandwidth~\mbox{\cite{shastri2021photonics,Cong25}}.}
+
+\textbf{A property of this substrate that is central to the present work is
+that the weight operand is not an addressable numerical array.  Each element
+of the implemented matrix depends on many phase settings along the
+interfering paths of the mesh, so programming a matrix requires a mesh
+decomposition~\cite{reck1994experimental,clements2016optimal} followed by
+device calibration, and the realized operator carries a
+configuration-dependent mapping
+error~\cite{banerjee2023characterizing,shokraneh2020diamond}.  A matrix
+obtained by numerically splitting a programmed weight is in general outside
+the operator class of the same mesh; for example, the difference of two
+unitary matrices is not unitary.  Moreover, when the phase shifters are
+thermo-optic, a new configuration settles on a time scale that is orders of
+magnitude longer than the symbol period of the input
+modulators~\cite{ADD_thermo_optic}.  We therefore call an inference scheme
+\emph{weight stationary} when every optical pass of a layer uses one
+unchanged, calibrated mesh configuration, and we restrict attention to such
+schemes.}
+
+
+\subsection{Integrated Photonic Accelerators and Interface Precision}
+\label{subsec:interface_precision}
+
+Recent photonic accelerators further indicate that ONN research is
+moving from isolated optical devices toward integrated computing
+systems.  Photonic tensor cores and large-scale photonic accelerators
+combine optical matrix multiplication with electronic control,
+memory access, data conversion, and system
+software~\cite{feldmann2021parallel,Zhou2022}.
+More recently, a large-scale integrated photonic accelerator with a
+\(64\times64\) optical matrix-vector computing core is implemented with more
+than 16,000 photonic components, 2.5D photonic-electronic packaging,
+operation up to 1~GHz, and few-nanosecond MAC-cycle
+latency~\cite{Lightelligence2025}.
+Another photonic processor executes advanced workloads including ResNet and
+BERT with near-electronic precision~\cite{Nature2025}\textbf{, using an
+adaptive block-floating-point number format with an analog gain}.
+These results suggest that photonic MAC engines are becoming compute
+substrates.
+\textbf{They also operate at a scale, and on workloads, well beyond the
+small networks simulated in this paper; the scope of our evaluation is
+discussed in Section~\ref{sec:discuss}.}
+
+\sout{This paper focuses on this system-level use of MZI-based ONNs.
+We study how a calibrated MZI weight operator can be reused under
+low-precision electronic--photonic interfaces.  Since repeatedly
+synthesizing or reprogramming residual weight matrices can introduce
+calibration and control overhead, the proposed method keeps the
+optical weight operator fixed and moves precision recovery to the
+input and xPU-side accumulation path.}
+
+Practical ONN inference is limited by DAC/ADC resolution, finite
+phase-control precision, detector noise, thermal drift, optical loss,
+and other device non-idealities. Prior studies have shown that
+coherent integrated photonic neural networks can be sensitive to MZI
+phase errors, insertion loss, thermal crosstalk, and quantization
+imprecision~\cite{banerjee2023characterizing,shokraneh2020diamond}.
+
+\textbf{Among these limits, the resolution of the electronic--photonic
+interface is fixed when the hardware is designed.  An additional effective
+bit requires roughly 6~dB more signal-to-noise ratio at the receiver, and
+converter energy grows approximately exponentially with resolution at a
+given sampling rate~\cite{Walden1999}; photonic computing systems clocked
+above 10~GS/s have accordingly been reported to reach only about three to
+five bits of accuracy~\cite{ADD_highspeed_bits}.  A deployed accelerator
+therefore offers a fixed, low interface resolution, and further precision
+must be obtained at run time by spending additional passes through the same
+hardware.  This is the setting addressed in this paper: the interface
+resolution is treated as a hardware constant, and a higher-resolution
+interface serves only as a reference point, not as an alternative that is
+available after fabrication.}
+
+
+\subsection*{\sout{Precision Limits and Recovery in Photonic Computation}}
+% old title: Precision Limits and Recovery in Photonic Computation
+\subsection{Precision Recovery in Analog and Photonic Computing}
+\label{subsec:precision_recovery}
+
+Prior systems address this problem by combining low-bit photonic
+operations with electronic reconstruction.  Dynamically scaled or
+block-floating-point quantization adapts the quantization range to each
+vector or block~\cite{ABFP}.
+\textbf{Adaptive block floating point (ABFP) additionally applies a gain to
+the analog output before conversion and uses a single pass per tile, and the
+IBM Analog Hardware Acceleration Kit combines dynamic input scaling with an
+iterative bound management that halves the inputs and repeats the evaluation
+when the output saturates~\cite{rasch2021aihwkit}.  Per-example input
+scaling is thus established practice; we adopt it as the common front end of
+the Direct baseline and the proposed method.}
+
+ROCKET~\cite{zhang2025rocket} uses residue number system arithmetic for
+high-precision DNN training with parallel low-precision photonic operations,
+and LightMat-HP~\cite{gong2026lightmat_hp} uses block-floating-point
+slicing and digital accumulation for configurable-precision photonic
+matrix multiplication\textbf{, slicing both operands, which are streamed
+through modulators as data}.
+Operand slicing with digital recombination is not specific to photonics.
+Analog in-memory accelerators built on resistive crossbars have long
+streamed inputs as fixed binary bit planes and recombined the resulting
+partial products by digital shift-and-add~\cite{isaac2016,prime2016,puma2019}.
+\sout{That lineage establishes the general pattern of trading several
+low-precision analog evaluations for one higher-precision digital result,
+and a photonic scheme of this kind should be positioned against it rather
+than against unquantized inference alone.}
+\textbf{A digital--analog hybrid optical processor applies the same idea
+with binary input words and fixed analog microring weights, reaching 16-bit
+precision on a fabricated chip~\cite{meng2025hybrid}.}
+
+\sout{Operand decomposition is also used in numerical linear algebra.}
+The Ozaki scheme decomposes operands into multiple low-precision components
+and accumulates the resulting products to reconstruct higher-precision
+matrix multiplication~\cite{ozaki2012error,ootomo2024dgemm}.
+\sout{However, a direct two-sided decomposition is difficult for MZI-based
+ONNs, because residual weight matrices are not generally guaranteed to be
+representable by the same calibrated optical mesh and would require
+reprogramming, replicated arrays, or additional calibration.}
+\textbf{Our earlier work applied the integer Ozaki scheme to general matrix
+multiplication on photonic matrix processors, slicing both operands and
+adding algorithm-based fault tolerance against stochastic analog noise; it
+was evaluated analytically and left the cost of reconfiguring the photonic
+matrix out of scope~\cite{hirasawa2026ccpe,hirasawa2026candar}.  The present
+paper treats the complementary case of inference with a calibrated,
+unchanged weight operator, where only the input can be sliced.}
+
+\textbf{Xiao \emph{et al.}~\cite{xiao2025residual} demonstrated iterative
+precision recovery on fabricated MZI-based processors, including semantic
+segmentation: the processor is reconfigured to a new desired matrix in each
+iteration and its realized matrix is read out, so that the combined
+low-precision products converge to the target at an exponential rate.  That
+method corrects the deviation between the programmed and the realized
+operator and reprograms the mesh between multiplications, whereas the method
+studied here leaves the operator untouched and recovers input-side precision
+from digitally computed residuals; the two are complementary.}
+
+Against this background, the method proposed here is distinguished by
+\sout{three properties rather than by the use of decomposition itself.}
+\textbf{the combination of three properties under the constraints of an MZI
+mesh, rather than by the use of scaling or decomposition itself.}
+First, the decomposition is one sided
+\sout{by construction}\textbf{by necessity}.
+In a resistive crossbar or a digital processor both operands are numeric
+arrays and either may be sliced, whereas in an MZI mesh the weight operand
+is a calibrated physical configuration; slicing it would require
+reprogramming, replicated meshes, or recalibration.
+\textbf{Weight-stationary input slicing has been demonstrated for
+individually addressable microring weights~\cite{meng2025hybrid}; we
+address a mesh in which the weights are not individually addressable.}
+Section~\ref{subsec:analog_nonidealities} shows that this restriction is
+also an advantage, because reusing one stationary operator prevents a static
+mapping error from being replicated across passes.
+Second,
+\sout{the per-pass scale is derived from the residual rather than fixed in
+advance.  Classical bit slicing assigns each pass a predetermined weight
+$2^{-k}$, or $2^{-kq_x}$ for multi-bit slices, so a pass conveys $q_x$
+significant bits only when the input occupies the corresponding part of that
+fixed grid.  The power-of-two scale used here is instead recomputed from the
+current residual at every pass, so each pass
+carries $q_x$ significant bits of whatever magnitude remains, and the
+input-side error decays geometrically in the pass count rather than by a
+fixed number of bits per pass.}
+\textbf{each pass is generated from a residual that is computed digitally
+before any optical pass, so the passes can be issued back to back and no
+measured optical output enters the decomposition.  We do not claim a higher
+resolution per pass than classical bit slicing.}
+Third, the receiver range is frozen.
+\sout{Adaptive-range schemes recompute a quantization range from the data
+being converted;}
+\textbf{Unlike output-dependent schemes such as iterative bound
+management,}
+here only the input scale adapts, while the ADC full scale is a
+stored per-layer constant calibrated from training data and never revised at
+test time, so no per-example gain control \textbf{or re-evaluation} is
+needed in the analog readout path.
+\textbf{This structure also yields an error budget in which only the input
+term depends on the pass count (Section~\ref{subsec:error_budget}).  The
+scope is correspondingly limited: this work has no hardware demonstration
+and targets fixed-weight inference rather than general matrix
+multiplication.}
+
+
+
+
+\section{Method}
+\label{sec:proposal}
+
+\subsection{Baseline Architecture}
+
+Figure~\ref{fig:system} illustrates the target 2.5D heterogeneous integrated system considered in this study.
+The xPU computes the BFP exponent before DAC conversion, while each layer uses a training-calibrated ADC full scale that is fixed during inference.
+
+\begin{figure}[ht]
+  \begin{center}
+    \includegraphics[width=\linewidth]{fig/system.png}
+    \caption{Electronic--photonic I/O path for weight-stationary input
+decomposition in a 2.5D integrated ONN.}  
+%	\caption{Target optical neural network architecture. Each layer consists of an MZI-based linear transformation followed by a nonlinear activation.}
+    \label{fig:system}
+  \end{center}
+\end{figure}
+
+The following formulation treats each linear layer as a fixed effective
+linear operator and is agnostic to its physical factorization.  A general
+non-unitary $W=U\Sigma V^\dagger$ requires two unitary meshes and
+singular-value amplitude elements, which Table~\ref{tab:mzi_count} excludes;
+a lossless phase-only mesh realizes only a unitary or partial-unitary
+operator.  The proposed input decomposition requires only that the same
+effective operator be reused for every residual pass; it does not require
+the operator to belong to either particular class.
+The target ONN consists of three MZI-based linear layers followed
+by nonlinear activation functions.
+Given the layer input $\mathbf{x}^{(\ell)}$, the linear layer computes
+\begin{equation}
+\mathbf{y}^{(\ell)} = W^{(\ell)} \mathbf{x}^{(\ell)},
+\end{equation}
+and the next-layer input is obtained as
+\begin{equation}
+\mathbf{x}^{(\ell+1)} = f\!\left(\mathbf{y}^{(\ell)}\right).
+\end{equation}
+In the first layer, the real-valued input is packed into a complex
+vector. In the second and third layers, the inputs are complex
+activation vectors.
+
+For MNIST-family datasets, the $28\times28$ real-valued input is
+packed into $x_0\in\mathbb{C}^{392}$ and evaluated with
+$\mathbb{C}^{392}\rightarrow\mathbb{C}^{32}
+\rightarrow\mathbb{C}^{32}\rightarrow\mathbb{C}^{10}$.
+For RadChar-Small, each waveform is first serialized into a
+784-dimensional real vector in which in-phase and quadrature samples
+alternate.  Adjacent pairs are then packed into a single complex element,
+giving $x_0\in\mathbb{C}^{392}$, so the same layer dimensions as the
+MNIST family are reused.  The output layer retains ten power-readout slots
+for code compatibility with the MNIST-family models, and the first five
+slots carry the five RadChar classes used for classification.
+
+For UCI HAR and ISOLET, 64 real PCA features are packed into
+$x_0\in\mathbb{C}^{32}$.  UCI HAR uses
+$\mathbb{C}^{32}\rightarrow\mathbb{C}^{32}
+\rightarrow\mathbb{C}^{32}\rightarrow\mathbb{C}^{10}$ with six active
+outputs, whereas ISOLET uses
+$\mathbb{C}^{32}\rightarrow\mathbb{C}^{32}
+\rightarrow\mathbb{C}^{32}\rightarrow\mathbb{C}^{32}$ with 26 active
+outputs.
+
+%For the MNIST, Fashion-MNIST, and Kuzushiji-MNIST, an input image is represented by a real vector
+%$x^{\rm img}\in\mathbb{R}^{784}$ and is first scaled by $1/255$.
+%The routine packs two adjacent real values into one complex value; therefore, the input to the first optical layer is $x_0\in\mathbb{C}^{392}$.  The three optical linear layers are
+%\begin{align}
+%    W_1 &: \mathbb{C}^{392} \rightarrow \mathbb{C}^{32}, \\
+%    W_2 &: \mathbb{C}^{32}  \rightarrow \mathbb{C}^{32}, \\
+%    W_3 &: \mathbb{C}^{32}  \rightarrow \mathbb{C}^{10}.
+%\end{align}
+
+The nonlinear activation is applied after the first and second linear
+layers.  
+
+\subsection{Layer Model and Quantization}
+\label{subsec:layer_model}
+
+For one layer, let
+\begin{equation}
+    y = W x + b,
+\end{equation}
+where $x\in\mathbb{C}^{n}$, $W\in\mathbb{C}^{m\times n}$, and
+$y\in\mathbb{C}^{m}$.  Here $W$ denotes the effective fixed operator seen
+by the input and output interfaces, including any physical factorization
+used to realize it.  The bias is present in the TorchONN path; the in-house
+MZI path uses $b=0$.  The dimensions are
+$(n,m)=(392,32),(32,32),(32,10)$ for the first, second, and third
+layers of the MNIST-family and RadChar-Small in-house models.  The UCI HAR
+and ISOLET dimensions follow the configurations in
+Section~\ref{sec:eval}.
+
+For a real-valued block $z$, a signed $q$-bit uniform quantizer with full
+scale $A>0$ is written as
+\begin{equation}
+    Q_q(z;A)
+    = A\,
+      \frac{\operatorname{clip}\!\left(
+      \operatorname{round}\!\left(B_q z/A\right),-B_q,B_q\right)}{B_q},
+\end{equation}
+\begin{equation}
+\label{eq:q}
+    B_q=2^{q-1}-1.
+\end{equation}
+The representable grid has $2B_q+1=2^q-1$ signed levels.  For a complex
+block, the same full scale is shared by the real and imaginary components,
+and the quantizer is applied to them separately.  An all-zero block is
+mapped to zero.  The input-interface bit width is $q_x$, the
+simulator-local weight-side bit width is $q_w$, and the ADC bit width is
+$q_y$.  Unless otherwise stated, $q_y=q_x=q$ and the xPU accumulator is
+wider than these interface precisions.
+
+The two simulators instantiate and quantize the effective operator
+differently.  The reported TorchONN runs instantiate MZIBlockLinear in
+weight mode.  During low-bit inference, the block weight tensor is merged
+into a materialized effective real matrix, quantized entrywise, and applied
+as a conventional linear operation.  The TorchONN results are therefore an
+algorithm-level general-matrix validation rather than an SVD/USV-compiled or
+phase-propagated hardware model.
+
+The in-house simulator instead trains the active MZI control parameters
+$(\theta,\phi)$ directly and constructs a lossless $n$-mode transfer matrix
+$U_{\mathrm{mesh}}(\theta,\phi)$.  Selecting the first $m$ output ports gives
+the effective operator
+\begin{equation}
+  W_{\mathrm{eff}}
+  =P_m U_{\mathrm{mesh}}(\theta,\phi),
+  \qquad
+  W_{\mathrm{eff}}W_{\mathrm{eff}}^{\dagger}=I_m,
+  \label{eq:partial_unitary_operator}
+\end{equation}
+where $P_m\in\{0,1\}^{m\times n}$ is the output-port selection matrix.  Thus,
+the in-house results concern the partial-unitary operator class generated by
+the masked mesh, rather than arbitrary non-unitary dense matrices.  Its
+$q_w$ quantizes $(\theta,\phi)$ before the complex transfer matrix is
+constructed.  Consequently, equal nominal $q_w$ values do not represent the
+same physical quantity or hardware resolution in the two simulators, and all
+accuracy comparisons are made within a simulator.
+
+Two scale types are distinguished.  The input residual scale is computed
+from digitally available values before a photonic pass and may change from
+one example and pass to another.  In contrast, the ADC full scale $A_\ell$
+is calibrated once for layer $\ell$ from training data and remains constant
+for every test example, residual pass, and evaluated interface bit width.
+
+\subsection{MZI-Aware Input-Side Residual Decomposition}
+\label{subsec:bfp_method}
+
+The proposed method is inspired by operand decomposition but keeps the MZI
+weight matrix stationary.  Residual weight matrices are not generally
+representable by the same calibrated optical structure and would require
+reprogramming, additional arrays, or a separate mapping procedure.
+
+For each example and layer, let $r_x^{(0)}=x$.  At pass $i$, the xPU
+computes a power-of-two block scale
+\begin{equation}
+  \alpha_x^{(i)} =
+  \begin{cases}
+  2^{\left\lceil\log_2\left\|r_x^{(i)}\right\|_\infty\right\rceil},
+      & \left\|r_x^{(i)}\right\|_\infty>0,\\
+  1, & \text{otherwise},
+  \end{cases}
+  \label{eq:bfp_scale}
+\end{equation}
+and quantizes the normalized mantissa over the unit range,
+\begin{align}
+  m_x^{(i)} &= Q_{q_x}\!\left(
+      r_x^{(i)}/\alpha_x^{(i)};1\right),\\
+  r_x^{(i+1)} &= r_x^{(i)}-\alpha_x^{(i)}m_x^{(i)},
+  \quad i=0,\ldots,s_x-1.
+  \label{eq:bfp_residual}
+\end{align}
+Thus,
+\begin{equation}
+  x \simeq \sum_{i=0}^{s_x-1}\alpha_x^{(i)}m_x^{(i)}.
+\end{equation}
+This is a block-floating-point representation: one exponent is shared by the
+input vector of a pass, while the individual elements use $q_x$-bit
+mantissas.  Because $\alpha_x^{(i)}$ is a power of two and is known before
+DAC conversion, post-ADC rescaling can be implemented as an exponent
+alignment or shift rather than an arbitrary multiplication.
+
+The same quantized optical weight operator $W_{q_w}$ processes every
+normalized mantissa,
+\begin{equation}
+  u^{(i)} = W_{q_w}m_x^{(i)}.
+  \label{eq:partial_optical_output}
+\end{equation}
+For layer $\ell$, each partial is digitized with the same frozen ADC full
+scale $A_\ell$,
+\begin{equation}
+  \widehat{u}^{(i)} = Q_{q_y}\!\left(u^{(i)};A_\ell\right).
+  \label{eq:partial_adc_output}
+\end{equation}
+No test-time output statistic is used to select $A_\ell$.  The xPU aligns the
+known BFP scales and reconstructs the layer output as
+\begin{equation}
+  y_{\mathrm{acc}}
+  = \sum_{i=0}^{s_x-1}\alpha_x^{(i)}\widehat{u}^{(i)}+b.
+  \label{eq:adc_quantized_accumulation}
+\end{equation}
+The bias is added once after partial accumulation, and the nonlinear
+activation is then applied:
+\begin{equation}
+  x^{(\ell+1)}=f\!\left(y_{\mathrm{acc}}\right).
+\end{equation}
+
+Input-side BFP
+normalization preserves useful swing for small residuals, while the ADC no
+longer requires oracle knowledge of the photonic output maximum.  Reusing one
+stationary operator for every pass additionally constrains how a static mesh
+error enters the reconstructed output. 
+
+\subsection{End-to-End Layer Procedure}
+
+For each ONN layer, inference proceeds as follows.
+\begin{enumerate}
+  \item \textbf{BFP residual generation.}  The xPU computes the power-of-two
+  scale of the digitally resident residual, quantizes its normalized
+  mantissa, and updates the residual using
+  Eqs.~\eqref{eq:bfp_scale}--\eqref{eq:bfp_residual}.
+
+  \item \textbf{Weight-stationary photonic operation.}  The normalized
+  mantissa drives the DAC and the same calibrated MZI weight operator is used
+  for every pass.
+
+  \item \textbf{Fixed-range readout.}  Each photonic partial is quantized
+  independently by the layer's frozen $q_y$-bit ADC full scale $A_\ell$.
+
+  \item \textbf{Digital reconstruction.}  The xPU aligns each partial using
+  its known BFP exponent, accumulates the partials in wider precision, adds
+  the bias once, and then evaluates the nonlinear activation.
+\end{enumerate}
+
+Increasing $s_x$ increases the number of photonic passes and DAC/ADC
+conversions, but it does not increase the physical MZI count when the same
+mesh is time multiplexed and does not require weight-matrix reprogramming.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Setting}
+
+\begin{table*}[!t]
+  \centering
+  \caption{Evaluation platforms and aligned application paths.}
+  \label{tab:evaluation_platforms}
+  \begin{tabular}{p{0.17\linewidth}p{0.38\linewidth}p{0.38\linewidth}}
+    \hline
+    Item & TorchONN-based simulator & In-house complex MZI-mesh simulator \\
+    \hline
+    Network model
+    & Two-layer real-valued MZIBlockLinear network with a 256-unit ReLU
+      hidden layer.
+    & Three-layer complex MZI-ONN with complex activation and optical-power
+      readout. \\
+    Pattern-recognition applications
+    & MNIST, Fashion-MNIST, and RadChar-Small; one fixed checkpoint per
+      workload.
+    & The same three workloads; one fixed checkpoint per workload.  Real
+      features are packed pairwise into complex inputs. \\
+    Signal-classification applications
+    & UCI HAR and ISOLET; 64 real PCA features and seeds 0--2.
+    & UCI HAR and ISOLET; the same 64 real PCA features packed into 32
+      complex inputs, with seeds 0--2. \\
+    Weight quantization
+    & Nominal $q_w=6$ on the materialized effective real weight matrix.
+    & Nominal $q_w=6$ on the active MZI parameters $(\theta,\phi)$. \\
+    Interface quantization
+    & Per-example power-of-two BFP input scale; one training-calibrated,
+      layer-shared ADC range per checkpoint.
+    & Per-vector power-of-two BFP input scale; one training-calibrated,
+      layer-shared complex ADC range per checkpoint. \\
+    \hline
+  \end{tabular}
+\end{table*}
+
+The two simulators serve complementary purposes. TorchONN~\cite{TorchONN} provides
+MZIBlockLinear layers and a conventional real-valued neural-network path,
+whereas the in-house simulator explicitly propagates complex amplitudes
+through MZI meshes and uses optical-power readout.  Their architectures,
+training procedures, and weight quantizers differ; therefore, absolute
+accuracies are not compared across simulators.  The supported comparison is
+the paired change between modes that reuse the same checkpoint and test set
+within a simulator.
+
+MNIST~\cite{MNIST}, Fashion-MNIST~\cite{FMNIST}, and
+RadChar-Small~\cite{radchar_small} use one fixed checkpoint per simulator.
+UCI HAR~\cite{uci_har} and ISOLET~\cite{uci_isolet} use seeds 0, 1, and 2.
+For UCI HAR, subjects 27--30 form a 1,485-example validation set, 5,867
+examples remain for training, and the official 2,947-example test partition
+is held out.  ISOLET1--3 provide 4,679 training examples, ISOLET4 provides
+1,559 validation examples, and ISOLET5 is the held-out 1,559-example speaker
+test set.  Standardization and PCA64 are fit on training data only and reused
+unchanged for validation and testing.
+
+For every checkpoint in the original five-workload evaluation, fixed ADC
+ranges are calibrated from the first 2,048 training examples.  Calibration runs the normalized BFP path with
+$q_x=q_w=6$ and $s_x=2$ and collects absolute pre-ADC partial
+components with ADC quantization bypassed during observation.
+Each layer full scale $A_\ell$ is set to their 99.9th percentile.
+The resulting range is then frozen and reused by Direct
+$q\in\{3,4,5,6\}$ and Proposed $(q\in\{3,4\},s_x\in\{2,3\})$.  Direct
+inference uses the same BFP input front end with
+$s_x=1$; thus the paired difference isolates residual decomposition rather
+than a change in input scaling.  
+UCI HAR and ISOLET report means
+and sample standard deviations over three checkpoint seeds; the legacy
+workloads are single-checkpoint point estimates.
+OpenAI Codex (GPT-5.5, accessed May--August 2026) was used to
+assist with implementing and debugging the evaluation code, executing
+portions of the simulation workflow, extracting and aggregating
+simulation results, and checking intermediate outputs. 
+%The tool was used to improve the efficiency of implementation and routine data
+%processing.  Simulation configurations, source-code changes, raw
+%and processed results were reviewed and validated by the authors.
+OpenAI Chatgpt (GPT-5.5, accessed May--August 2026) was used to
+with drafting and restructuring portions of the manuscript, presenting
+the method and evaluation. Its outputs were treated as suggestions.
+
+%The released artifact contains the exact simulator source snapshots, per-checkpoint calibration files, evaluated checkpoints, raw outputs, and figure-generation inputs for this protocol.  It also includes a native TorchONN validation using the pinned upstream \texttt{MZIBlockLinear} implementation and an independent materialized-weight cross-check, as detailed in the Data Availability statement.
+
+\subsection{Direct Low-Bit Sensitivity and Operating-Point Selection}
+
+Figure~\ref{fig:fixed_qw_sensitivity} reports Direct inference
+under the frozen layer ranges at $q\in\{3,4,5,6\}$ together with unquantized
+high-precision inference.  
+All quantized points use $s_x=1$, $q_x=q_y=q$, nominal simulator-local $q_w=6$, and the same frozen per-layer ranges within each checkpoint.  High precision disables input, weight, and ADC quantization.  UCI HAR and ISOLET show means and sample standard deviations over three checkpoint seeds; the other workloads are single-checkpoint estimates.
+
+Across the ten simulator--workload traces, Direct
+$q=6$ lies within 0.71 percentage points of the corresponding
+high-precision result.  Reducing the interface to four bits creates a clear
+same-checkpoint deficit: 1.61--7.29 points in TorchONN and 5.14--13.81 points
+in the in-house simulator.  Four bits therefore provides a meaningful but
+recoverable low-precision operating point, whereas three bits is retained as
+an aggressive stress test.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.98\textwidth]
+    {fig/sensitivity/fixed_adc_direct_sensitivity.pdf}
+  \caption{Noise-free Direct accuracy under training-calibrated fixed ADC
+  ranges.}  
+  \label{fig:fixed_qw_sensitivity}
+\end{figure*}
+
+\subsection{Precision-Recovery Results}
+
+Figure~\ref{fig:aligned_recovery} presents paired changes from same-bit
+Direct inference.  
+Gray bars show the headroom to Direct $q=6$; blue and orange bars show the
+Proposed $s_x=2$ and $s_x=3$ gains, respectively.  UCI HAR and ISOLET error
+bars are sample standard deviations of paired per-seed differences over seeds
+0--2; the other workloads are single-checkpoint estimates.
+%The corresponding Direct $q=4$, $q=5$, and $q=6$ baselines are shown in Fig.~\ref{fig:fixed_qw_sensitivity}.
+Table~\ref{tab:fixed_adc_accuracy} gives the corresponding
+absolute accuracies and higher-bit Direct references.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.98\textwidth]
+    {fig/recovery/fixed_adc_five_app_recovery.pdf}
+  \caption{Paired changes under training-calibrated fixed ADC ranges.  Panels
+  (a,b) show the four-bit main comparison; panels (c,d) show the three-bit
+  stress test.  Zero is same-bit Direct.}  
+  \label{fig:aligned_recovery}
+\end{figure*}
+
+\begin{table*}[!t]
+  \centering
+  \caption{Noise-free accuracy (\%) under fixed-range ADC quantization.  UCI
+  HAR and ISOLET are means over three checkpoint seeds; the other workloads
+  are single-checkpoint point estimates.  The recovered-gap fraction
+  $\rho_5$ reported in Section~\ref{sec:eval} is computed from the Direct
+  $q=4$, Proposed, and Direct $q=5$ columns of this table.}
+  \label{tab:fixed_adc_accuracy}
+  \begin{tabular}{llrrrrr}
+    \hline
+    Simulator & Workload & Direct $q=4$ & Proposed $q=4,s_x=2$ & Gain
+      & Direct $q=5$ & Direct $q=6$ \\
+    \hline
+    TorchONN & MNIST & 94.46 & 95.38 & +0.92 & 97.12 & 97.85 \\
+     & Fashion-MNIST & 80.90 & 83.23 & +2.33 & 86.83 & 88.19 \\
+     & RadChar-Small & 98.35 & 99.42 & +1.07 & 99.91 & 99.96 \\
+     & UCI HAR & 87.87 & 89.32 & +1.45 & 89.77 & 90.10 \\
+     & ISOLET & 91.60 & 93.12 & +1.52 & 93.22 & 93.86 \\
+    \hline
+    In-house & MNIST & 78.06 & 79.62 & +1.56 & 82.54 & 83.57 \\
+     & Fashion-MNIST & 66.94 & 68.95 & +2.01 & 71.60 & 72.46 \\
+     & RadChar-Small & 80.49 & 83.17 & +2.68 & 84.45 & 85.63 \\
+     & UCI HAR & 68.77 & 72.20 & +3.43 & 75.74 & 77.06 \\
+     & ISOLET & 46.06 & 51.36 & +5.30 & 57.22 & 59.87 \\
+    \hline
+  \end{tabular}
+\end{table*}
+
+%\subsubsection{Four-Bit Main Comparison}
+
+For four-bit case comparison,
+the primary $s_x=2$ mode improves all five workloads in both simulators.
+TorchONN gains range from 0.92 to 2.33 percentage points; the in-house gains
+range from 1.56 to 5.30 points.  For UCI HAR and ISOLET, every checkpoint seed
+improves.  The paired 95\% confidence intervals are 1.27--1.62 and
+0.87--2.16 points in TorchONN, and 0.26--6.60 and 3.55--7.06 points in the
+in-house simulator, respectively.  The largest observed per-layer clipping
+rate among the $q=4,s_x=2$ runs is 0.231\%, indicating that the gains are not
+produced by an aggressively clipping receiver.
+
+The auxiliary $s_x=3$ mode is slightly better for some workloads and worse
+for others.  It is therefore an additional accuracy--pass-count operating
+point rather than a monotonically superior configuration.  We retain $s_x=2$
+as the principal design because it requires only one extra photonic pass and
+because, as the error budget of Section~\ref{subsec:error_budget} shows, the
+second pass already captures $85.7\%$ of the available input-side error
+reduction at $q_x=4$, leaving at most $14.3\%$ for all further passes
+combined.  Equation~\eqref{eq:pass_saturation} predicts saturation at
+$s_x^{\star}=2$ for the evaluated $(q_x,q_w)=(4,6)$ setting, which matches
+this observation.
+
+%\subsubsection{Three-Bit Stress Test}
+
+At three bits, both in-house modes improve all five workloads: the gains are
+0.97--8.96 points for $s_x=2$ and 1.56--9.89 points for $s_x=3$.  In TorchONN,
+the third pass changes MNIST from a 2.17-point loss at $s_x=2$ to a 3.57-point
+gain and narrows the Fashion-MNIST loss from 9.40 to 6.96 points; RadChar-Small,
+UCI HAR, and ISOLET remain positive at 4.15--5.54 points.  Thus an additional
+pass can help when input residual error remains important, but it cannot
+overcome a fixed ADC grid that is too coarse for a particular checkpoint.
+This stress test supports four bits, rather than three bits, as the main
+operating point.
+
+%\subsubsection{Comparison with Higher-Bit Direct Inference}
+
+The Proposed $q=4,s_x=2$ result remains below Direct $q=5$ in all reported
+workloads.  Using the tabulated accuracies, the recovered-gap fraction
+$\rho_5=(A_{4,2}-A_{4,1})/(A_{5,1}-A_{4,1})$, where $A_{q,s_x}$ denotes the
+accuracy at precision $q$ and pass count $s_x$, ranges from 0.346 to 0.938
+across the ten comparisons, with median 0.48 and mean 0.56.  Thus,
+$q=4,s_x=2$ targets fixed four-bit interfaces; Direct $q=5$ remains preferable
+when its system cost and rate are acceptable.  Section~\ref{subsec:error_budget}
+shows that $\rho_5<1$ is structural: adding a residual pass removes only the
+input-side error term, whereas an extra interface bit reduces the weight- and
+ADC-side terms as well.  
+\sout{Under the first-order ADC model
+$E_{\mathrm{ADC}}(q)\propto2^q$~\mbox{\cite{Walden1999}}, two four-bit
+conversions equal one five-bit ADC-only conversion, but this excludes the
+second DAC operation, MZI pass, exponent alignment, and accumulation.}
+\textbf{A system-level cost comparison is given in Section~\ref{subsec:pass_overhead}.}
+We \sout{therefore} do not claim total-system energy dominance.
+
+
+\FloatBarrier
+
+\subsection{Extension to Deeper Residual Networks on CIFAR-10}
+\label{subsec:resnet_extension}
+
+To evaluate the method beyond the original shallow networks, we add
+CIFAR-10~\cite{krizhevsky2009cifar} experiments using deep residual
+networks~\cite{he2016resnet}.  We use one released pretrained checkpoint
+each for CIFAR-10 ResNet-20 and ResNet-56~\cite{chen2026cifar_models},
+without additional training or quantization-aware fine-tuning.
+The extension applies the materialized effective-matrix evaluation to
+all 21 and 57 convolution operators, respectively, including the two
+learned projection shortcuts in each network, and to each network's
+final fully connected classifier.  The nominal network depths exclude
+these shortcut projections.  Batch normalization in evaluation mode,
+ReLU, residual addition, and pooling remain digital FP32 operations.
+
+Each unfolded convolution patch is treated as one input vector in
+Eqs.~\eqref{eq:bfp_scale}--\eqref{eq:adc_quantized_accumulation}.
+Its residual passes have separate power-of-two input scales, and all
+passes reuse the same weight matrix.  We use the original symmetric
+signed quantizer, a single layer-wide maximum-absolute-value weight
+scale at $q_w=6$, and a bias added once after digital accumulation.
+Direct inference uses $s_x=1$ and the proposed mode uses $s_x=2$.
+
+ADC calibration uses the first 2,048 images of the official training
+set in dataset order, without augmentation.  The observer executes
+$q_x=q_w=6$, $s_x=2$ input decomposition, collects every absolute
+pre-ADC partial component, and sets one full scale per layer to the
+exact 99.9th percentile.  As in the original materialized artifact,
+ADC quantization is bypassed during observation; the quantile is
+computed from pre-ADC values.  The resulting scales are frozen and
+shared by all tested fixed-ADC modes.  No test image is used for
+range selection or parameter tuning.  All conditions use the same
+checkpoint, preprocessing, and complete 10,000-image official test set.
+
+\begin{table}[!t]
+  \centering
+  \caption{CIFAR-10 top-1 test accuracy (\%) on all 10,000 test images.
+  One pretrained checkpoint is used per architecture.  Direct uses
+  $s_x=1$; the two-pass mode uses $s_x=2$.  All quantized rows use
+  $q_w=6$.  The weight-only row retains FP32 inputs and readout.}
+  \label{tab:cifar10_resnet_extension}
+  \begin{tabular}{lrr}
+    \hline
+    Mode & ResNet-20 & ResNet-56 \\
+    \hline
+FP32 & 92.60 & 94.37 \\
+$q_w=6$ only & 92.22 & 94.22 \\
+Direct $q=6$ & 91.86 & 93.91 \\
+Direct $q=5$ & 90.09 & 92.03 \\
+Direct $q=4$ & 76.44 & 83.25 \\
+Two-pass $q=4$ & 85.66 & 89.50 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/resnet/accuracy_resnet.pdf}
+  \caption{CIFAR-10 accuracy of the deeper-network extension, with
+  all convolution and classifier operators evaluated.  Direct and
+  two-pass modes share six-bit weights and the same training-calibrated
+  ADC ranges.  Error bars are 95\% Wilson intervals over test images
+  conditional on one pretrained checkpoint, not variability across
+  training seeds.}
+  \label{fig:cifar10_resnet_extension}
+\end{figure*}
+
+Table~\ref{tab:cifar10_resnet_extension} and
+Fig.~\ref{fig:cifar10_resnet_extension} report the six evaluated conditions.
+For ResNet-20, Direct four-bit accuracy is 76.44\% and two-pass four-bit accuracy is 85.66\%, a paired change of +9.22 percentage points (95\% confidence interval 8.41--10.03).
+For ResNet-56, Direct four-bit accuracy is 83.25\% and two-pass four-bit accuracy is 89.50\%, a paired change of +6.25 percentage points (95\% confidence interval 5.59--6.93).
+The paired intervals use 20,000 bootstrap resamples of joint correctness
+outcomes for the same test images (seed 20261129).  They quantify test-image
+sampling uncertainty conditional on the checkpoint and frozen calibration;
+they do not estimate variation across training seeds or calibration sets.
+The two-pass four-bit results remain below Direct five-bit inference by 4.43 and 2.53 percentage points, respectively. Thus, the recovered input precision does not remove the errors retained by the six-bit weights and fixed four-bit ADCs.
+
+These experiments extend the algorithm-level evidence to deeper
+convolutional and residual computation.  They do not constitute
+phase-compiled or device-noise simulations: each full convolution
+reduction is represented by one logical effective matrix, without
+physical MZI tiling.  There is no fundamental algorithmic restriction
+to the sizes of the original networks, but implementation cost and
+error accumulation depend on the architecture and hardware mapping.
+ImageNet-scale workloads, BERT and other Transformer networks, and
+physical mesh compilation and tiling remain untested here.  No hardware
+latency or energy advantage is inferred from these accuracy experiments.
+
+\section{Discussion}
+\label{sec:discuss}
+
+
+\subsection*{\sout{Photonic-Pass Overhead}}
+\subsection{Photonic-Pass Overhead and System-Level Cost}
+\label{subsec:pass_overhead}
+
+For the specific masked partial-unitary mesh used in the in-house simulator,
+the number of active MZI cells for $n$ input modes and $m$ selected output
+ports is computed by defining
+\begin{equation}
+  n_{\mathrm{L}} =
+  \left\lfloor \frac{n-m}{2} \right\rfloor,
+  \qquad
+  n_{\mathrm{R}} =
+  \left\lceil \frac{n-m}{2} \right\rceil .
+  \label{eq:mzi_unused_regions}
+\end{equation}
+The active-MZI count is then
+\begin{equation}
+  M(n,m)
+  =
+  \binom{n}{2}
+  -
+  \binom{n_{\mathrm{L}}}{2}
+  -
+  \binom{n_{\mathrm{R}}}{2},
+  \qquad n \ge m .
+  \label{eq:mzi_count}
+\end{equation}
+
+This expression starts from a full alternating-column, Clements-style
+$n$-mode mesh with $\binom{n}{2}$ MZIs and subtracts the two inactive
+regions of sizes $n_{\mathrm{L}}$ and
+$n_{\mathrm{R}}$~\cite{clements2016optimal}.  It counts the
+active cells in the in-house masked mesh; it is not a universal component
+count for an arbitrary rectangular non-unitary matrix.
+
+\sout{For a three-layer ONN with layer dimensions
+$(n_1,m_1)$, $(n_2,m_2)$, and $(n_3,m_3)$, the active-MZI count per
+photonic pass is}
+% [deleted] Eq. (eq:mzi_total): M_total = M(n_1,m_1)+M(n_2,m_2)+M(n_3,m_3)
+\sout{With input-side decomposition using $s_x$ residual components, the
+cumulative number of active-MZI uses becomes}
+% [deleted] Eq. (eq:mzi_pass_overhead): C_MZI-use = s_x M_total
+\sout{when the same physical meshes are reused by time multiplexing.  For the
+three-layer networks studied here, the physical active-MZI count is
+$M_{\mathrm{total}}$, the number of layer-mesh invocations is $3s_x$, and
+the cumulative active-MZI use count is $s_xM_{\mathrm{total}}$.  Thus,
+$s_x$ increases mesh invocations and DAC/ADC operations, but not the
+physical MZI count.}
+\textbf{Table~\ref{tab:mzi_count} lists these counts together with the
+samples converted in one photonic pass.  With time multiplexing, $s_x$
+passes reuse the same meshes, so the physical MZI count is unchanged, while
+the $3s_x$ layer-mesh invocations and all DAC/ADC conversions scale with
+$s_x$.}
+
+\sout{Table~\mbox{\ref{tab:mzi_count}} shows that the first layer dominates
+the MNIST-family and RadChar-Small configurations because their packed input
+has 392 complex elements.  UCI HAR and ISOLET require substantially
+smaller meshes after train-only PCA reduces the input to 32 complex
+elements.  Under time multiplexing, decomposition leaves these physical
+counts unchanged while increasing photonic passes and converter operations
+by approximately $s_x$.}
+
+\begin{table}[H]
+  \centering
+  \caption{
+    Active MZI cells in the specific masked partial-unitary meshes used by
+    the in-house simulator\textbf{, and complex samples converted per
+    photonic pass (real and imaginary parts are converted separately)}.
+  }
+  \label{tab:mzi_count}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrr}
+    \hline
+    Workload & L1 & L2 & L3 & Total & \textbf{DAC} & \textbf{ADC} \\
+    \hline
+    MNIST-family  & 44,416 & 496 & 386 & 45,298 & \textbf{456} & \textbf{74} \\
+    RadChar-Small & 44,416 & 496 & 386 & 45,298 & \textbf{456} & \textbf{74} \\
+    UCI HAR       & 496    & 496 & 386 & 1,378  & \textbf{96}  & \textbf{74} \\
+    ISOLET        & 496    & 496 & 496 & 1,488  & \textbf{96}  & \textbf{96} \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\textbf{Whether these extra operations are worthwhile depends on the
+reference.  Relative to Direct $q=4$ on the same hardware, the two-pass mode
+doubles the converter operations and the occupancy of the optical core, and
+thus halves the steady-state throughput of the core.  Because all $s_x$
+mantissas of a layer are computed before its first pass
+(Section~\ref{subsec:bfp_method}), the passes can be issued back to back,
+and the added latency is one symbol period per layer, or 1~ns at a 1~GHz
+rate~\cite{Lightelligence2025}.  Relative to Direct $q=5$, let $f_0$, $f_1$,
+and $f_2$ denote the shares of the five-bit energy per inference that are
+independent of the resolution (phase-shifter holding power, clocking, and
+control), proportional to $2^{q}$ (converters in the regime of
+Ref.~\cite{Walden1999}), and proportional to $4^{q}$ (noise-limited optical
+power and analog front ends), with $f_0+f_1+f_2=1$.  Then}
+\begin{equation}
+  R
+  =\frac{E(q{=}4,\,s_x{=}2)}{E(q{=}5,\,s_x{=}1)}
+  =2f_0+f_1+\tfrac{1}{2}f_2 ,
+  \label{eq:energy_ratio}
+\end{equation}
+\textbf{so the two-pass mode costs less energy than Direct $q=5$ only if
+$f_2>2f_0$.  $R$ ranges from $1/2$ for a noise-limited budget to $2$ for one
+dominated by static power, and equals one for a converter-dominated budget.
+In a reported large-scale processor the optical power is a small fraction of
+the total~\cite{Nature2025}, so the optical part of $f_2$ is small in
+present systems.  We therefore claim no energy advantage: Direct $q=5$ is
+preferable whenever it is available at the same rate, and the two-pass mode
+is a run-time option for hardware whose interface resolution is already
+fixed at four bits.}
+
+\sout{From a photonic-hardware perspective, the key advantage is that no
+residual weight matrix is synthesized, programmed, or calibrated.  The same
+MZI mesh is reused, while the electronic side generates a BFP exponent and
+mantissa for each residual pass and aligns the digitized partials.}
+Unlike the
+previous output-dependent range model, the evaluated ADC full scale is a
+stored layer parameter fixed before testing.  In the original five-workload
+experiments, the observed clipping rates below 0.24\% indicate that a
+single range per layer can cover those workloads without per-example
+gain control.  This clipping bound is not asserted for the added ResNet
+experiments.
+
+The implementation still requires scale metadata for each input block.  A
+power-of-two exponent makes digital alignment inexpensive, but exponent
+calculation, DAC normalization, and transport of this metadata are not free.
+\sout{Their circuit cost is included qualitatively in the overhead discussion
+but is not modeled in absolute joules or nanoseconds.}
+\textbf{Their cost belongs to the resolution-independent share $f_0$ of
+Eq.~\eqref{eq:energy_ratio}, which is a relative model and does not give
+absolute joules or nanoseconds.}
+
+
+\subsection{Additional Photonic Passes and Analog Nonidealities}
+\label{subsec:analog_nonidealities}
+
+The proposed method increases the number of photonic evaluations from one to
+$s_x$, but different nonidealities scale differently with the pass count.
+This subsection establishes the error-structure claim stated among the
+contributions in Section~\ref{sec:intro}.
+Suppose that, within the linear operating regime, a fixed calibrated mesh
+implements the effective operator
+$\widetilde{W}_{q_w}=W_{q_w}+\Delta W$, where $\Delta W$ is invariant during
+the $s_x$ passes.  Before ADC quantization, and ignoring modulator
+nonlinearity and time-varying perturbations, reuse of the same physical mesh
+gives
+\begin{equation}
+  \sum_{i=0}^{s_x-1}
+  \alpha_x^{(i)}
+  \widetilde{W}_{q_w}m_x^{(i)}
+  =
+  \widetilde{W}_{q_w}
+  \sum_{i=0}^{s_x-1}
+  \alpha_x^{(i)}m_x^{(i)} .
+  \label{eq:common_operator_error}
+\end{equation}
+Thus, a static weight-mapping or phase-calibration error acts as one common
+perturbed operator on the reconstructed input; it is not replicated as
+$s_x$ independent matrix errors.  This property follows from reusing one
+weight-stationary mesh for all residual passes, and it is specific to the
+weight-stationary construction: a two-sided decomposition that reprograms the
+mesh between passes, or that maps residuals onto replicated arrays, would
+give a pass-dependent operator $\widetilde{W}^{(i)}_{q_w}$ and would not admit
+the factorization in Eq.~\eqref{eq:common_operator_error}.
+
+Equation~\eqref{eq:common_operator_error} is stated before ADC quantization.
+Composing it with the nonlinear quantizer $Q_{q_y}(\cdot\,;A_\ell)$ of
+Eq.~\eqref{eq:partial_adc_output} breaks the exact equality, so the property
+constrains how a static operator error enters the analog partials rather than
+providing an identity on the digitized accumulation of
+Eq.~\eqref{eq:adc_quantized_accumulation}.
+
+Pass-local perturbations behave differently.  In a first-order
+additive-noise model, let $n^{(i)}$ denote independent zero-mean output noise
+at the ADC input in pass $i$.  After the xPU aligns the BFP scales, the
+corresponding accumulated noise is
+\begin{equation}
+  \begin{aligned}
+    n_{\mathrm{acc}}
+    &=
+    \sum_{i=0}^{s_x-1}
+    \alpha_x^{(i)}n^{(i)},\\
+    \operatorname{Var}\!\left(n_{\mathrm{acc}}\right)
+    &=
+    \sum_{i=0}^{s_x-1}
+    \left(\alpha_x^{(i)}\right)^2
+    \operatorname{Var}\!\left(n^{(i)}\right),
+  \end{aligned}
+  \label{eq:pass_local_noise}
+\end{equation}
+Equation~\eqref{eq:pass_local_noise} applies componentwise and assumes
+independent, zero-mean additive noise across passes for a fixed input; it
+does not generally apply to ADC clipping or signal-dependent shot noise.
+Because the residual scales $\alpha_x^{(i)}$ decrease geometrically with
+$i$, later passes contribute far less reconstructed noise than the first
+pass, and the growth can be bounded.  From
+Eq.~\eqref{eq:bfp_residual} the residual satisfies
+$\|r_x^{(i+1)}\|_\infty\le\alpha_x^{(i)}/(2B_{q_x})$, and from
+Eq.~\eqref{eq:bfp_scale} the next scale satisfies
+$\alpha_x^{(i+1)}<2\|r_x^{(i+1)}\|_\infty$, so
+$\alpha_x^{(i+1)}/\alpha_x^{(i)}<1/B_{q_x}$.  Assuming an equal per-pass
+noise variance, additional passes therefore inflate
+$\operatorname{Var}(n_{\mathrm{acc}})$ by at most
+$\sum_{i\ge0}B_{q_x}^{-2i}=\left(1-B_{q_x}^{-2}\right)^{-1}$ relative to the
+first pass alone, which is below 2.1\% for $q_x=4$.  Pass-local additive
+noise is thus not the dominant pass-count risk.  Time-varying phase drift is:
+it would produce pass-dependent operators $W_{q_w}+\Delta W^{(i)}$ for which
+Eq.~\eqref{eq:common_operator_error} does not apply.
+
+The present fixed-range evaluation includes simulator-local weight
+quantization, BFP input quantization, and per-pass ADC quantization and
+clipping followed by scale-aligned digital accumulation.  It does not
+include device-calibrated detector or receiver noise, shot noise,
+time-varying phase errors, thermal drift, or laser and gain
+fluctuations~\cite{banerjee2023characterizing,shokraneh2020diamond}.
+The reported results should therefore be interpreted as fixed-range
+quantization recovery with an accuracy--pass-count tradeoff, rather than as
+universal robustness to analog nonidealities.  A device-calibrated
+evaluation should also distinguish fixed per-pass optical power from fixed
+total optical energy per inference, because the latter may reduce the
+signal-to-noise ratio available to each pass as $s_x$ increases.
+
+
+\subsection{Error Budget and Pass-Count Saturation}
+\label{subsec:error_budget}
+
+The measurements in Section~\ref{sec:eval} show three regularities that a single
+error budget explains: a second pass always helps at four bits, a third pass
+does not, and the two-pass mode never reaches Direct $q=5$.  This subsection
+derives that budget from Eqs.~\eqref{eq:bfp_scale}--\eqref{eq:adc_quantized_accumulation}.
+
+Write the quantized optical operator as $W_{q_w}=W+\Delta W_w$ and the ADC
+error of pass $i$ as
+$\varepsilon^{(i)}=\widehat{u}^{(i)}-u^{(i)}$.  Telescoping
+Eq.~\eqref{eq:bfp_residual} gives
+$x-\sum_{i=0}^{s_x-1}\alpha_x^{(i)}m_x^{(i)}=r_x^{(s_x)}$, so substituting
+Eqs.~\eqref{eq:partial_optical_output} and \eqref{eq:partial_adc_output} into
+Eq.~\eqref{eq:adc_quantized_accumulation} yields the exact decomposition
+\begin{equation}
+  y_{\mathrm{acc}}-Wx-b
+  =
+  \underbrace{\Delta W_w\,x}_{E_w}
+  \;
+  \underbrace{-\,W_{q_w}r_x^{(s_x)}}_{E_{\mathrm{in}}(s_x)}
+  \;+\;
+  \underbrace{\sum_{i=0}^{s_x-1}\alpha_x^{(i)}\varepsilon^{(i)}}_{E_{\mathrm{out}}(s_x)} .
+  \label{eq:error_budget}
+\end{equation}
+The three terms scale differently with the pass count.  $E_w$ is set by $q_w$
+and is independent of $s_x$.  Using the scale relation
+$\alpha_x^{(i+1)}/\alpha_x^{(i)}<1/B_{q_x}$ established in
+Sec.~\ref{subsec:analog_nonidealities},
+\begin{equation}
+  \epsilon_{\mathrm{in}}(s_x)
+  \;\equiv\;
+  \frac{\bigl\|r_x^{(s_x)}\bigr\|_\infty}{\alpha_x^{(0)}}
+  \;\le\;
+  \frac{1}{2B_{q_x}^{\,s_x}},
+  \label{eq:input_side_decay}
+\end{equation}
+so $E_{\mathrm{in}}$ decays geometrically in $s_x$ with ratio $1/B_{q_x}$.
+By contrast $E_{\mathrm{out}}$ is bounded by
+$\alpha_x^{(0)}\left(A_\ell/2B_{q_y}\right)\left(1-B_{q_x}^{-1}\right)^{-1}$
+and is therefore essentially independent of $s_x$: its first-pass component
+$\alpha_x^{(0)}\varepsilon^{(0)}$ dominates, and later passes add at most
+$17\%$ in the worst case or about $2\%$ in variance, as in
+Eq.~\eqref{eq:pass_local_noise}.  
+Residual input decomposition reduces only $E_{\mathrm{in}}$. 
+This is the central structural property of the
+method, and the three regularities follow from it.
+
+%\emph{Diminishing returns.}  
+Because $E_{\mathrm{in}}$ decays geometrically,
+the fraction of the total available input-side reduction obtained by $s_x$
+passes is $1-B_{q_x}^{-(s_x-1)}$.  At $q_x=4$ the second pass alone captures
+$85.7\%$, and every further pass can contribute at most $14.3\%$ in total.
+This, rather than pass count alone, is why $s_x=2$ is retained as the
+principal operating point.
+
+%\emph{Saturation.}  
+Further passes stop mattering once $E_{\mathrm{in}}$ falls
+below the $s_x$-independent floors.  Comparing
+Eq.~\eqref{eq:input_side_decay} with the corresponding relative
+weight-quantization floor $\epsilon_w\approx1/(2B_{q_w})$ gives the necessary
+condition $\epsilon_{\mathrm{in}}(s_x-1)>\epsilon_w$ for pass $s_x$ to be
+useful, that is,
+\begin{equation}
+  s_x^{\star}
+  =
+  \left\lfloor
+  1+\log_{B_{q_x}}B_{q_w}
+  \right\rfloor .
+  \label{eq:pass_saturation}
+\end{equation}
+For the evaluated setting $(q_x,q_w)=(4,6)$ we have $B_4=7$ and $B_6=31$, so
+$s_x^{\star}=\lfloor1+1.765\rfloor=2$.  Numerically,
+$\epsilon_{\mathrm{in}}(1)=7.1\times10^{-2}$ lies well above
+$\epsilon_w=1.6\times10^{-2}$, whereas
+$\epsilon_{\mathrm{in}}(2)=1.0\times10^{-2}$ already lies below it.  The
+budget therefore predicts the empirically observed behavior without any
+fitting: the second pass is worthwhile and the third is not.
+Equation~\eqref{eq:pass_saturation} is a necessary condition only; it omits
+the ADC grid and clipping, which is consistent with the three-bit stress test,
+where $s_x^{\star}=4$ is predicted but Fashion-MNIST still degrades even at
+$s_x=3$ because the fixed receiver grid is too coarse for that checkpoint.
+
+%\emph{Why $\rho_5<1$.}  
+Reducing the interface from $q$ to $q+1$ bits shrinks
+all three terms of Eq.~\eqref{eq:error_budget}, whereas $q=4,s_x=2$ shrinks
+only $E_{\mathrm{in}}$.  The recovered-gap fraction $\rho_5$ therefore
+approximates the share of the four-to-five-bit improvement that is
+attributable to the input-side term, and $\rho_5<1$ is structural rather than
+incidental.  If the input-side and the combined weight- and ADC-side terms
+contribute comparably, the first-order expectation is $\rho_5\approx0.5$; the
+ten measured values have median $0.48$ and mean $0.56$ (in-house mean $0.49$,
+TorchONN mean $0.63$), which is consistent with that reading.  The paired
+protocol of Section~\ref{sec:eval} supports this interpretation, because $E_w$
+and the dominant first-pass component of $E_{\mathrm{out}}$ are common to both
+arms and cancel in the difference, leaving the $E_{\mathrm{in}}$ reduction as
+the measured quantity.
+
+%\emph{Implication for pass allocation.}  
+Equation~\eqref{eq:error_budget} also
+makes layer-specific allocation cheap to decide.  The residual $r_x^{(1)}$ is
+already computed digitally in step~1 of the layer procedure, before any
+photonic pass, so a runtime can evaluate
+$\epsilon_{\mathrm{in}}(1)=\|r_x^{(1)}\|_\infty/\alpha_x^{(0)}$ at no optical
+cost and grant the second pass only to layers where it exceeds the floor
+$\max(\epsilon_w,\epsilon_{\mathrm{out}})$.  Layers whose activations are
+already well represented by one $q_x$-bit mantissa would then run at $s_x=1$.
+Quantifying the accuracy and energy of such a policy requires the
+device-calibrated model discussed in Section~\ref{subsec:analog_nonidealities}
+and is left to future work.
+
+The budget is first order.  It uses $\infty$-norm worst-case bounds, treats
+$\Delta W_w$ as static, and assumes the ADC does not clip; in the original
+five-workload experiments, measured clipping rates below $0.24\%$ make
+the last assumption reasonable for the four-bit operating point but not
+for the three-bit stress test.  The added ResNet results are empirical
+fixed-ADC measurements and do not inherit this clipping bound.
+
+\subsection{Limitations}
+
+Several limitations should be noted.  First, the evaluation is simulation
+based and does not include a fabricated MZI-ONN receiver.  Second, each ADC
+range is calibrated from a deterministic 2,048-example training subset and
+one 99.9th-percentile rule.  Range drift caused by laser-power variation,
+photodetector gain, temperature, aging, or distribution shift is not modeled;
+a deployed system may require guard margin or occasional recalibration.
+Third, the BFP exponent is computed per input vector and residual pass.  
+Its detection, metadata transport, DAC normalization, and digital alignment
+cost are \sout{not included in an absolute energy or latency model.}
+\textbf{represented only through the relative model of
+Eq.~\eqref{eq:energy_ratio}.}
+
+Fourth, TorchONN quantizes materialized effective weights whereas the
+in-house simulator quantizes MZI $(\theta,\phi)$ parameters, so nominal
+$q_w=6$ settings are not physically matched across simulators.  Finally,
+MNIST, Fashion-MNIST, and RadChar-Small use one checkpoint each, and the
+added CIFAR-10 ResNet-20 and ResNet-56 experiments likewise use one
+pretrained checkpoint per architecture.  Their paired confidence intervals
+quantify test-image sampling uncertainty, not training-seed robustness.
+Broader multi-seed studies, ImageNet-scale and Transformer workloads
+including BERT, and physical MZI compilation and finite-mesh tiling
+remain future work.
+
+\section{Conclusion}\label{sec:conc}
+
+This work introduced weight-stationary residual input decomposition for
+fixed-range MZI-based ONNs, reusing one calibrated optical operator and
+digitally accumulating power-of-two-scaled low-bit passes without test-time
+output auto-ranging.  Reusing a single calibrated mesh for every pass also
+bounds how errors grow with the pass count: a static weight-mapping or
+phase-calibration error enters as one common operator perturbation instead of
+$s_x$ independent matrix errors, and pass-local additive noise grows by less
+than 2.1\% at $q_x=4$.  Noise-free simulations with training-calibrated frozen
+ADC ranges show that a second four-bit pass can improve same-bit accuracy
+without weight reprogramming, establishing a configurable accuracy--pass-count
+tradeoff for fixed four-bit interfaces rather than a total-energy advantage.
+On CIFAR-10, two-pass four-bit inference improves Direct four-bit accuracy by 9.22 and 6.25 percentage points on ResNet-20 and ResNet-56, respectively.
+An accompanying error budget separates the weight-, input-, and ADC-side
+contributions, shows that decomposition reduces only the input-side term and
+does so geometrically in the pass count, 
+provides a first-order pass-count heuristic that suggests diminishing returns near two passes, and identifies a digitally
+computable criterion for layer-specific pass allocation.  Hardware validation
+including receiver nonidealities, and evaluation of that allocation policy,
+remain future work.
+
+\begin{acknowledgments}
+This research was supported by Grant-in-Aid for Scientific Research
+JP22H05193 and JST CREST JPMJCR24R3.
+\end{acknowledgments}
+
+\section*{AUTHOR DECLARATIONS}
+
+\subsection*{Conflict of Interest}
+
+The authors have no conflicts to disclose.
+
+\subsection*{Ethics Approval}
+
+Ethics approval was not required because this study did not involve
+new experiments with human participants or animals.
+
+\subsection*{Author Contributions}
+
+Michihiro Koibuchi: Conceptualization; Methodology; Software;
+Validation; Formal analysis; Writing -- original draft; Writing -- review and editing.
+
+Shoichi Hirasawa: Software; Validation; Formal analysis;
+Writing -- review and editing.
+
+Hiroki Matsutani: Software; Supervision;
+Writing -- review and editing.
+
+Guangwei Cong: Conceptualization; Supervision; Writing -- review and editing.
+
+
+
+\section*{DATA AVAILABILITY}
+
+The artifact is maintained at
+\url{https://github.com/KoibuchiLab/onn-precision-fixed-adc-artifact}.
+It contains the patched in-house C simulator, \path{code/inhouse/onn.c}, implementing training-calibrated
+layer-shared fixed-range ADCs, pass-local output quantization and clipping
+accounting, and power-of-two block-floating-point residual
+decomposition; and the patched TorchONN implementation and runners under
+\path{code/torchonn/}. 
+%including the native \texttt{MZIBlockLinear} path and
+ an independent materialized-weight cross-check.  
+%The artifact also contains
+ all nine evaluated model/seed checkpoint configurations for each simulator
+ across MNIST, Fashion-MNIST, RadChar-Small, UCI HAR, and ISOLET, including
+ seeds 0--2 for UCI HAR and ISOLET, together with the in-house preprocessors
+ and training metadata.  
+Frozen ADC calibration outputs, clipping statistics, raw and summarized results, unit tests, figure-generation scripts, environment manifests, provenance records, and SHA-256 checksums are included.  
+%The repository is currently access-controlled; a public archival
+%snapshot will be released with the final article, and access in the interim
+%is available from the corresponding author.  Third-party raw datasets are
+%not redistributed; acquisition and preprocessing scripts, split definitions,
+%and source-archive hashes are provided in the artifact.
+
+\bibliographystyle{aipnum4-1}
+\bibliography{refs,refs_har_isolet,refs_fixed_adc,refs_resnet}
+%\bibliography{IEEEabrv,ref}
+
+\end{document}
+
+
+

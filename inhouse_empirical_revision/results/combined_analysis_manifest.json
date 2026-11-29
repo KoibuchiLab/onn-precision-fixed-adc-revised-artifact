@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "all_conditions_complete": true,
+  "prior_conditions": 504,
+  "native_conditions": 504,
+  "total_conditions": 1008,
+  "expected_prior_conditions": 504,
+  "expected_native_conditions": 504,
+  "expected_total_conditions": 1008,
+  "summary_rows": 240,
+  "paired_gain_rows": 180,
+  "q4_vs_direct5_rows": 30,
+  "missing_native_conditions": [],
+  "negative_outcomes_retained": true,
+  "full_test_predictions_only": true,
+  "all_ordered_predictions_verified": true,
+  "native_power_argmax_verified": true,
+  "all_full_port_adc_counts_verified": true,
+  "prior_audit_file": "prior_torchonn_audit.json",
+  "prior_audit_sha256": "1ab42da797940da8083296cf801a7a61ea9b36a69a79731184dab0b7fa16e787",
+  "validation_file": "validation_empirical.json",
+  "validation_sha256": "9622765cf4a76e498058f67af531b34e2dfd5f1e2fa5b7c90bf92c24545704b4",
+  "analyzer_source_sha256": "8d347df62468adff34a92957e8ca204d74a3705a72e61b58b1465d56cbacbba5",
+  "recovered_zip_sha256": "a41d961c2d834720acf46406f544781bcc20e55f4be61740711ad4a57c26d17e",
+  "prior_root": "../../measured_noise_prior/extracted/torchonn_analog_noise_revision_20261129",
+  "native_sweeps": [
+    {
+      "folder": "empirical",
+      "status": "complete",
+      "conditions": 504,
+      "expected_conditions": 504,
+      "configuration_sha256": "b308f068117fc6a3fbcdee1f2ce8f598a84008a07612f27941e6b150ba4e90ef",
+      "run_status_sha256": "0540d97a3763efaff8676d8de7af76021d4a3285fa0e627128a885514c0b7403"
+    }
+  ],
+  "source_package": {
+    "file": "../noise_sources/source_manifest.json",
+    "sha256": "f6b7a91f8f1eff476db60b18582471b06ef2b8de60c3ac7368d0e8b7d8272bca",
+    "verified_files": 23
+  },
+  "native_contract": {
+    "source_hashes": {
+      "native_model.py": "4cd384020e29be5d5ed7812033a43b01f1b6a0a34f19da1f9573021038595cc5",
+      "native_backend.py": "1744398ccfc6eae3e7124a60256cbd1a2eef6c6b716631e96a53096bccdcbeb9",
+      "native_ops.c": "4195e6dbe108a81286cc1f78d0615861db5fae85b362b117bef8bdb11322e598",
+      "inputs.py": "4351bb4e54eac18e3f0ab259389e5031ee3c54c4fc9ea915cd09c1b5587d4297",
+      "run_empirical.py": "7ca33a3a3e0daa8aa323008cfea4b3cd594fe178e52aaaf980d71ad1d5bc38b4",
+      "native/native_mzi.c": "6813d1c8c0bf149173e6d895370d2d2d8bcdd8b7c5b0d57ff2c9376917b0692a",
+      "native/native_reference.py": "6ec159839399f2fa9e86f8f880c35b4047137ace438c43eb5235b7baf1418018",
+      "native/onn_snapshot.c": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818"
+    },
+    "protocol_sha256": "20898177e2bfa1ca58cacbac54055921d57bff4371ea33560e1ed08119287aa9",
+    "input_manifest_sha256": "418a1caef16940bf5811eb6269bbf679689c45aff248307bbea0f751a64c09fe",
+    "frozen_ranges_sha256": "da085e04c6d1b26df5f5f66fefc3775678b11881790c863f60e21bc18a46ccbe",
+    "data_sha256": {
+      "mnist": "03cf72ce32e61e3cd2cef686b2db04e0cb7544298fd57cce5d50c3bc47218ef2",
+      "fashionmnist": "3047de2487b816986900b4eba340565fcc9550f8bde422f557db7860fb4397ac",
+      "radchar-small": "866da82a1a2a6aa3dd2aeaca6da16d2873df2fdc26b33d5749c19c95fcd2bb6d",
+      "har": "9c0dc3c36774a368880b644614fe199a761d0400233add9fbc1f04180bf48ab5",
+      "isolet": "452ceeff59d4b107935d3d18f9ac11a152214bb93855121baa598fd15407475b"
+    },
+    "compiled_native_transfers": [
+      {
+        "dataset": "fashionmnist",
+        "model_seed": 0,
+        "manifest_file": "../compiled/fashionmnist_8c9a7e9a301ba9ec_phase6.json",
+        "manifest_sha256": "f8d56683b57faeb219f3aff9894b39850786adc759a05c1386de01707fd5533b",
+        "cache_file": "../compiled/fashionmnist_8c9a7e9a301ba9ec_phase6.npz",
+        "cache_sha256": "89cdac1f600cb620846b6a36a1ba3370f86c2877e71979541e2607a8446acf80"
+      },
+      {
+        "dataset": "har",
+        "model_seed": 0,
+        "manifest_file": "../compiled/har_399e27ca42868a47_phase6.json",
+        "manifest_sha256": "03b73d6ba63acff4f82bd3f2cb6c406a727e872f89a55ad16b353c878cbab5d7",
+        "cache_file": "../compiled/har_399e27ca42868a47_phase6.npz",
+        "cache_sha256": "dc5cfc66c255f9463ee098b143969f80fe7a963090dee088e06b07db1c269620"
+      },
+      {
+        "dataset": "har",
+        "model_seed": 1,
+        "manifest_file": "../compiled/har_4a999849287571a8_phase6.json",
+        "manifest_sha256": "5bf13301c9546a405e98735ca491671748f81831a74c74e0d5fbf6990cdc132e",
+        "cache_file": "../compiled/har_4a999849287571a8_phase6.npz",
+        "cache_sha256": "527eac2e34ab4d11598da3dc61fddc2d5ee2eb5fb79cb1b6b39d9f665f16a35e"
+      },
+      {
+        "dataset": "har",
+        "model_seed": 2,
+        "manifest_file": "../compiled/har_9946ecb4d4ecde81_phase6.json",
+        "manifest_sha256": "4ce6ed331b72ef060025391f7f9e33be71600d8b909af86c60bf62fc8169f4b1",
+        "cache_file": "../compiled/har_9946ecb4d4ecde81_phase6.npz",
+        "cache_sha256": "249b77f09d0116e99680e6eb7b2811f3868507c4e2f761e85dff1ba73e2aad18"
+      },
+      {
+        "dataset": "isolet",
+        "model_seed": 0,
+        "manifest_file": "../compiled/isolet_60903bd054f9d5dc_phase6.json",
+        "manifest_sha256": "5668893fd354524912f5d2fd1adc58730eae1d3f850cbf3c1f9813040ed7b660",
+        "cache_file": "../compiled/isolet_60903bd054f9d5dc_phase6.npz",
+        "cache_sha256": "d2c7c01349681862ae48bd1ea41c8e9e5c1367fc11353601cb88d12ea89fa1e4"
+      },
+      {
+        "dataset": "isolet",
+        "model_seed": 1,
+        "manifest_file": "../compiled/isolet_3f6efaf5a47a8cdf_phase6.json",
+        "manifest_sha256": "97017f52197208d5420bb68934dcd0129497891b79ff18f2f1d51f24f3a02887",
+        "cache_file": "../compiled/isolet_3f6efaf5a47a8cdf_phase6.npz",
+        "cache_sha256": "281402826846d66e70b89962166a900de1a581c33ccf5b0daf76df2afda4c4dd"
+      },
+      {
+        "dataset": "isolet",
+        "model_seed": 2,
+        "manifest_file": "../compiled/isolet_97cf854a7b55cc04_phase6.json",
+        "manifest_sha256": "835e1e20fde990d16f3989e9e484451ed605debb5768862ea0bc1527dbb66753",
+        "cache_file": "../compiled/isolet_97cf854a7b55cc04_phase6.npz",
+        "cache_sha256": "1eabe495065861985e9a28b04781d6cbad74cfcc65e6789c949042d895d8db22"
+      },
+      {
+        "dataset": "mnist",
+        "model_seed": 0,
+        "manifest_file": "../compiled/mnist_051af3149e095567_phase6.json",
+        "manifest_sha256": "82174fb6e23c140af45f3e8875e0ac4b769df3c6718a053d3c40b51771b3ff5a",
+        "cache_file": "../compiled/mnist_051af3149e095567_phase6.npz",
+        "cache_sha256": "64f51f219896c01f3cdf0526dc5b24d3784267ac7c2523ad1448eb80a6e5453a"
+      },
+      {
+        "dataset": "radchar-small",
+        "model_seed": 0,
+        "manifest_file": "../compiled/radchar-small_bf4d29032a3c7c2e_phase6.json",
+        "manifest_sha256": "457c484e23c4bd624848411360e4036558c89872986e5584b6043572529303f3",
+        "cache_file": "../compiled/radchar-small_bf4d29032a3c7c2e_phase6.npz",
+        "cache_sha256": "414857e2e623b3558f7e782e7fedd0b74c100913dbb1d1f6e91126ad06041483"
+      }
+    ],
+    "common_draw_groups_verified": 63,
+    "common_draw_verification": "Source-validated seed implementation plus identical full-bank hashes across corresponding q/sx conditions; no inference or random-bank regeneration during analysis."
+  },
+  "model_seeds": {
+    "inhouse": {
+      "mnist": [
+        0
+      ],
+      "fashionmnist": [
+        0
+      ],
+      "radchar-small": [
+        0
+      ],
+      "har": [
+        0,
+        1,
+        2
+      ],
+      "isolet": [
+        0,
+        1,
+        2
+      ]
+    },
+    "torchonn": {
+      "mnist": [
+        0
+      ],
+      "fashionmnist": [
+        1
+      ],
+      "radchar-small": [
+        3
+      ],
+      "har": [
+        0,
+        1,
+        2
+      ],
+      "isolet": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "native_clean_comparison": {
+    "checked": 72,
+    "exact_matches": 39,
+    "mismatches": 33,
+    "interpretation": "All differences from archived clean counts are retained; documented input-file version differences are indicated per checkpoint/mode."
+  },
+  "statistics": {
+    "units": "Accuracies, gains and sample SDs in CSV files are fractions.",
+    "center": "Unweighted arithmetic mean over the prescribed checkpoint/perturbation combinations.",
+    "dispersion": "Sample SD (ddof=1); singleton descriptive SD is0. This is not a confidence interval.",
+    "paired_gain": "Difference within the same simulator, ordered test split, checkpoint and perturbation realization, before computing mean and sample SD.",
+    "replication": "Legacy clean1, HAR/ISOLET clean3; legacy empirical3, HAR/ISOLET empirical9. Nine combinations are not nine independent training runs.",
+    "no_cross_simulator_pairing": true,
+    "no_independent_accuracy_bootstrap": true
+  },
+  "physical_scope": [
+    "Native path uses the original trained complex phase meshes, original AIST activations and power readout; deterministic native-C basis transfers are cached after numerical validation.",
+    "TorchONN records use the audited real effective-matrix path; q_w=6 is simulator-local and is not a claim of identical physical quantization.",
+    "Stanford complex residuals preserve each sampled I/Q pair and source bias. Independent marginal-entry transfer scaled by the frozen ADC range is a disclosed stress assumption, not measured iid temporal receiver noise.",
+    "MIT/NTT positive real gains approximate normalized diagonal amplitude retention. Unknown phase, off-diagonal leakage and absolute insertion loss are not reconstructed.",
+    "The empirical scenarios apply to the original five workloads. They are not noisy CIFAR-10/ResNet or BERT measurements.",
+    "Published legacy ADC ranges are reused; the original observer cap/race limitation is not silently replaced by a new calibration. Newly reported scalar counts include all native I/Q ports safely."
+  ],
+  "inference_rerun": false,
+  "recovered_prior_files_modified": false,
+  "output_sha256": {
+    "combined_raw_results.csv": "37b94731b81f4b6080cff615911402037c02916481c0a29580ee21269aedc107",
+    "combined_summary.csv": "4f95f0812aec8f6dc5baf56d2d45cbf8c4c762417a96ad7ecb4a0f9b28e4e859",
+    "combined_paired_gains.csv": "4a467daaf90a78b14a5a81dcd929ba91348f80d76e3a49837d212e4f36a70678",
+    "combined_q4_vs_direct5.csv": "fe0968e1ad4185d06a24f98e47f60a34fa38f3517a710cfd87347bbc27acc2cd",
+    "combined_paired_replicates.csv": "0e5c379ae46a1e4ee7ac7832c931ed6bb50ec8fd85b4b9721bf1d7eca1b276d6",
+    "combined_layer_adc_summary.csv": "16045ee104552577d6a1f0f2308ae0d72a616b3eb055c1360f5a996092ae0571",
+    "native_clean_archive_comparison.csv": "96c32986436152e147a9a9a19283dc51d2e74dc261bd7cfa1a5ead494ab7afa1"
+  }
+}

@@ -1,0 +1,47 @@
+% Generated complete-study fragments; replace original blocks without duplicate labels.
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/sensitivity/fixed_adc_direct_sensitivity.pdf}
+  \caption{Direct inference with fixed ADC ranges for seven workloads, including
+  CIFAR-10 ResNet-20 and ResNet-56. Columns show clean and MIT/NTT static
+  amplitude-error conditions; the top row (a,b) shows the TorchONN-compatible
+  effective-matrix path, and the bottom row (c,d) shows the in-house MZI path.
+  All curves include input/output precision $q=3$--$6$.
+  Native MZI phases and materialized effective weights retain their respective
+  six-bit settings. Static measurement-derived gains are applied before each
+  ADC and remain fixed across inputs, bit widths and residual passes.
+  ResNet results use all 10,000 test images per condition and one pretrained
+  checkpoint per architecture. Error bars show sample SD over the combinations
+  counted in Table~\ref{tab:fixed_adc_accuracy}; $n=1$ is a point estimate.
+  The two paths have different optical/readout mappings; identical physical
+  error strength between paths is not assumed.}
+  \label{fig:fixed_qw_sensitivity}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/recovery/fixed_adc_five_app_recovery.pdf}
+  \caption{Primary $q=4$ recovery for all seven workloads under the same
+  four simulator/scenario combinations, with the TorchONN-compatible path in
+  (a,b) and the in-house MZI path in (c,d). Bars show Direct $q=6$ minus Direct
+  $q=4$ (headroom reference), two-pass minus Direct $q=4$, and three-pass minus
+  Direct $q=4$. ResNet-20/56 use CIFAR-10. Error bars show sample SDs of paired
+  differences within the same checkpoint and static-gain realization; clean
+  single-checkpoint entries have no SD bar. Negative gains are retained.
+  Direct $q=6$ is a reference, not an assumed nonnegative upper bound.
+  The MIT/NTT condition is a measurement-informed static-error sensitivity
+  model with frozen ADC ranges, not a calibrated reproduction of source hardware.}
+  \label{fig:aligned_recovery}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig/recovery/fixed_adc_q3_stress_recovery.pdf}
+  \caption{Declared $q=3$ stress evaluation for the same seven workloads and
+  four simulator/scenario combinations. Bars show Direct $q=6$ headroom and
+  two-/three-pass gains relative to Direct $q=3$. ResNet-20/56 use CIFAR-10.
+  Error bars are matched sample SDs; all negative outcomes are retained.
+  The ordinate is shared within this figure and may differ from the primary
+  $q=4$ figure.}
+  \label{fig:empirical_q3_stress}
+\end{figure*}

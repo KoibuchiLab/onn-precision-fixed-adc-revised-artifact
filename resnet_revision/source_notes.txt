@@ -1,0 +1,91 @@
+SOURCE AND SCOPE NOTES FOR THE RESNET/CIFAR-10 REVISION
+Prepared: 2026-11-29 (Japan date)
+
+1. Why these benchmarks address the review
+
+The added evaluation uses natural color-image classification and residual convolutional networks with 20 and 56 nominal weight layers. The original ResNet paper explicitly studies these depths on CIFAR-10 (Section 4.2). Evaluating every convolution, both learned projection shortcuts, and the final classifier tests propagation of interface-quantization error throughout a deep network, including residual paths. Evaluating all 10,000 official test images avoids a small selected demonstration subset. The 20-to-56-layer comparison also probes whether behavior changes with depth.
+
+This is a substantial extension of the manuscript's shallow-model evidence. It does not establish performance on ImageNet, BERT, arbitrary architectures, or physical photonic hardware. It is an algorithm-level effective-matrix simulation with the manuscript's stationary quantized weights and fixed ADC contract. Do not describe it as a phase-level MZI-mesh simulation, a compiled SVD/USV implementation, a device demonstration, or a system latency/energy result.
+
+Manuscript-ready factual framing (no low-bit outcome asserted):
+"We extend the evaluation to CIFAR-10 using pretrained ResNet-20 and ResNet-56. The fixed-range quantization model is applied to all convolutional operators, including projection shortcuts, and to the final fully connected layer. All compared modes reuse one checkpoint per architecture, the same training-calibrated layer ranges, and the complete 10,000-image test set. This experiment evaluates precision recovery across deep residual networks at the effective-matrix level."
+
+2. Original architecture and dataset references
+
+ResNet: Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep Residual Learning for Image Recognition. CVPR 2016, pp. 770-778.
+Citation key: he2016resnet
+Primary CVF record:
+https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html
+Primary PDF:
+https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf
+Section 4.2 defines the CIFAR family with 6n+2 main-path weight layers and uses n=3,5,7,9 for depths 20,32,44,56. The original CIFAR experiment uses parameter-free option-A shortcuts. The selected Chen implementation instead uses learned 1x1 projection shortcuts at channel-width changes. Identify the actual implementation by its source citation rather than implying that every implementation detail is identical to the original CIFAR experiment.
+
+CIFAR report: Alex Krizhevsky. Learning Multiple Layers of Features from Tiny Images. University of Toronto, 2009. The PDF title page is dated April 8, 2009; the dataset author's webpage specifically requests citation of this report, Chapter 3.
+Citation key: krizhevsky2009cifar
+Author dataset page:
+https://www.cs.toronto.edu/~kriz/cifar.html
+Author report:
+https://www.cs.toronto.edu/~kriz/learning-features-2009-TR.pdf
+Current redirected report URL:
+https://cave.cs.toronto.edu/kriz/learning-features-2009-TR.pdf
+
+The official dataset has 50,000 training images and 10,000 test images, each RGB 32x32, covering 10 classes. Downloaded archive:
+https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz
+Size: 170498071 bytes
+Official MD5 verified: c58f30108f718f92721af3b95e74349a
+SHA-256: 6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce
+
+3. Actual pretrained implementation, checkpoints, and transforms
+
+Author: Yaofo Chen
+Repository: https://github.com/chenyaofo/pytorch-cifar-models
+Citation key: chen2026cifar_models
+Pinned model-source commit: 786c16252c0fc58ee9adac063f8337cc4a7a497a
+Exact source:
+https://raw.githubusercontent.com/chenyaofo/pytorch-cifar-models/786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/resnet.py
+Source SHA-256: 885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246
+
+ResNet-20 has 272474 trainable parameters, 21 Conv2d modules including two projections, and one Linear module. ResNet-56 has 855770 trainable parameters, 57 Conv2d modules including two projections, and one Linear module. The conventional names count main-path depth; they do not count parallel projection branches as additional sequential depth.
+
+ResNet-20 checkpoint:
+https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet20-4118986f.pt
+SHA-256: 4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8
+Size: 1139055 bytes
+
+ResNet-56 checkpoint:
+https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet56-187c023a.pt
+SHA-256: 187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b
+Size: 3555463 bytes
+
+Upstream reported full-precision accuracies are 92.60% and 94.37%. The root evaluation independently reproduced both values on all 10000 test images. These are checkpoint-specific results, not means over independently retrained seeds.
+
+Preprocessing source:
+https://raw.githubusercontent.com/chenyaofo/image-classification-codebase/610e6523ab462351700aaf629e6c739a9a30e903/conf/cifar10.conf
+Config SHA-256: 31fe87685702e3939c9df52975925e50bae013fad196d2fd523347c41e220686
+Convert RGB uint8 pixels to float32/255, then normalize channels using mean=(0.4914,0.4822,0.4465) and std=(0.2023,0.1994,0.2010). Keep original 32x32 resolution and use no test or calibration augmentation. These are the training-source normalization constants; a different estimate of global CIFAR pixel standard deviation must not replace them when reproducing these checkpoints.
+
+The model repository and embedded original TorchVision source notice use BSD 3-Clause. Preserve the included CIFAR_MODEL_LICENSE file and the original notice at the head of resnet.py when redistributing source. The dataset has its own provenance; the model's BSD license must not be represented as a dataset license.
+
+4. Evaluation contract and interpretation
+
+The authoritative executable specification is protocol.json and the final per-model configuration/calibration files. The intended primary comparison is qx=qy=4, qw=6, Direct sx=1 versus input residual decomposition sx=2. Weights remain fixed across passes. Calibration uses the first 2048 official training images and the exact 99.9th percentile of all observed pre-ADC partial magnitudes at qx=qw=6, sx=2, with ADC bypass during observation as in the existing artifact. One range per layer is then frozen across evaluation modes. No test examples determine calibration ranges.
+
+Input BFP scaling is per unfolded convolution patch and per residual pass. Weight quantization uses one absolute-maximum scale per layer. All convolutional and fully connected operators are included; biases are applied once after accumulation. Batch normalization in evaluation mode, residual addition, ReLU, and pooling remain FP32 electronic operations. There is no BN fusion or per-channel weight scaling. There is no phase-level compilation, receiver noise model, finite optical-mesh tiling model, or total-system performance claim. Retain negative, zero, and positive low-bit effects without test-set tuning; this notes file does not assert a low-bit outcome.
+
+5. BERT scope: precise inference from primary sources
+
+BERT is a bidirectional Transformer encoder (Devlin et al., Section 3). The Transformer equations distinguish learned projection/FFN matrices from data-dependent Q, K, V tensors and the attention matrix softmax(QK^T/sqrt(dk)) (Vaswani et al., Sections 3.2-3.3). After training, Q/K/V projection matrices, the output projection, and FFN weights are static parameters; the resulting activations and attention weights depend on each input.
+
+Scope inference: stationary input-side decomposition could be applied to BERT's fixed-parameter linear maps. Thus it would be inaccurate to claim that BERT is intrinsically unsupported or impossible to simulate. Extending the same physical stationarity claim to the dynamic attention products requires an explicit execution/mapping policy; a hybrid evaluation could keep those products electronic. That separate extension is not tested by the present ResNet experiment. The current response can say that ResNet20/56 supplies deeper, end-to-end evidence within the paper's fixed-weight inference scope, while avoiding an untested assertion about Transformer accuracy or full photonic attention.
+
+Primary BERT record and PDF:
+https://aclanthology.org/N19-1423/
+https://aclanthology.org/N19-1423.pdf
+Citation key: devlin2019bert
+
+Primary Transformer proceedings and PDF:
+https://papers.nips.cc/paper/7181-attention-is-all-you-need
+https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf
+Citation key: vaswani2017attention
+
+All source/checkpoint/dataset provenance is recorded in assets/source_manifest.json in this artifact. Raw third-party datasets and downloaded papers are source material, not generated research results.

@@ -1,0 +1,133 @@
+{
+  "retrieved_at_utc": "2026-11-29T00:23:46.945329+00:00",
+  "model_source_commit": "786c16252c0fc58ee9adac063f8337cc4a7a497a",
+  "preprocessing_source_commit": "610e6523ab462351700aaf629e6c739a9a30e903",
+  "license": "BSD-3-Clause (author repository and embedded original TorchVision notice retained)",
+  "dataset_url": "https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz",
+  "dataset_expected_md5": "c58f30108f718f92721af3b95e74349a",
+  "dataset_download_complete": true,
+  "preprocessing": {
+    "scale": "uint8 to float32 divided by 255",
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2023,
+      0.1994,
+      0.201
+    ],
+    "evaluation_augmentation": null,
+    "shape": [
+      3,
+      32,
+      32
+    ]
+  },
+  "models": {
+    "resnet20": {
+      "reported_top1_percent": 92.6,
+      "parameters": 272474,
+      "conv2d_count_including_shortcuts": 21,
+      "linear_count": 1,
+      "main_path_layers": 20,
+      "projection_shortcut_count": 2
+    },
+    "resnet56": {
+      "reported_top1_percent": 94.37,
+      "parameters": 855770,
+      "conv2d_count_including_shortcuts": 57,
+      "linear_count": 1,
+      "main_path_layers": 56,
+      "projection_shortcut_count": 2
+    }
+  },
+  "files": [
+    {
+      "filename": "resnet.py",
+      "url": "https://raw.githubusercontent.com/chenyaofo/pytorch-cifar-models/786c16252c0fc58ee9adac063f8337cc4a7a497a/pytorch_cifar_models/resnet.py",
+      "size_bytes": 7549,
+      "sha256": "885b8fd2ccfb8ee27c02d3a382e2951622fdcbc2af2bbca375aaf71d40f5f246"
+    },
+    {
+      "filename": "cifar10.conf",
+      "url": "https://raw.githubusercontent.com/chenyaofo/image-classification-codebase/610e6523ab462351700aaf629e6c739a9a30e903/conf/cifar10.conf",
+      "size_bytes": 1092,
+      "sha256": "31fe87685702e3939c9df52975925e50bae013fad196d2fd523347c41e220686"
+    },
+    {
+      "filename": "CIFAR_MODEL_LICENSE",
+      "url": "https://raw.githubusercontent.com/chenyaofo/pytorch-cifar-models/786c16252c0fc58ee9adac063f8337cc4a7a497a/LICENSE",
+      "size_bytes": 1509,
+      "sha256": "0eab51837bca1227951f45df5d2c4e07c5fc9926862d758ab3fe629ff31b04bc"
+    },
+    {
+      "filename": "MODEL_README.md",
+      "url": "https://raw.githubusercontent.com/chenyaofo/pytorch-cifar-models/786c16252c0fc58ee9adac063f8337cc4a7a497a/README.md",
+      "size_bytes": 12893,
+      "sha256": "8b2fa675a6e334aa9fecd5fe1d4ebbb92434b9fb7e35282470706f4178dc5e71"
+    },
+    {
+      "filename": "cifar10_resnet20-4118986f.pt",
+      "url": "https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet20-4118986f.pt",
+      "size_bytes": 1139055,
+      "sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8"
+    },
+    {
+      "filename": "cifar10_resnet56-187c023a.pt",
+      "url": "https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet56-187c023a.pt",
+      "size_bytes": 3555463,
+      "sha256": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b"
+    },
+    {
+      "filename": "cifar-10-python.tar.gz",
+      "url": "https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz",
+      "size_bytes": 170498071,
+      "sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+      "md5": "c58f30108f718f92721af3b95e74349a"
+    }
+  ],
+  "extracted_dataset_files": [
+    {
+      "filename": "cifar-10-batches-py/batches.meta",
+      "size_bytes": 158,
+      "sha256": "f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb"
+    },
+    {
+      "filename": "cifar-10-batches-py/data_batch_1",
+      "size_bytes": 31035704,
+      "sha256": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd"
+    },
+    {
+      "filename": "cifar-10-batches-py/data_batch_2",
+      "size_bytes": 31035320,
+      "sha256": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8"
+    },
+    {
+      "filename": "cifar-10-batches-py/data_batch_3",
+      "size_bytes": 31035999,
+      "sha256": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9"
+    },
+    {
+      "filename": "cifar-10-batches-py/data_batch_4",
+      "size_bytes": 31035696,
+      "sha256": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b"
+    },
+    {
+      "filename": "cifar-10-batches-py/data_batch_5",
+      "size_bytes": 31035623,
+      "sha256": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154"
+    },
+    {
+      "filename": "cifar-10-batches-py/readme.html",
+      "size_bytes": 88,
+      "sha256": "4d1c3fb199d6a183ae03f5162b469d7bc04edf2fad9547bd5f224271d52f98e5"
+    },
+    {
+      "filename": "cifar-10-batches-py/test_batch",
+      "size_bytes": 31035526,
+      "sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+    }
+  ]
+}

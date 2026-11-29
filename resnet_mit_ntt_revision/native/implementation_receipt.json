@@ -1,0 +1,39 @@
+{
+  "status": "implementation_and_validation_passed",
+  "utc": "2026-11-29T09:34:30.469799+00:00",
+  "source_sha256": {
+    "evaluate_native_noise.py": "05cc2ed67a19c3eacdc5b54dc8ececf533b8cdfac613af8f2da70d65139912d7",
+    "inhouse_layers.py": "7cbc9a407a80cba0ebb2bb4fe2510d7333573269adc6aecff9c00689ef94ecca",
+    "common.py": "a21989d6eb37014ec032ffee660b51b4f48914f17d939be266fa77be61c8afb4",
+    "native_kernel.py": "e32fbf5024a5fa9489ee91966bf0aa051a384253c6a76f5d4c256240eeaccb03",
+    "native_gain_kernel.c": "decf704d0e6eefff29593d12f2de29715d9f7d447bae6e41973b565accf4221c",
+    "validate_native_noise.py": "6169c559bf1b33ea4424fd76fa093bebc2627a2227351c01dd0adf66a9897219"
+  },
+  "validation_sha256": {
+    "kernel_validation.json": "c22f2bc273f3fd90644ab4a7eadfba9e1198e85d3bdc0f2f9d7913f34ef98b2e",
+    "validation_resnet20.json": "39c799d4026d1d0c486fd94279ed2cf759f7484c09772f610936af5dacec2c1c",
+    "validation_resnet56.json": "a755a9897c2777f65c5265ad83c0ab5a1088faa1fdcfdcc7a95fffd5e190e5e9"
+  },
+  "build_provenance_sha256": "2bda1d737f4352460505c47f849d6b375bc9c0fd00e979c8ad69fa10d0964477",
+  "recommended_runtime": {
+    "batch_size": 8,
+    "threads": 4
+  },
+  "clean_prefix_models": [
+    "resnet20",
+    "resnet56"
+  ],
+  "clean_prefix_test_images_per_model": 64,
+  "clean_prefix_conditions": [
+    "direct_q4",
+    "proposed_q4_s2"
+  ],
+  "old_engine_and_archived_max_logit_error": 0.0,
+  "old_engine_and_archived_prediction_disagreements": 0,
+  "native_gain_reference_max_error": 0.0,
+  "noise_cli_smoke_images": 16,
+  "noise_cli_smoke_is_full_test": false,
+  "resume_smoke": "passed",
+  "full_scientific_inference_performed_by_this_implementation_task": false,
+  "original_sources_modified": false
+}

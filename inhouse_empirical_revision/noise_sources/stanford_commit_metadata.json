@@ -1,0 +1,199 @@
+{
+  "sha": "6558ca0287fb006777190e5fc6c9a011be9d352a",
+  "node_id": "C_kwDOHWbYPNoAKDY1NThjYTAyODdmYjAwNjc3NzE5MGU1ZmM2YzlhMDExYmU5ZDM1MmE",
+  "commit": {
+    "author": {
+      "name": "Sunil Pai",
+      "email": "sunilpai@stanford.edu",
+      "date": "2023-03-06T06:23:42Z"
+    },
+    "committer": {
+      "name": "Sunil Pai",
+      "email": "sunilpai@stanford.edu",
+      "date": "2023-03-06T06:23:42Z"
+    },
+    "message": "updates for latest paper revision",
+    "tree": {
+      "sha": "965cda53917b1e0e66d3acd016ecd2ea6f1dbb1d",
+      "url": "https://api.github.com/repos/solgaardlab/photonicbackprop/git/trees/965cda53917b1e0e66d3acd016ecd2ea6f1dbb1d"
+    },
+    "url": "https://api.github.com/repos/solgaardlab/photonicbackprop/git/commits/6558ca0287fb006777190e5fc6c9a011be9d352a",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/solgaardlab/photonicbackprop/commits/6558ca0287fb006777190e5fc6c9a011be9d352a",
+  "html_url": "https://github.com/solgaardlab/photonicbackprop/commit/6558ca0287fb006777190e5fc6c9a011be9d352a",
+  "comments_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/commits/6558ca0287fb006777190e5fc6c9a011be9d352a/comments",
+  "author": {
+    "login": "sunilkpai",
+    "id": 7623867,
+    "node_id": "MDQ6VXNlcjc2MjM4Njc=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7623867?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/sunilkpai",
+    "html_url": "https://github.com/sunilkpai",
+    "followers_url": "https://api.github.com/users/sunilkpai/followers",
+    "following_url": "https://api.github.com/users/sunilkpai/following{/other_user}",
+    "gists_url": "https://api.github.com/users/sunilkpai/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/sunilkpai/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/sunilkpai/subscriptions",
+    "organizations_url": "https://api.github.com/users/sunilkpai/orgs",
+    "repos_url": "https://api.github.com/users/sunilkpai/repos",
+    "events_url": "https://api.github.com/users/sunilkpai/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/sunilkpai/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "sunilkpai",
+    "id": 7623867,
+    "node_id": "MDQ6VXNlcjc2MjM4Njc=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/7623867?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/sunilkpai",
+    "html_url": "https://github.com/sunilkpai",
+    "followers_url": "https://api.github.com/users/sunilkpai/followers",
+    "following_url": "https://api.github.com/users/sunilkpai/following{/other_user}",
+    "gists_url": "https://api.github.com/users/sunilkpai/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/sunilkpai/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/sunilkpai/subscriptions",
+    "organizations_url": "https://api.github.com/users/sunilkpai/orgs",
+    "repos_url": "https://api.github.com/users/sunilkpai/repos",
+    "events_url": "https://api.github.com/users/sunilkpai/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/sunilkpai/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "ff8bc43b4d1d459aac45bd5342bc81afb1620212",
+      "url": "https://api.github.com/repos/solgaardlab/photonicbackprop/commits/ff8bc43b4d1d459aac45bd5342bc81afb1620212",
+      "html_url": "https://github.com/solgaardlab/photonicbackprop/commit/ff8bc43b4d1d459aac45bd5342bc81afb1620212"
+    }
+  ],
+  "stats": {
+    "total": 411,
+    "additions": 317,
+    "deletions": 94
+  },
+  "files": [
+    {
+      "sha": "a3ad137784d1c7b7325e6160f1d4fb3b39163f30",
+      "filename": "analog_batch_grad_comparison_direct.pdf",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/analog_batch_grad_comparison_direct.pdf",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/analog_batch_grad_comparison_direct.pdf",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/analog_batch_grad_comparison_direct.pdf?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "798de7f92df0e919064f9ec69259c727032ee45d",
+      "filename": "analog_batch_grad_comparison_overall.pdf",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/analog_batch_grad_comparison_overall.pdf",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/analog_batch_grad_comparison_overall.pdf",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/analog_batch_grad_comparison_overall.pdf?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "66f004797c971c5889cb29da5fa50044109d8640",
+      "filename": "analog_single_grad_comparison_direct.pdf",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/analog_single_grad_comparison_direct.pdf",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/analog_single_grad_comparison_direct.pdf",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/analog_single_grad_comparison_direct.pdf?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "d317500365337feb6d2c3e4a52f41bd43ae98a7e",
+      "filename": "backprop_analog_gradient.pdf",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/backprop_analog_gradient.pdf",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/backprop_analog_gradient.pdf",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/backprop_analog_gradient.pdf?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "34ca0dca6c13c462658f88b4270fee179e4cef02",
+      "filename": "batch_grad.p",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/batch_grad.p",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/batch_grad.p",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/batch_grad.p?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "c341dab7aae995867c91de3967f96df603bfa4c3",
+      "filename": "energy_scalability.pdf",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/energy_scalability.pdf",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/energy_scalability.pdf",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/energy_scalability.pdf?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "7cb4816e0d23086cd9a410b87b4ff228f59cebf4",
+      "filename": "exp.ipynb",
+      "status": "modified",
+      "additions": 183,
+      "deletions": 6,
+      "changes": 189,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/exp.ipynb",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/exp.ipynb",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/exp.ipynb?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "0c7e914efb89cba6873038ff3397e0129dff4f22",
+      "filename": "random_powers.pdf",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/random_powers.pdf",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/random_powers.pdf",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/random_powers.pdf?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "226ee77611473f41b35878373f106f2a790f8b07",
+      "filename": "sim.ipynb",
+      "status": "modified",
+      "additions": 134,
+      "deletions": 88,
+      "changes": 222,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/sim.ipynb",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/sim.ipynb",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/sim.ipynb?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    },
+    {
+      "sha": "5217b8d9fee9e38e8495b38e391b717e88dff028",
+      "filename": "sweep_grad.nc",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "blob_url": "https://github.com/solgaardlab/photonicbackprop/blob/6558ca0287fb006777190e5fc6c9a011be9d352a/sweep_grad.nc",
+      "raw_url": "https://github.com/solgaardlab/photonicbackprop/raw/6558ca0287fb006777190e5fc6c9a011be9d352a/sweep_grad.nc",
+      "contents_url": "https://api.github.com/repos/solgaardlab/photonicbackprop/contents/sweep_grad.nc?ref=6558ca0287fb006777190e5fc6c9a011be9d352a"
+    }
+  ]
+}

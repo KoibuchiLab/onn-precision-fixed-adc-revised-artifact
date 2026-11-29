@@ -1,0 +1,28 @@
+{
+  "target": "Original native complex MZI/ONN, five-workload empirical-error extension",
+  "selection": "Source normalization and unit transfer factors are fixed from the recovered prior real-valued experiment; no outcome-based amplification or fitting.",
+  "models": {
+    "stanford": {
+      "kind": "additive_empirical_complex",
+      "label": "Stanford complex measured mismatch",
+      "residuals_npy": "stanford/residual_complex_fraction.npy",
+      "sha256": "5e19cc236540ffc4c3d4152265510ac3d66d77e5b5a16c835d1ab3aae4504c5e",
+      "factor": 1.0,
+      "mapping": "n = A_layer * e_complex",
+      "draw_rule": "one whole complex entry per output; independent marginal resampling across outputs/inputs/layers/passes is a simulation assumption",
+      "bias_removed": false,
+      "separate_IQ_sampling": false,
+      "source_metadata": "stanford/empirical_noise_metadata.json"
+    },
+    "mit_ntt": {
+      "kind": "static_gain",
+      "label": "MIT/NTT static amplitude-retention proxy",
+      "gains_npy": "mit_ntt/diagonal_amplitude_retention.npy",
+      "sha256": "954dbec74b8ec1ef47a036c0c7682d16b003dc5aac7691e231a3a11657576bf0",
+      "mapping": "observed_partial_j = gain_j * clean_complex_partial_j",
+      "gain_selection": "One real gain per layer/output port/realization, frozen across inputs/q/passes/methods; same gain on I and Q",
+      "source_metadata": "mit_ntt/empirical_noise_metadata.json"
+    }
+  },
+  "scope": "Measurement-informed sensitivity models, not device-calibrated reproductions or measured temporal-noise laws. Statistical seeds and paired draw scheduling are specified by the independent evaluation protocol."
+}

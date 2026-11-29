@@ -1,0 +1,11 @@
+{
+  "base_directory": "../../inhouse_resnet_revision",
+  "copied_sources": {
+    "common.py": "8b996616e8b981844c34be154382ab726accb329d13b43e7cb28fa94381df510",
+    "inhouse_layers.py": "3e7439ee56306c3f3b2d2b620fccfeca7ef3468f3fa40ac35e2b1303ed9c8fe7",
+    "fast_native.py": "6a52800f9f5392e43e68ed18da9c00b42c8ad340b7f13c5f8ce3850a86bf2ba2",
+    "fast_native.c": "0970b82d59dbe6e32cbeea26bedea91f356a9d3138b59fde3e858ceabcca6c98",
+    "validation_native/onn_snapshot.c": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818"
+  },
+  "originals_modified": false
+}

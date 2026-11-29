@@ -1,0 +1,79 @@
+COMBINED FIGURES 2/3 AND TABLE II: GENERATION CONTRACT
+
+Generator: build_combined_figures.py
+Numerical figures are intentionally absent until the complete-study gate passes.
+
+Inputs produced by analyze_empirical_results.py under results/:
+  combined_raw_results.csv       1008 rows: 504 native + 504 audited prior TorchONN
+  combined_summary.csv            240 rows: 2 simulators x 3 scenarios x 5 tasks x 8 modes
+  combined_paired_gains.csv        180 rows: 2 x 3 x 5 x 2 q values x 3 comparisons
+  combined_analysis_manifest.json complete status and hashes of all three CSVs
+  prior_torchonn_audit.json        independently verified prior 504 predictions
+  native validation JSON          path and digest supplied by analysis manifest
+
+Shared CSV units are fractions. Simulator IDs are inhouse/torchonn; scenarios
+are clean/stanford/mit_ntt. Raw runner capitalization is normalized by analysis.
+
+Summary columns:
+  simulator, environment, dataset, mode, mean_accuracy, std_accuracy, n_replicates
+
+Paired gain columns:
+  simulator, environment, dataset, q, gain_mode, mean_gain, std_gain, n_replicates
+  gain_mode is headroom6, sx2, sx3; q is 3 or 4.
+
+Raw columns used independently by the figure gate:
+  simulator, environment, dataset, model_seed, noise_seed, mode,
+  accuracy, correct, test_n
+
+The figure gate requires the exact prescribed keys, all full-test counts,
+mean/SD consistency with raw correct counts, and gain SDs recomputed from
+matched checkpoint/realization differences. There is no partial-data or
+placeholder generation switch. Negative and zero gains are retained.
+
+Run after the independent analyzer finishes all complete-study checks:
+  python build_combined_figures.py --validate-only
+  python build_combined_figures.py
+
+Default outputs under manuscript/:
+  fig/sensitivity/fixed_adc_direct_sensitivity.pdf and .png
+    Figure 2: six panels, rows in-house/TorchONN, columns clean/Stanford/MIT-NTT.
+    Four Direct precision values q=3,4,5,6; five task curves and sample SD.
+
+  fig/recovery/fixed_adc_five_app_recovery.pdf and .png
+    Figure 3: the same six panels, primary q=4. Three grouped bars per task:
+    Direct6 minus Direct4, two-pass4 minus Direct4, three-pass4 minus Direct4.
+    Error bars are sample SD of paired differences. All six panels share a
+    y-axis that includes negative means and the full plotted uncertainty.
+
+  fig/recovery/fixed_adc_q3_stress_recovery.pdf and .png
+    Appendix: the same six-panel q=3 stress test. Separating it preserves the
+    readability of the primary q=4 result instead of creating 12 small panels.
+
+  tables/fixed_adc_noise_table.tex and .csv
+    Table II: 30 rows, one per simulator/scenario/task. Columns are n, Direct4,
+    two-pass4, paired gain, Direct5 and Direct6. Display units are percentage
+    accuracy and percentage-point gain. CSV field names encode these units.
+    Single-observation SD is unavailable (blank CSV, no +/- in TeX), rather
+    than being presented as an estimated zero SD.
+
+  combined_figure_fragments.tex
+    Ready-to-integrate figure blocks preserving the original Figure 2 and 3
+    labels. The q=3 block is identified for appendix placement. The generator
+    does not edit any main.tex or current ResNet file.
+
+  combined_figure_manifest.json
+    Generator/input/output digests and complete-study publication receipt.
+
+All scientific PDFs use embedded vector/text output at 7.6-inch design width,
+with 300-dpi PNG companions. Final visual QA follows actual complete generation.
+
+Interpretation carried into captions/table:
+  * Native original MZI phases are quantized to six bits; the reused TorchONN
+    weight-mode study quantizes materialized effective matrices to six bits.
+  * Stanford native injection uses paired complex residuals; TorchONN uses
+    their real projection. Identical error strength across paths is not claimed.
+  * MIT/NTT is a static diagonal amplitude-retention proxy, with the same gain
+    retained across inputs and passes; it is not per-pass additive noise.
+  * Clean legacy n=1, clean HAR/ISOLET n=3; perturbed legacy n=3 and HAR/ISOLET
+    n=9 (3 checkpoints x 3 realizations). These are descriptive combinations,
+    not nine independently trained networks and not confidence intervals.

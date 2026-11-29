@@ -1,0 +1,24 @@
+{
+  "source_repository": "https://github.com/KoibuchiLab/onn-precision-fixed-adc-artifact",
+  "source_commit": "4f25499b4ff59964d05cd26442b6a28cad693ec9",
+  "source_path": "code/inhouse/onn.c",
+  "source_sha256": "a0ab835f0e9bbdcc7c4690964bdc9f6a28f6a7f1bba6c74f3603cd94a7b56818",
+  "snapshot_unmodified": true,
+  "wrapper_sha256": "6813d1c8c0bf149173e6d895370d2d2d8bcdd8b7c5b0d57ff2c9376917b0692a",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "command": [
+    "gcc",
+    "-O2",
+    "-std=gnu11",
+    "-shared",
+    "-fPIC",
+    "-fopenmp",
+    "-fno-fast-math",
+    "native_mzi.c",
+    "-lm",
+    "-o",
+    "libnative_mzi.so"
+  ],
+  "library_sha256": "630115b221257a9609898f30d90dadbf99524cf2b8e8a4ed8790b2968ef77a26",
+  "scope": "Native phase quantizer, native mask, native 2x2 transfers and complex forward only; DAC/ADC, noise and activation bypassed."
+}

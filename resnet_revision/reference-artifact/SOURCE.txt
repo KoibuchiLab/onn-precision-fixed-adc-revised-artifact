@@ -1,0 +1,4 @@
+Repository: https://github.com/KoibuchiLab/onn-precision-fixed-adc-artifact
+Commit: 4f25499b4ff59964d05cd26442b6a28cad693ec9
+Source blob: 88a8d767beef3962eaf1afe77909fe18f3bb7b59
+One unmodified materialized runner retained for numerical cross-validation.

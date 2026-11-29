@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "framework": "TorchONN-compatible effective-matrix path",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.3.5",
+  "source_sha256": {
+    "core_mit_ntt.py": "309b9da280bd93840b04500cf4e9224b07532a664cb725fc919d3ee7f0fadfca",
+    "evaluate.py": "6515d397ec8054f8c656690507c3474a52433ad9135779e9854c8de1cd78c845",
+    "validate.py": "ffff21f4115d9e513fad655de067a44bc2bd4b433378ba2c08ed8d42cf0b9519",
+    "gain_common.py": "ce9b814d4916c50aff821e77bb51b34c0f476213eccb639175ed0eade9e4b994"
+  },
+  "unit_checks": {
+    "status": "passed",
+    "exact_gain_one_linear_checks": 12,
+    "gain_one_max_error": 0.0,
+    "convolution_gain_one_exact": true,
+    "pre_adc_gain_checks": [
+      {
+        "q": 3,
+        "passes": 1,
+        "max_reference_error": 0.0,
+        "wrong_post_adc_max_error": 0.40533334016799927,
+        "clipped": 55
+      },
+      {
+        "q": 4,
+        "passes": 2,
+        "max_reference_error": 0.0,
+        "wrong_post_adc_max_error": 0.3148571848869324,
+        "clipped": 108
+      },
+      {
+        "q": 4,
+        "passes": 3,
+        "max_reference_error": 0.0,
+        "wrong_post_adc_max_error": 0.3155357837677002,
+        "clipped": 171
+      }
+    ],
+    "gain_unchanged_across_q_passes": true,
+    "includes_zero_residual_vectors": true,
+    "deterministic_gain_redraw_exact": true,
+    "sampled_gain_sha256": "9fca0567410a55a51f1f54a992493b18f858e1f1196785dbcf45f53ea26ad015"
+  },
+  "full_inference_performed": false
+}

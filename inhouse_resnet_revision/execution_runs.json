@@ -1,0 +1,64 @@
+{
+  "protocol_fixed_before_full_test": true,
+  "initial_attempt": {
+    "models": [
+      "resnet20",
+      "resnet56"
+    ],
+    "threads_per_process": 8,
+    "batch_size": 8,
+    "completed_conditions": 0,
+    "reason_stopped": "Two concurrent eight-thread processes oversubscribed the nine available CPU cores. Only implementation runtime was assessed; no completed outcome was selected or discarded."
+  },
+  "baseline_runs": {
+    "models": [
+      "resnet20",
+      "resnet56"
+    ],
+    "conditions": [
+      "fp32",
+      "compiled_ideal",
+      "phase6_only",
+      "phase12_only"
+    ],
+    "batch_size": 64,
+    "threads": 4,
+    "engine": "native"
+  },
+  "fixed_interface_runs": {
+    "models": [
+      "resnet20",
+      "resnet56"
+    ],
+    "conditions": [
+      "phase6_directq4",
+      "phase6_twoq4",
+      "phase6_directq5",
+      "phase6_directq6",
+      "phase12_directq4",
+      "phase12_twoq4"
+    ],
+    "batch_size": 8,
+    "threads": 4,
+    "engine": "native"
+  },
+  "pilot_scope": "32 test images and16 train calibration images used only to check complete execution and performance. No pilot accuracy appears in the manuscript, report or final analysis. Protocol choices fixed before pilot.",
+  "timing_interpretation": "Software runtime is affected by different batch sizes and concurrent jobs, and is not an estimate of physical photonic latency or energy.",
+  "thread_switch": {
+    "model": "resnet56",
+    "timestamp_utc": "2026-11-29T02:26:02.964264+00:00",
+    "completed_conditions": [
+      "fp32",
+      "compiled_ideal",
+      "phase6_only",
+      "phase6_directq4",
+      "phase6_twoq4",
+      "phase12_only"
+    ],
+    "from_threads": 4,
+    "to_threads": 8,
+    "batch_size": 8,
+    "partial_condition_restarted": "phase6_directq5",
+    "reason": "ResNet20 completed all ten conditions; remaining ResNet56 work uses the freed CPU cores. All completed records and both scientific protocol and calibration remain unchanged. No completed result was discarded or selected."
+  }
+}

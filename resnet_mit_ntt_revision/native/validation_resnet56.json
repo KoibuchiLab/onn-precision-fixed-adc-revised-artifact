@@ -1,0 +1,153 @@
+{
+  "status": "passed",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.3.5",
+  "kernel": {
+    "status": "passed",
+    "cases": [
+      {
+        "tile_size": 4,
+        "q": 3,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 4,
+        "q": 3,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 336,
+        "clipped_components": 94
+      },
+      {
+        "tile_size": 4,
+        "q": 4,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 4,
+        "q": 4,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 336,
+        "clipped_components": 94
+      },
+      {
+        "tile_size": 4,
+        "q": 6,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 4,
+        "q": 6,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 336,
+        "clipped_components": 94
+      },
+      {
+        "tile_size": 32,
+        "q": 3,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 32,
+        "q": 3,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 2688,
+        "clipped_components": 788
+      },
+      {
+        "tile_size": 32,
+        "q": 4,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 32,
+        "q": 4,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 2688,
+        "clipped_components": 788
+      },
+      {
+        "tile_size": 32,
+        "q": 6,
+        "digitize": false,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 0,
+        "clipped_components": 0
+      },
+      {
+        "tile_size": 32,
+        "q": 6,
+        "digitize": true,
+        "reference_max_error": 0.0,
+        "clean_legacy_max_error": 0.0,
+        "adc_components": 2688,
+        "clipped_components": 788
+      }
+    ],
+    "adc_before_gain_counterexample_verified": true,
+    "same_physical_gain_on_IQ_verified": true
+  },
+  "network": {
+    "status": "passed",
+    "model": "resnet56",
+    "prefix_cases": [
+      {
+        "condition": "direct_q4",
+        "test_n": 64,
+        "old_engine_max_error": 0.0,
+        "archived_max_logit_error": 0.0,
+        "archived_prediction_disagreements": 0,
+        "seconds": 4.684646808999787,
+        "correct": 52,
+        "batch_size": 8,
+        "threads": 4
+      },
+      {
+        "condition": "proposed_q4_s2",
+        "test_n": 64,
+        "old_engine_max_error": 0.0,
+        "archived_max_logit_error": 0.0,
+        "archived_prediction_disagreements": 0,
+        "seconds": 8.46905691899974,
+        "correct": 54,
+        "batch_size": 8,
+        "threads": 4
+      }
+    ],
+    "gain_fixed_across_modes": true,
+    "actual_layer_gain_reference_max_error": 0.0,
+    "logit_atol": 0.001,
+    "permitted_prediction_disagreements": 0
+  },
+  "original_sources_unchanged": true
+}
