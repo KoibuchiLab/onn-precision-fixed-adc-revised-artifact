@@ -38,22 +38,23 @@ The same gain per output channel (effective-matrix) or tile-port (in-house; shar
 
 [Public Dropbox folder for the large reproducibility archive](https://www.dropbox.com/scl/fo/jxjyr2hr3ptehcwrrqiev/AAESb4x6Z8lwLK-h7shZm0U?rlkey=x6i5mn4ya23w5a6wpk34gymqc&dl=0).
 
-The planned downloadable file in that folder is
-`onn_precision_MZI_caches_predictions_20261130.zip` (110.34 MiB;
+The downloadable file in that folder is
+`onn_precision_MZI_caches_predictions_20261130.zip` (115,699,814 bytes,
+110.34 MiB;
 SHA-256 `9200a7687aa2b7201dcdc81159c5d077a83ac5ecd0158a5db62340bc06c63bd7`).
 It contains 1,780 archived files, including compiled MZI phase-mesh caches,
 full held-out prediction arrays, calibration records, gain realizations,
-run logs and integrity manifests for the revised experiment suite. It omits
+run logs and integrity manifests for the revised experiment suite, plus a
+top-level `README_LARGE_ARCHIVE.txt` and `MANIFEST_SHA256.tsv`. It omits
 raw third-party datasets and underlying measurement-source files. The ZIP
 supplements the GitHub sources and the original five-workload repository;
 it is not by itself a standalone installation.
 
-**Availability note (2026-11-30):** The Dropbox folder was empty when this
-README link was added. The upload has not yet been verified. Do not cite the
-Dropbox archive as accessible until the named ZIP appears in that folder and
-its SHA-256 matches the value above. The authors can place the downloaded
-ZIP there using Dropbox sync or the Dropbox web interface. This note should
-be updated after upload verification.
+**Availability (verified 2026-12-01 JST):** The ZIP is present in the public
+Dropbox folder. It was downloaded through the folder link above without
+authentication, and its size and SHA-256 match the values stated here. After
+downloading, confirm the checksum with
+`sha256sum onn_precision_MZI_caches_predictions_20261130.zip`.
 
 ## Reproduction
 
